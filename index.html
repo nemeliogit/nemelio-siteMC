@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nemelio · Skyblock</title>
+<meta name="description" content="Nemelio, le Skyblock des naufragés de l'Élio : une île, un tonneau, et des votes qui t'attendent même quand tu dors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : affiche illustrée, drôle, du monde des naufragés
+   IDEA la planche de bord d'une épave : bois sombre, ferrures de laiton, élio qui luit
+   PICTURE une île flottante à la tombée du jour, la coque échouée dessus, le tonneau qui dérive
+   COLOUR bois d'épave #3A2A1E, toile #EDE3CC, laiton #F2CB7E, élio #3CC8BE, ronce #557A3C (charte 0.4)
+   TYPE Pixelify Sans gras (police du jeu) + Karla
+   LAYOUT scène pleine largeur, titre dans le ciel à gauche ; sur téléphone titre, scène, adresse */
+:root{color-scheme:dark;--bois:#3A2A1E;--bois2:#2a1e15;--pont:#5E4632;--toile:#EDE3CC;--ombre:#A8936B;--laiton:#F2CB7E;--laiton2:#C48D3F;--elio:#3CC8BE;--elio2:#9DF0E6;--ronce:#8DB86A;--goudron:#1C1712;--baie:#8E2B3F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bois);color:var(--toile);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--elio)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--elio2);outline-offset:3px}
+h1,h2,h3,.px{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:700;letter-spacing:.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(56px,10vw,112px);color:var(--laiton);text-shadow:0 4px 0 var(--goudron)}
+h2{font-size:clamp(32px,4.4vw,48px);color:var(--laiton);text-wrap:balance}
+h3{font-size:24px;color:var(--toile)}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--goudron) 88%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--laiton2)}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
+nav .marque{font-family:"Pixelify Sans",monospace;font-weight:700;font-size:24px;color:var(--laiton);text-decoration:none;margin-right:auto}
+nav a{color:var(--toile);text-decoration:none;font-weight:600;padding:8px 0}
+nav a:hover{color:var(--elio2)}
+nav a.cta{background:var(--elio);color:var(--goudron);padding:8px 16px;border-radius:3px;box-shadow:0 3px 0 #1C7C83}
+.hero{position:relative;min-height:min(86svh,760px);display:grid;align-items:start;overflow:hidden;background:#1d2a44}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:clamp(36px,7vw,96px) max(5vw,16px) 0;max-width:640px}
+.hero .sous{font-size:clamp(19px,2.2vw,23px);margin:18px 0 26px;color:var(--toile);text-shadow:0 2px 0 var(--goudron)}
+.ip{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--goudron);border:2px solid var(--laiton2);padding:10px 10px 10px 16px;border-radius:4px;width:max-content;max-width:100%}
+.ip span{font-family:"Pixelify Sans",monospace;font-size:24px;color:var(--elio2);white-space:nowrap}
+button{font:700 16px Karla,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:3px;cursor:pointer;background:var(--laiton);color:var(--goudron);box-shadow:0 3px 0 var(--laiton2)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--laiton2)}
+.etat{display:inline-block;margin-top:14px;font-size:15px;color:var(--toile);background:color-mix(in srgb,var(--goudron) 80%,transparent);padding:4px 10px;border-radius:3px}
+.etat b{color:var(--laiton)}
+.planche{background:repeating-linear-gradient(0deg,var(--bois) 0 46px,var(--bois2) 46px 48px)}
+.deux{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.etapes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.etapes li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:var(--pont);border:2px solid var(--goudron);border-radius:4px;padding:14px}
+.etapes .n{font-family:"Pixelify Sans",monospace;font-size:30px;color:var(--goudron);background:var(--laiton);width:52px;height:52px;display:grid;place-items:center;border-radius:3px}
+.etapes b{color:var(--laiton)}
+.urne{background:var(--goudron);border:2px solid var(--laiton2);border-radius:4px;padding:20px}
+.flux{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;margin:8px 0 18px}
+.flux div{background:var(--pont);border-radius:3px;padding:12px 6px}
+.flux .px{font-size:30px;color:var(--elio2)}
+.flux small{display:block;font-size:14px;color:var(--toile);margin-top:4px}
+.sites{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sites a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;background:var(--elio);color:var(--goudron);font-weight:700;text-decoration:none;border-radius:3px;box-shadow:0 3px 0 #1C7C83}
+.vide{color:var(--ombre);font-size:15px;margin:0}
+.crates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.crate{background:var(--pont);border:2px solid var(--goudron);border-radius:4px;padding:16px;display:flex;flex-direction:column}
+.crate svg{width:100%;height:150px;display:block;margin-bottom:10px}
+.crate .cle{font-size:15px;color:var(--ombre);margin:4px 0 12px}
+.lots{list-style:none;margin:auto 0 0;padding:0;font-size:15px}
+.lots li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--goudron) 60%,transparent)}
+.lots .pc{color:var(--laiton);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lots .rare{color:var(--elio2)}
+.note{font-size:15px;color:var(--ombre);margin-top:16px}
+footer{background:var(--goudron);color:var(--ombre);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
+footer p{margin:0}
+@keyframes derive{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(0,-10px) rotate(4deg)}}
+.tonneau-volant{animation:derive 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.tonneau-volant{animation:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.deux{grid-template-columns:minmax(0,1fr)}.crates{grid-template-columns:minmax(0,1fr)}.crate{display:grid;grid-template-columns:140px minmax(0,1fr);gap:0 16px}.crate svg{grid-row:span 4;height:140px}}
+@media(max-width:600px){.hero{min-height:0;display:block}.hero svg.scene{position:relative;height:300px;margin-top:-20px}.hero .txt{padding-top:32px}.crate{display:flex}.crate svg{height:130px}nav .lien{display:none}.flux .px{font-size:24px}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="marque" href="#">Nemelio</a>
+  <a class="lien" href="#jouer">Jouer</a>
+  <a class="lien" href="#crates">Crates</a>
+  <a class="cta" href="#voter">Voter</a>
+</div></nav>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a44"/><stop offset=".55" stop-color="#5b4a6b"/><stop offset="1" stop-color="#d9875a"/></linearGradient>
+      <radialGradient id="lueur"><stop offset="0" stop-color="#9DF0E6" stop-opacity=".9"/><stop offset="1" stop-color="#3CC8BE" stop-opacity="0"/></radialGradient>
+      <g id="nuage"><rect x="0" y="16" width="120" height="16" fill="#f3d9c4" opacity=".55"/><rect x="24" y="0" width="64" height="16" fill="#f3d9c4" opacity=".55"/></g>
+      <g id="planche"><rect width="40" height="12" fill="#8C6B4A"/><rect y="10" width="40" height="2" fill="#5E4632"/></g>
+    </defs>
+    <rect width="1200" height="700" fill="url(#ciel)"/>
+    <g id="etoiles" fill="#EDE3CC"></g>
+    <use href="#nuage" x="80" y="430" transform="scale(1.4)"/>
+    <use href="#nuage" x="640" y="120"/>
+    <use href="#nuage" x="980" y="300" transform="scale(.8)"/>
+    <!-- île lointaine -->
+    <g opacity=".45"><rect x="140" y="520" width="120" height="16" fill="#557A3C"/><rect x="152" y="536" width="96" height="16" fill="#5E4632"/><rect x="176" y="552" width="48" height="16" fill="#3A2A1E"/></g>
+    <!-- île principale -->
+    <g transform="translate(560 330)">
+      <rect x="-40" y="120" width="540" height="40" fill="#557A3C"/>
+      <rect x="-40" y="152" width="540" height="8" fill="#2F4527"/>
+      <rect x="-20" y="160" width="500" height="48" fill="#8C6B4A"/>
+      <rect x="20" y="208" width="420" height="48" fill="#5E4632"/>
+      <rect x="80" y="256" width="300" height="48" fill="#3A2A1E"/>
+      <rect x="150" y="304" width="160" height="40" fill="#2a1e15"/>
+      <rect x="200" y="344" width="60" height="32" fill="#1C1712"/>
+      <!-- ronces qui pendent -->
+      <g fill="#2F4527"><rect x="40" y="256" width="8" height="70"/><rect x="120" y="304" width="8" height="60"/><rect x="330" y="304" width="8" height="80"/><rect x="420" y="256" width="8" height="50"/></g>
+      <g fill="#8E2B3F"><rect x="38" y="300" width="12" height="10"/><rect x="328" y="350" width="12" height="10"/><rect x="118" y="340" width="12" height="10"/></g>
+      <!-- arbre -->
+      <rect x="40" y="30" width="20" height="90" fill="#5E4632"/>
+      <rect x="0" y="-30" width="100" height="70" fill="#557A3C"/><rect x="20" y="-56" width="60" height="30" fill="#6d9a4c"/><rect x="0" y="22" width="100" height="18" fill="#2F4527"/>
+      <!-- coque échouée -->
+      <g transform="translate(200 20) rotate(-8)">
+        <path d="M0 100 L230 100 L260 30 L-10 40 Z" fill="#5E4632"/>
+        <path d="M0 100 L230 100 L238 82 L-4 82 Z" fill="#3A2A1E"/>
+        <g fill="#8C6B4A"><rect x="10" y="52" width="230" height="10"/><rect x="6" y="66" width="234" height="10"/></g>
+        <g fill="#3A2A1E"><rect x="40" y="0" width="12" height="100"/><rect x="110" y="-12" width="12" height="112"/><rect x="180" y="4" width="12" height="96"/></g>
+        <rect x="70" y="58" width="34" height="34" fill="#1C1712"/>
+        <rect x="110" y="-70" width="8" height="60" fill="#5E4632"/>
+        <path d="M118 -70 L170 -46 L118 -26 Z" fill="#EDE3CC" opacity=".85"/>
+      </g>
+      <!-- tonneau et lanterne d'élio -->
+      <circle cx="470" cy="80" r="70" fill="url(#lueur)"/>
+      <rect x="440" y="60" width="56" height="60" fill="#8C6B4A"/><rect x="440" y="70" width="56" height="6" fill="#7A5222"/><rect x="440" y="104" width="56" height="6" fill="#7A5222"/><rect x="452" y="60" width="4" height="60" fill="#5E4632"/><rect x="478" y="60" width="4" height="60" fill="#5E4632"/>
+      <rect x="460" y="38" width="16" height="22" fill="#3CC8BE"/><rect x="458" y="34" width="20" height="6" fill="#C48D3F"/>
+    </g>
+    <!-- tonneau qui dérive -->
+    <g class="tonneau-volant"><g transform="translate(250 560)"><rect width="44" height="48" fill="#8C6B4A"/><rect y="8" width="44" height="5" fill="#7A5222"/><rect y="35" width="44" height="5" fill="#7A5222"/><rect x="10" width="3" height="48" fill="#5E4632"/><rect x="30" width="3" height="48" fill="#5E4632"/></g></g>
+  </svg>
+  <div class="txt">
+    <h1>Nemelio</h1>
+    <p class="sous">Un Skyblock esprit 1.8. Ton navire a coulé, ton île tient dans un mouchoir de poche, et il te reste un tonneau. Bonne chance.</p>
+    <div class="ip"><span id="adresse">nemelio.fr</span><button id="copier" type="button">Copier l'adresse</button></div>
+    <p class="etat">Minecraft Java <b>26.3</b> · ouverture <b>bientôt</b>, le serveur est encore en essais.</p>
+  </div>
+</header>
+
+<section id="jouer" class="band planche">
+  <div class="in deux">
+    <div>
+      <h2>Monter à bord en trois gestes</h2>
+      <p style="margin-top:14px">Pas de lanceur à installer, pas de mod. Le serveur envoie lui-même son pack de ressources : les menus en bois d'épave, les ferrures de laiton, tout le décor.</p>
+    </div>
+    <ol class="etapes">
+      <li><span class="n">1</span><div><b>Minecraft Java 26.3.</b> La version du jeu, sans rien d'autre.</div></li>
+      <li><span class="n">2</span><div><b>Multijoueur, Ajouter un serveur</b>, adresse <b>nemelio.fr</b>.</div></li>
+      <li><span class="n">3</span><div><b>Accepter le pack</b> à la connexion. Sans lui, les menus ressemblent à des radeaux.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="voter" class="band">
+  <div class="in deux">
+    <div>
+      <h2>Vote, même depuis ton lit</h2>
+      <p style="margin-top:14px">Un vote par site et par jour. Tu n'as pas besoin d'être connecté au serveur : chaque vote est gardé au chaud sous ton pseudo, aussi longtemps qu'il faut. Le jour où tu passes, tape <b class="px" style="color:var(--elio2)">/vote</b> et récolte tout d'un coup.</p>
+      <p>Chaque vote rapporte une clé du tonneau et quelques pièces. Au 7<sup>e</sup> vote, une clé de la malle ; au 30<sup>e</sup>, la clé du capitaine. Les clés rares, c'est à peu près tout.</p>
+    </div>
+    <div class="urne">
+      <div class="flux">
+        <div><span class="px">1</span><small>Tu votes sur un site</small></div>
+        <div><span class="px">2</span><small>Le vote t'attend</small></div>
+        <div><span class="px">3</span><small>/vote : tes clés</small></div>
+      </div>
+      <h3 style="margin-bottom:12px">Sites de vote</h3>
+      <ul class="sites" id="sites"></ul>
+      <p class="vide" id="sites-vide">Les sites de vote arrivent avec l'ouverture du serveur.</p>
+    </div>
+  </div>
+</section>
+
+<section id="crates" class="band planche">
+  <div class="in">
+    <h2>Trois coffres, de plus en plus solides</h2>
+    <p style="margin-top:14px">Au spawn, sur le quai. Clic droit avec la bonne clé, la bande défile, ralentit, et s'arrête sur ton lot. Les chances sont affichées, ici comme en jeu.</p>
+    <div class="crates" id="liste-crates"></div>
+    <p class="note">Lots provisoires, ceux du serveur d'essai : ils changeront avant l'ouverture.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <p><b class="px" style="color:var(--laiton);font-size:20px">Nemelio</b> · Les naufragés de l'Élio</p>
+    <p>Serveur non officiel, sans lien avec Mojang ni Microsoft.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Sites de vote : à remplir à l'inscription du serveur (même liste que sites: dans le config.yml de nemelio-vote).
+  const SITES = [];
+  const CRATES = [
+    {nom: "Tonneau du naufragé", cle: "Clé du tonneau : chaque vote", bois: "#8C6B4A", fer: "#7A5222", lots: [
+      ["Biscuits de mer (un peu mous)", 28], ["Une poignée d'algues séchées", 20], ["Une bourse trempée", 20], ["Une botte. Une seule.", 12],
+      ["Une bouteille à la mer (vide, hélas)", 10], ["Clous de l'épave", 6], ["Une clé de malle !", 3, 1], ["Le magot du mousse", 1, 1]]},
+    {nom: "Malle d'épave", cle: "Clé de la malle : au 7e vote, ou 3 % au tonneau", bois: "#5E4632", fer: "#8A8F94", lots: [
+      ["Des planches presque sèches", 24], ["Une bourse de marin", 22], ["Ferraille de la coque", 16], ["Une longue-vue (fêlée)", 12],
+      ["Un seau de lave (ne demandez pas)", 10], ["Deux clés de tonneau", 9], ["Boutons de laiton", 5], ["La clé du capitaine !", 2, 1]]},
+    {nom: "Coffre du capitaine", cle: "Clé du capitaine : au 30e vote, ou 2 % à la malle", bois: "#3A2A1E", fer: "#F2CB7E", elio: true, lots: [
+      ["La solde du capitaine", 26], ["Diamants de contrebande", 20], ["Deux clés de malle", 16], ["Un trident (le propriétaire n'en a plus besoin)", 12],
+      ["Un totem porte-bonheur", 10], ["Un cœur de la mer", 8], ["La cassette d'émeraudes", 6], ["LE MAGOT DU CAPITAINE", 2, 1]]}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+  const dessin = (c, i) => {
+    const sangles = i === 0
+      ? `<rect x="62" y="58" width="76" height="8" fill="${c.fer}"/><rect x="62" y="112" width="76" height="8" fill="${c.fer}"/><rect x="84" y="44" width="5" height="90" fill="#3A2A1E" opacity=".5"/><rect x="111" y="44" width="5" height="90" fill="#3A2A1E" opacity=".5"/>`
+      : `<rect x="78" y="44" width="12" height="90" fill="${c.fer}"/><rect x="112" y="44" width="12" height="90" fill="${c.fer}"/><rect x="56" y="70" width="90" height="6" fill="#1C1712" opacity=".6"/>`
+        + (i === 2 ? `<rect x="56" y="122" width="14" height="14" fill="${c.fer}"/><rect x="132" y="122" width="14" height="14" fill="${c.fer}"/><rect x="56" y="44" width="14" height="14" fill="${c.fer}"/><rect x="132" y="44" width="14" height="14" fill="${c.fer}"/>` : "");
+    const corps = i === 0
+      ? `<rect x="62" y="44" width="76" height="90" fill="${c.bois}"/>`
+      : `<rect x="56" y="44" width="90" height="92" fill="${c.bois}"/><rect x="56" y="44" width="90" height="28" fill="${c.bois}" stroke="#1C1712" stroke-width="2"/>`;
+    const serrure = i === 0 ? "" : `<rect x="94" y="66" width="14" height="18" fill="${i === 2 ? "#3CC8BE" : "#2A2620"}"/>`;
+    const halo = c.elio ? `<circle cx="100" cy="90" r="78" fill="url(#h${i})"/>` : "";
+    return `<svg viewBox="0 0 200 150" role="img" aria-label="${esc(c.nom)}"><defs><radialGradient id="h${i}"><stop offset="0" stop-color="#3CC8BE" stop-opacity=".45"/><stop offset="1" stop-color="#3CC8BE" stop-opacity="0"/></radialGradient></defs>${halo}<ellipse cx="100" cy="140" rx="62" ry="8" fill="#1C1712" opacity=".55"/>${corps}${sangles}${serrure}</svg>`;
+  };
+
+  document.getElementById("liste-crates").innerHTML = CRATES.map((c, i) => {
+    const total = c.lots.reduce((s, l) => s + l[1], 0);
+    return `<article class="crate">${dessin(c, i)}<h3>${esc(c.nom)}</h3><p class="cle">${esc(c.cle)}</p><ul class="lots">${
+      c.lots.map(l => `<li><span class="${l[2] ? "rare" : ""}">${esc(l[0])}</span><span class="pc">${Math.round(l[1] * 1000 / total) / 10} %</span></li>`).join("")
+    }</ul></article>`;
+  }).join("");
+
+  const ul = document.getElementById("sites");
+  ul.innerHTML = SITES.map(s => `<li><a href="${esc(s.adresse)}" rel="noopener" target="_blank">${esc(s.nom)}<span aria-hidden="true">›</span></a></li>`).join("");
+  document.getElementById("sites-vide").hidden = SITES.length > 0;
+
+  const et = document.getElementById("etoiles");
+  let g = 7;
+  const hasard = () => (g = g * 16807 % 2147483647) / 2147483647;
+  et.innerHTML = Array.from({length: 70}, () => {
+    const t = hasard() < .2 ? 4 : 2;
+    return `<rect x="${Math.round(hasard() * 1200)}" y="${Math.round(hasard() * 300)}" width="${t}" height="${t}" opacity="${(.3 + hasard() * .6).toFixed(2)}"/>`;
+  }).join("");
+
+  const b = document.getElementById("copier");
+  b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("adresse").textContent);
+      b.textContent = "Copiée !";
+    } catch (e) {
+      b.textContent = "Copie refusée : nemelio.fr";
+    }
+    setTimeout(() => { b.textContent = "Copier l'adresse"; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
