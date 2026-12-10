@@ -70,6 +70,8 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--laiton2)}
 footer{background:var(--goudron);color:var(--ombre);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
 footer p{margin:0}
+footer .credits{margin-top:14px;padding-top:12px;border-top:1px solid var(--pont);font-size:14px;line-height:1.6}
+footer .credits p{flex:1 1 100%;max-width:none}
 @keyframes derive{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(0,-10px) rotate(4deg)}}
 .tonneau-volant{animation:derive 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:reduce){.tonneau-volant{animation:none}html{scroll-behavior:auto}}
@@ -135,7 +137,7 @@ footer p{margin:0}
   </svg>
   <div class="txt">
     <h1>Nemelio</h1>
-    <p class="sous">Un Skyblock esprit 1.8. Ton navire a coulé, ton île tient dans un mouchoir de poche, et il te reste un tonneau. Bonne chance.</p>
+    <p class="sous">Un Skyblock aux donjons uniques. Ton navire a coulé, ton île tient dans un mouchoir de poche, et il te reste un tonneau. Bonne chance.</p>
     <div class="ip"><span id="adresse">nemelio.fr</span><button id="copier" type="button">Copier l'adresse</button></div>
     <p class="etat">Minecraft Java <b>26.3</b> · ouverture <b>bientôt</b>, le serveur est encore en essais.</p>
   </div>
@@ -188,6 +190,15 @@ footer p{margin:0}
   <div class="in">
     <p><b class="px" style="color:var(--laiton);font-size:20px">Nemelio</b> · Les naufragés de l'Élio</p>
     <p>Serveur non officiel, sans lien avec Mojang ni Microsoft.</p>
+  </div>
+  <div class="in credits" id="credits">
+    <p><b style="color:var(--laiton)">Crédits</b> ·
+      Terrain du spawn : <a href="https://www.planetminecraft.com/project/bramblewick-4-096-x-4-096-realistic-terrain-26-x-only/" rel="noopener">Bramblewick</a>, par Reer123 (Planet Minecraft) ·
+      Épave de l'Élio : d'après <a href="https://www.planetminecraft.com/project/vagabond-of-the-night-pirate-ship/" rel="noopener">Vagabond of the Night</a>, par Jack_Sarrow (Planet Minecraft), retravaillée par Nemelio ·
+      Modèles animés : <a href="https://github.com/toxicity188/BetterModel" rel="noopener">BetterModel</a> (MIT) ·
+      Îles : <a href="https://github.com/BentoBoxWorld/BentoBox" rel="noopener">BentoBox</a> et <a href="https://github.com/BentoBoxWorld/BSkyBlock" rel="noopener">BSkyBlock</a> (EPL-2.0) ·
+      Serveur <a href="https://papermc.io" rel="noopener">Paper</a>.
+      Minecraft est une marque de Mojang ; Nemelio n'est ni approuvé ni associé à Mojang.</p>
   </div>
 </footer>
 
