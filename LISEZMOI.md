@@ -1,6 +1,6 @@
 # Site Nemelio Skyblock
 
-Site statique servi par GitHub Pages (gratuit, aucune facture possible, DEC-34). Pas de framework : HTML, CSS et un peu de JavaScript. Polices et images servies par le site lui-même (aucune requête vers un tiers, pas de cookie).
+Site statique servi par GitHub Pages (gratuit, aucune facture possible, DEC-34). Adresse : https://mc.nemelio.fr (fichier `CNAME` ; enregistrement `CNAME mc → nemeliogit.github.io` dans Cloudflare, nuage gris). Ce qui est sur `main` est en ligne. Pas de framework : HTML, CSS et un peu de JavaScript. Polices et images servies par le site lui-même (aucune requête vers un tiers, pas de cookie).
 
 ## Changer quelque chose sans toucher au code
 
