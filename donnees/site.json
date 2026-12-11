@@ -1,0 +1,31 @@
+{
+  "_aide": "Réglages généraux du site. Après une modification : python outils/construire.py. Voir LISEZMOI.md.",
+  "nom": "Nemelio",
+  "nom_long": "Nemelio Skyblock",
+  "accroche": "Un Skyblock aux donjons uniques",
+  "devise": "Les naufragés de l'Élio",
+  "domaine": "https://mc.nemelio.fr",
+  "adresse_jeu": "play.nemelio.fr",
+  "version_jeu": "Java 26.3",
+  "edition": "Java",
+  "age_minimum": 13,
+  "contact": "contact@nemelio.fr",
+  "image_partage": "assets/img/partage-v2.jpg",
+  "statut": "beta-fermee",
+  "statut_textes": {
+    "beta-fermee": "Bêta fermée · ouverture prochaine",
+    "ouvert": "Serveur ouvert",
+    "maintenance": "En maintenance"
+  },
+  "liens": {
+    "discord": "",
+    "wiki": "",
+    "boutique": "/boutique/",
+    "vote": "/voter/"
+  },
+  "etat_serveur": {
+    "_aide": "Affiche « en ligne, N joueurs » sur l'accueil. Désactivé : le service mcsrvstat.us est un tiers qui voit l'adresse IP du visiteur (à déclarer dans la page Confidentialité avant d'activer).",
+    "actif": false,
+    "api": "https://api.mcsrvstat.us/3/"
+  }
+}

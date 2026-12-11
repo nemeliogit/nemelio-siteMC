@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>%%TITRE%%</title>
+  <meta name="description" content="%%DESCRIPTION%%">
+  <meta name="robots" content="%%ROBOTS%%">
+  <link rel="canonical" href="%%URL%%">
+  <meta name="theme-color" content="#1C1712">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="{{nom_long}}">
+  <meta property="og:title" content="%%TITRE%%">
+  <meta property="og:description" content="%%DESCRIPTION%%">
+  <meta property="og:url" content="%%URL%%">
+  <meta property="og:image" content="%%IMAGE%%">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/icone-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/pixelify-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>%%PRECHARGE%%
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("mvt");setTimeout(function(){if(!window.Nemelio)d.classList.remove("mvt")},4000)}})(document.documentElement)</script>
+  <script src="/assets/js/commun.js" defer></script>%%SCRIPTS%%
+</head>
+<body class="%%CLASSE%%" data-amb-page="%%AMB%%">
+  <div class="fond-scene" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progression" aria-hidden="true"></div>
+  <a class="saut" href="#contenu">Aller au contenu</a>
+  <header class="entete" data-entete>
+    <div class="conteneur entete-in">
+      <a class="marque" href="/" aria-label="{{nom_long}}, accueil">
+        <img src="/assets/img/embleme.svg" alt="" width="38" height="38">
+        <span>Nemelio</span>
+      </a>
+      <span class="etat-beta" data-bandeau-beta><span class="point"></span>{{statut_textes.beta-fermee}}</span>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+          %%NAV%%
+        <div class="nav-mobile-pied">
+          <p class="discret petit">Adresse du serveur</p>
+          <button class="bouton clair copie" type="button" data-copier="{{adresse_jeu}}">{{adresse_jeu}} · Copier</button>
+        </div>
+      </nav>
+      <a class="bouton petit jouer-entete" href="/#jouer">Jouer</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span></button>
+    </div>
+  </header>
+  <main id="contenu">
+%%CORPS%%
+  </main>
+  <footer class="pied" data-amb="nuit">
+    <div class="conteneur">
+      <div class="pied-appel">
+        <div>
+          <p class="surtitre">Monte à bord</p>
+          <h2>Ton île t'attend au-dessus des nuages</h2>
+        </div>
+        <div class="fiche-serveur">
+          <img class="icone-serveur" src="/assets/img/embleme.svg" alt="" width="64" height="64" loading="lazy">
+          <span class="nom">{{nom_long}}</span>
+          <span class="reseau attente" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span>
+          <span class="motd"><b>{{devise}}</b> · <i>{{statut_textes.beta-fermee}}</i></span>
+          <div class="adresse"><code>{{adresse_jeu}}</code><button class="bouton petit copie" type="button" data-copier="{{adresse_jeu}}">Copier<span class="sr"> l'adresse {{adresse_jeu}}</span></button></div>
+        </div>
+      </div>
+      <div class="colonnes">
+        <div>
+          <img class="logo" src="/assets/img/logo-horizontal.svg" alt="Nemelio Skyblock, les naufragés de l'Élio" width="220" height="85" loading="lazy">
+          <p>{{accroche}}. Serveur Minecraft {{edition}} francophone, pour les {{age_minimum}} ans et plus.</p>
+        </div>
+        <div>
+          <h3>Jouer</h3>
+          <ul>
+            <li><a href="/serveur/">Le serveur</a></li>
+            <li><a href="/#jouer">Comment jouer</a></li>
+            <li><a href="/voter/">Voter</a></li>
+            <li><a href="/boutique/">Boutique</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="/reglement/">Règlement</a></li>
+            <li><a href="/mentions-legales/">Mentions légales</a></li>
+            <li><a href="/confidentialite/">Confidentialité</a></li>
+            <li><a href="/credits/">Crédits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Communauté</h3>
+          <ul data-liens-communaute>
+            <li><span class="discret">Discord : bientôt</span></li>
+            <li><a href="mailto:{{contact}}">{{contact}}</a></li>
+          </ul>
+        </div>
+      </div>
+      <span class="mot-geant" aria-hidden="true">NEMELIO</span>
+      <div class="bas">
+        <span>© %%ANNEE%% Nemelio · PAS UN PRODUIT MINECRAFT OFFICIEL. NON APPROUVÉ OU ASSOCIÉ À MOJANG OU MICROSOFT.</span>
+        <span>Site sans publicité ni traceur.</span>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

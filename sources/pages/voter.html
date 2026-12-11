@@ -1,0 +1,73 @@
+<!--{"titre": "Voter pour le serveur", "description": "Vote pour Nemelio Skyblock sur les sites de classement : chaque vote te rapporte des clés de caisses et des pièces en jeu, même si tu n'es pas connecté.", "chemin": "voter/", "nav": "voter", "scripts": ["voter.js"], "priorite": "0.9", "ambiance": "ciel"}-->
+    <section class="page-tete" data-amb="ciel" aria-labelledby="t-voter">
+      <div class="conteneur">
+        <p class="surtitre"><span class="num">Voter</span>Fais monter l'Élio</p>
+        <h1 id="t-voter" data-mots>Un vote, une clé</h1>
+        <p class="chapeau" data-revele>Chaque vote fait monter Nemelio dans les classements et te rapporte des clés de caisses et des pièces. Pas besoin d'être connecté : tout t'attend en jeu, tape <b>/vote</b> pour le récolter.</p>
+        <img class="ilot-tete flotte" src="/assets/img/affiches/ilot-c.webp" alt="" width="440" height="600" decoding="async">
+      </div>
+    </section>
+
+    <section class="chapitre voter-etapes" id="voter" data-amb="ciel" aria-labelledby="t-comment">
+      <div class="conteneur">
+        <h2 id="t-comment" class="sr">Comment voter</h2>
+        <ol class="trois-gestes">
+          <li class="geste" data-revele style="--i:0">
+            <span class="geste-n" aria-hidden="true">1</span>
+            <h3>Ton pseudo</h3>
+            <p class="discret">Il reste dans ton navigateur, rien n'est envoyé à Nemelio. Il pré-remplit les sites qui l'acceptent.</p>
+            <form class="champ-pseudo" data-form-pseudo>
+              <label for="pseudo">Pseudo Minecraft</label>
+              <div class="ligne">
+                <input id="pseudo" name="pseudo" autocomplete="nickname" inputmode="text" spellcheck="false" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Ex. Naufrage_42" aria-describedby="pseudo-aide">
+                <button class="bouton petit" type="submit">Retenir</button>
+              </div>
+              <p id="pseudo-aide" class="aide" data-pseudo-aide>3 à 16 caractères : lettres, chiffres et _</p>
+            </form>
+          </li>
+          <li class="geste" data-revele style="--i:1">
+            <span class="geste-n" aria-hidden="true">2</span>
+            <h3>Vote sur chaque site</h3>
+            <ul class="liste-votes" data-sites-vote aria-live="polite">
+              <li class="discret">Chargement des sites…</li>
+            </ul>
+          </li>
+          <li class="geste" data-revele style="--i:2">
+            <span class="geste-n" aria-hidden="true">3</span>
+            <h3>Récolte en jeu</h3>
+            <p class="discret">Connecte-toi et tape la commande. Tes clés et tes pièces t'attendent, même si tu as voté hors ligne.</p>
+            <p class="commande"><code>/vote</code></p>
+            <p class="discret">Les clés s'ouvrent aux caisses du spawn.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="chapitre" data-stats-vote hidden aria-labelledby="titre-stats">
+      <div class="conteneur">
+        <h2 id="titre-stats">Ce mois-ci</h2>
+        <div class="grille" data-stats-contenu></div>
+      </div>
+    </section>
+
+    <section class="chapitre" id="recompenses" data-amb="nuit" aria-labelledby="t-piste">
+      <div class="conteneur">
+        <div class="tete-chapitre">
+          <p class="surtitre"><span class="num">Récompenses</span>La piste des votes</p>
+          <h2 id="t-piste" data-mots>Plus tu votes, plus ça monte</h2>
+          <p class="chapeau" data-revele>Chaque vote compte pour toi, et pour tout le serveur : à chaque palier de la communauté, une vote party arrose tous les joueurs connectés.</p>
+        </div>
+        %%PISTE_VOTES%%
+      </div>
+    </section>
+
+    <section class="chapitre caisses-chapitre" id="caisses" data-amb="camp" aria-labelledby="t-caisses">
+      <div class="conteneur">
+        <div class="tete-chapitre">
+          <p class="surtitre"><span class="num">Caisses</span>Au spawn</p>
+          <h2 id="t-caisses" data-mots>Trois caisses, chances comprises</h2>
+          <p class="chapeau" data-revele>Voici exactement ce qu'il y a dedans, avec les chances réglées sur le serveur. Ces caisses <b>ne s'achètent pas</b> : on ne les ouvre qu'en votant et en jouant.</p>
+        </div>
+        <div class="caisses-grille">%%CAISSES_VOTE%%</div>
+      </div>
+    </section>

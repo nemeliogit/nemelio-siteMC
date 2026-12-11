@@ -1,0 +1,200 @@
+{
+  "_aide": "Généré par outils/caisses_depuis_config.py depuis plugins/nemelio-vote/src/main/resources/config.yml (dépôt nemelio-skyblock). Ne pas modifier à la main : changer le config.yml, puis relancer le script.",
+  "delai_heures": 20,
+  "par_vote": {
+    "cles": {
+      "tonneau": 1
+    },
+    "commandes": [
+      "pieces donner {joueur} 25"
+    ]
+  },
+  "paliers": [
+    {
+      "tous": 7,
+      "cles": {
+        "malle": 1
+      }
+    },
+    {
+      "tous": 30,
+      "cles": {
+        "capitaine": 1
+      }
+    }
+  ],
+  "vote_party": {
+    "objectif": 50,
+    "commandes": [
+      "pieces donner {joueur} 100",
+      "crate cle {joueur} tonneau 2"
+    ]
+  },
+  "caisses": [
+    {
+      "id": "tonneau",
+      "nom": "Tonneau du naufragé",
+      "couleur": "#D2B27A",
+      "cle": "Clé du tonneau",
+      "description_cle": "Un clou tordu. Ça ouvre un tonneau, paraît-il.",
+      "obtenir": "À chaque vote",
+      "lots": [
+        {
+          "nom": "Biscuits de mer (un peu mous)",
+          "chance": 28,
+          "annonce": false
+        },
+        {
+          "nom": "Une poignée d'algues séchées",
+          "chance": 20,
+          "annonce": false
+        },
+        {
+          "nom": "Une bourse trempée",
+          "chance": 20,
+          "annonce": false
+        },
+        {
+          "nom": "Une botte. Une seule.",
+          "chance": 9,
+          "annonce": false
+        },
+        {
+          "nom": "Une bouteille à la mer (vide, hélas)",
+          "chance": 7,
+          "annonce": false
+        },
+        {
+          "nom": "Clous de l'épave",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Un filet à compagnons (1 capture)",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Une clé de malle !",
+          "chance": 3,
+          "annonce": true
+        },
+        {
+          "nom": "Le magot du mousse",
+          "chance": 1,
+          "annonce": true
+        }
+      ]
+    },
+    {
+      "id": "malle",
+      "nom": "Malle d'épave",
+      "couleur": "#8A8F94",
+      "cle": "Clé de la malle",
+      "description_cle": "En fer, rouillée juste ce qu'il faut.",
+      "obtenir": "Tous les 7 votes, ou 3 % au tonneau",
+      "lots": [
+        {
+          "nom": "Des planches presque sèches",
+          "chance": 21,
+          "annonce": false
+        },
+        {
+          "nom": "Une bourse de marin",
+          "chance": 19,
+          "annonce": false
+        },
+        {
+          "nom": "Ferraille de la coque",
+          "chance": 16,
+          "annonce": false
+        },
+        {
+          "nom": "Une longue-vue (fêlée)",
+          "chance": 12,
+          "annonce": false
+        },
+        {
+          "nom": "Un seau de lave (ne demandez pas)",
+          "chance": 10,
+          "annonce": false
+        },
+        {
+          "nom": "Deux clés de tonneau",
+          "chance": 9,
+          "annonce": false
+        },
+        {
+          "nom": "Boutons de laiton",
+          "chance": 5,
+          "annonce": false
+        },
+        {
+          "nom": "Un filet à compagnons (3 captures)",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "La clé du capitaine !",
+          "chance": 2,
+          "annonce": true
+        }
+      ]
+    },
+    {
+      "id": "capitaine",
+      "nom": "Coffre du capitaine",
+      "couleur": "#F2CB7E",
+      "cle": "Clé du capitaine",
+      "description_cle": "En laiton. Elle brille comme un remords.",
+      "obtenir": "Tous les 30 votes, ou 2 % à la malle",
+      "lots": [
+        {
+          "nom": "La solde du capitaine",
+          "chance": 20,
+          "annonce": false
+        },
+        {
+          "nom": "Diamants de contrebande",
+          "chance": 20,
+          "annonce": false
+        },
+        {
+          "nom": "Deux clés de malle",
+          "chance": 16,
+          "annonce": false
+        },
+        {
+          "nom": "Un trident (le propriétaire n'en a plus besoin)",
+          "chance": 12,
+          "annonce": false
+        },
+        {
+          "nom": "Un totem porte-bonheur",
+          "chance": 10,
+          "annonce": false
+        },
+        {
+          "nom": "Un cœur de la mer",
+          "chance": 8,
+          "annonce": false
+        },
+        {
+          "nom": "La cassette d'émeraudes",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Un filet à compagnons (5 captures)",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "LE MAGOT DU CAPITAINE",
+          "chance": 2,
+          "annonce": true
+        }
+      ]
+    }
+  ]
+}

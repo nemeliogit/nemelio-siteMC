@@ -1,0 +1,64 @@
+/* =====================================================================
+   MOUVEMENT : fondus entre pages, révélations au défilement, titres mot à mot,
+   manifeste qui s'allume. Tout est désactivé si le visiteur réduit les animations,
+   et rien n'est caché si le script ne tourne pas (classe .mvt posée par commun.js).
+   Attributs : data-revele (--i = rang), data-mots (titre), data-allume (texte).
+   ===================================================================== */
+
+/* Fondu entre deux pages du site (navigateurs récents ; ailleurs, changement net) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: .32s var(--ease-doux) both vt-sortie; }
+::view-transition-new(root) { animation: .7s var(--ease-sortie) both vt-entree; }
+::view-transition-group(entete) { animation-duration: 0s; }
+@keyframes vt-sortie { to { opacity: 0; transform: translateY(-14px); filter: blur(6px); } }
+@keyframes vt-entree { from { opacity: 0; transform: translateY(26px); filter: blur(8px); } }
+
+.mvt [data-revele] { opacity: 0; transform: translate3d(0, 30px, 0); filter: blur(8px);
+  transition: opacity .9s var(--ease-sortie), transform 1.15s var(--ease-sortie), filter .9s var(--ease-sortie);
+  transition-delay: calc(var(--i, 0) * 90ms); }
+.mvt [data-revele="gauche"] { transform: translate3d(min(-24px, -3vw), 0, 0); }
+.mvt [data-revele="droite"] { transform: translate3d(max(24px, 3vw), 0, 0); }
+.mvt [data-revele="zoom"] { transform: scale(.94); }
+.mvt [data-revele].vu { opacity: 1; transform: none; filter: none; }
+
+/* Titres : chaque mot monte de derrière un masque */
+.mvt [data-mots] .mot { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .02em .12em; margin: -.06em -.02em -.12em; }
+.mvt [data-mots] .mot > span { display: inline-block; transform: translate3d(0, 112%, 0) rotate(5deg); transform-origin: 0 100%;
+  transition: transform 1.05s var(--ease-sortie); transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 60ms); }
+.mvt [data-mots].vu .mot > span { transform: none; }
+.mvt [data-mots]:not(.coupe) { visibility: hidden; }   /* le temps que commun.js coupe le titre en mots (pas de clignement) */
+
+/* Haut de page : l'entrée part au premier affichage, sans attendre le défilement ni le script
+   (le texte d'ouverture est souvent le plus grand élément de la page : il ne doit pas arriver en retard) */
+.mvt main > section:first-child [data-revele] { animation: entree 1s var(--ease-sortie) both; animation-delay: calc(.15s + var(--i, 0) * 90ms); transition: none; }
+.mvt main > section:first-child [data-mots].coupe .mot > span { animation: mot-entree 1.05s var(--ease-sortie) both; animation-delay: calc(.05s + var(--i, 0) * 60ms); transition: none; }
+@keyframes entree { from { opacity: 0; transform: translate3d(0, 24px, 0); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes mot-entree { from { transform: translate3d(0, 112%, 0) rotate(5deg); } to { transform: none; } }
+
+/* Manifeste : les mots s'allument au fil du défilement */
+[data-allume] .m { transition: opacity .35s linear, color .35s linear; }
+.mvt [data-allume] .m { opacity: .17; }
+.mvt [data-allume] .m.on { opacity: 1; }
+[data-allume] .m.fort { color: var(--laiton-clair); }
+[data-allume] .m.elio { color: var(--elio-clair); }
+
+/* Compteurs */
+[data-compte] { font-variant-numeric: tabular-nums; }
+
+/* Flottement doux (îlots, icônes) */
+.flotte { animation: flotte 7s var(--ease-doux) infinite alternate; }
+.flotte.lent { animation-duration: 10s; }
+@keyframes flotte { from { transform: translate3d(0, -8px, 0) rotate(-.6deg); } to { transform: translate3d(0, 10px, 0) rotate(.8deg); } }
+
+/* Barre de progression de la lecture (haut de page) */
+.progression { position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 2px; transform-origin: 0 50%; transform: scaleX(var(--lu, 0)); background: linear-gradient(90deg, var(--elio), var(--laiton-clair)); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .mvt [data-revele], .mvt [data-revele].vu { transform: none; filter: none; transition: opacity .4s linear; transition-delay: 0s; }
+  .mvt [data-mots] .mot > span { transform: none; transition: none; }
+  .mvt [data-allume] .m { opacity: 1; }
+  .flotte, .point, .fiche-serveur .reseau.attente i { animation: none; }
+  .bouton, .puce, .carte, .bulle { transition: none; }
+  .progression { display: none; }
+}

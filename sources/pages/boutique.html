@@ -1,0 +1,53 @@
+<!--{"titre": "Boutique", "description": "La boutique de Nemelio Skyblock : titres, allure, tenues de compagnon et décor d'île. Que du cosmétique et du confort, jamais de caisse au hasard.", "chemin": "boutique/", "nav": "boutique", "scripts": ["boutique.js"], "priorite": "0.8", "ambiance": "lagon"}-->
+    <section class="page-tete boutique-tete" data-amb="lagon" aria-labelledby="t-boutique">
+      <div class="conteneur">
+        <p class="surtitre"><span class="num">Boutique</span>Soutenir le serveur</p>
+        <h1 id="t-boutique" data-mots>Soutenir l'Élio</h1>
+        <p class="chapeau" data-revele>La boutique paiera le serveur. On y vendra de l'allure et du confort, jamais de quoi battre les autres : pas de caisse au hasard, pas de pièces du jeu à vendre, les mêmes prix pour tout le monde.</p>
+        %%MODE_BOUTIQUE%%
+        <img class="ilot-tete flotte" src="/assets/img/affiches/ilot-b.webp" alt="" width="520" height="660" decoding="async">
+      </div>
+    </section>
+
+    <section class="chapitre regles-boutique" data-amb="lagon" aria-labelledby="titre-promesses">
+      <div class="conteneur">
+        <h2 id="titre-promesses" class="petit-titre" data-revele>Nos règles, noir sur blanc</h2>
+        <ul class="sceaux">
+          <li data-revele style="--i:0"><span class="sceau" aria-hidden="true">×</span><h3>Pas de hasard payant</h3><p>Aucune caisse, clé ou pochette surprise ne s'achète. Les caisses du spawn se gagnent seulement en votant et en jouant.</p></li>
+          <li data-revele style="--i:1"><span class="sceau" aria-hidden="true">=</span><h3>Pas de victoire achetée</h3><p>Rien en boutique ne donne d'avantage sur les autres joueurs. Les grades apportent du confort, pas de la puissance.</p></li>
+          <li data-revele style="--i:2"><span class="sceau" aria-hidden="true">✓</span><h3>Paiement sûr</h3><p>À l'ouverture, le paiement se fera chez un prestataire spécialisé, qui gère la carte bancaire. Nemelio ne verra jamais ta carte.</p></li>
+          <li data-revele style="--i:3"><span class="sceau" aria-hidden="true">18</span><h3>Moins de 18 ans ?</h3><p>Il faudra l'accord d'un parent avant tout achat. Ce sera écrit noir sur blanc dans les conditions de vente.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapitre catalogue" data-amb="nuit" aria-label="Articles">
+      <div class="conteneur">
+        <nav class="onglets" aria-label="Catégories">%%ONGLETS%%</nav>
+        <div>%%CATALOGUE%%</div>
+      </div>
+    </section>
+
+    <dialog data-fenetre-achat aria-labelledby="achat-titre">
+      <form method="dialog" class="cadre" data-form-achat>
+        <button class="fermer" value="annuler" aria-label="Fermer">×</button>
+        <h2 id="achat-titre" style="font-size:1.3rem" data-achat-titre>Acheter</h2>
+        <p data-achat-prix class="pixel" style="color:var(--elio-clair);font-size:1.4rem;margin:.2em 0 1em"></p>
+        <div class="champ-pseudo">
+          <label for="achat-pseudo">Pseudo Minecraft qui recevra l'achat</label>
+          <div class="ligne"><input id="achat-pseudo" required maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="nickname" spellcheck="false"></div>
+          <p class="aide">Vérifie bien : l'achat arrive sur ce compte.</p>
+        </div>
+        <div class="champ-don" data-champ-don hidden>
+          <label for="achat-montant">Montant du don (euros)</label>
+          <input id="achat-montant" type="number" min="2" max="100" step="1" value="5" inputmode="numeric">
+        </div>
+        <label class="case"><input type="checkbox" required data-case-cgv> J'ai lu et j'accepte les <a href="/cgv/" target="_blank" rel="noopener">conditions de vente</a>. Je demande la livraison immédiate en jeu et je renonce donc à mon droit de rétractation.</label>
+        <label class="case"><input type="checkbox" required data-case-age> J'ai 18 ans, ou un parent est d'accord pour cet achat.</label>
+        <p class="aide erreur" data-achat-erreur role="alert"></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+          <button class="bouton" value="payer" data-achat-payer>Continuer vers le paiement</button>
+          <button class="bouton bois" value="annuler" formnovalidate>Annuler</button>
+        </div>
+      </form>
+    </dialog>

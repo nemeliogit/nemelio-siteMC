@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>affiche</title>
+<!-- Page d'atelier (non liée au site) : rend une scène 3D à l'image près pour fabriquer les affiches de secours.
+     Utilisée par outils/affiches/generer.js ; ?scene=accueil|accueil-mobile|ilot-a|ilot-b|ilot-c|partage -->
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .partage { position: fixed; left: 64px; bottom: 64px; font: 700 64px/1 "Pixelify Sans"; color: #F2CB7E; text-shadow: 0 4px 30px rgba(0,0,0,.5); }
+  .partage small { display: block; font: 700 24px/1 "Bricolage Grotesque"; letter-spacing: .2em; text-transform: uppercase; color: #9DF0E6; margin-bottom: 18px; }
+  .partage em { font-style: normal; color: #9DF0E6; }
+  .partage img { position: fixed; left: 64px; top: 56px; width: 300px; }
+  @font-face { font-family: "Pixelify Sans"; src: url("/assets/fonts/pixelify-sans-latin-wght.woff2"); font-weight: 400 700; }
+  @font-face { font-family: "Bricolage Grotesque"; src: url("/assets/fonts/bricolage-grotesque-latin-wght.woff2"); font-weight: 200 800; }
+</style>
+<canvas></canvas>
+<script type="module">
+import { Vue, Blocs, chargerBin, lireNVX, figerHorloge } from "/assets/js/3d/moteur.js";
+import { monterAccueil } from "/assets/js/3d/scenes.js";
+const scene = new URLSearchParams(location.search).get("scene") || "accueil";
+const canvas = document.querySelector("canvas");
+let vue;
+if (scene.startsWith("accueil") || scene === "partage") {
+  ({ vue } = await monterAccueil(canvas, { mobile: scene === "accueil-mobile" }));
+  if (scene === "partage") {
+    vue.decalage = [.32, .02];
+    document.body.insertAdjacentHTML("beforeend", '<div class="partage"><img src="/assets/img/logo-horizontal.svg" alt=""><small>Serveur Minecraft Skyblock</small>Un Skyblock aux<br><em>donjons uniques</em></div>');
+  }
+} else {
+  vue = new Vue(canvas, { ambiance: "crepuscule", ciel: false, fov: 24 });
+  const b = vue.ajouter(new Blocs(lireNVX(await chargerBin("/assets/3d/" + scene + ".nvz"))));
+  const [w, h, p] = b.taille, R = Math.max(Math.hypot(w, p) * .5, h * .55), d = R / Math.tan(vue.fov / 2) * 1.12;
+  b.rotation = .5;
+  vue.cam.oeil = [0, h * .5 + d * .25, d]; vue.cam.cible = [0, h * .5, 0];
+}
+await document.fonts.ready;
+figerHorloge(0);
+const n0 = vue.images || 0;
+const attendre = setInterval(() => { if ((vue.images || 0) > n0 + 1 || ((vue.images || 0) > n0 && performance.now() > 4000)) { clearInterval(attendre); setTimeout(() => (document.title = "pret"), 200); } else vue.redessiner(); }, 100);
+</script>
+</html>
