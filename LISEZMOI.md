@@ -31,7 +31,7 @@ Dans les sources, `{{adresse_jeu}}` (ou toute autre clé de `site.json`) est rem
 
 - Chaque page indexée porte ses données structurées schema.org (site, serveur, FAQ de la page du serveur, fil d'Ariane), et `llms.txt` résume le serveur pour les IA : tout est écrit par `construire.py` depuis `donnees/`, rien à toucher à la main.
 - Après une publication importante : `python outils/indexnow.py` prévient Bing et les autres moteurs IndexNow (clé publique `indexnow_cle` de `site.json`).
-- Statistiques de recherche (sans traceur sur le site) : Google Search Console et Bing Webmaster Tools, propriété `https://mc.nemelio.fr/`.
+- Statistiques de recherche (sans traceur sur le site) : Google Search Console et Bing Webmaster Tools, propriété `https://mc.nemelio.fr/`. Le fichier `google8f61b9ee96448ffc.html` à la racine prouve à Google que le site est à nous : ne pas le supprimer.
 
 ## Essayer en local
 
