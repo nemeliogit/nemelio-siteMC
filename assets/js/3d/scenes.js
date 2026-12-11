@@ -1,11 +1,11 @@
 /* Nemelio · les scènes 3D du site, montées sur le moteur maison (moteur.js).
    Chaque fonction reçoit un <canvas> et renvoie de quoi piloter la scène depuis la page.
-   Les données viennent de /assets/3d/ : scènes en blocs (.bin, générées par outils/3d/) et modèles (.json + .png). */
+   Les données viennent de /assets/3d/ : scènes en blocs (.nvz = NVX1 compressé en gzip, générées par outils/3d/) et modèles (.json + .png). */
 import { Vue, Blocs, Modele, Particules, Nuages, chargerBin, lireNVX, chargerModele, mouvementReduit } from "./moteur.js";
 
 const R3D = "/assets/3d/";
 const lisse = (a, b, k) => a + (b - a) * k;
-const blocs = async (nom, opts) => new Blocs(lireNVX(await chargerBin(R3D + nom + ".bin")), opts);
+const blocs = async (nom, opts) => new Blocs(lireNVX(await chargerBin(R3D + nom + ".nvz")), opts);
 const modele = async (nom, opts) => new Modele(await chargerModele(R3D + "modeles/" + nom), opts);
 
 /* ------------------------------------------------------------------ ouverture : Brise-Voile et l'épave

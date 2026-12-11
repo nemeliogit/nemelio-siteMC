@@ -26,7 +26,7 @@
   <link rel="preload" href="/assets/fonts/pixelify-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>%%PRECHARGE%%
   <link rel="stylesheet" href="/assets/css/site.css">
-  <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("mvt")})(document.documentElement)</script>
+  <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("mvt");setTimeout(function(){if(!window.Nemelio)d.classList.remove("mvt")},4000)}})(document.documentElement)</script>
   <script src="/assets/js/commun.js" defer></script>%%SCRIPTS%%
 </head>
 <body class="%%CLASSE%%" data-amb-page="%%AMB%%">

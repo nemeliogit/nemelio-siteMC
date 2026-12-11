@@ -63,6 +63,7 @@
       var s = document.createElement("span"), d = document.createElement("span");
       s.className = "mot"; d.textContent = mot; d.style.setProperty("--i", i); s.appendChild(d); return s;
     });
+    el.classList.add("coupe");
   });
   var allumes = [];
   document.querySelectorAll("[data-allume]").forEach(function (el) {

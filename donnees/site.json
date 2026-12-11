@@ -10,6 +10,7 @@
   "edition": "Java",
   "age_minimum": 13,
   "contact": "contact@nemelio.fr",
+  "image_partage": "assets/img/partage-v2.jpg",
   "statut": "beta-fermee",
   "statut_textes": {
     "beta-fermee": "Bêta fermée · ouverture prochaine",

@@ -175,7 +175,7 @@
 .bulle-queue { position: absolute; z-index: 3; width: 12px; height: 12px; background: var(--toile); transform: translate(-50%, -18px); opacity: 0; transition: opacity .25s;
   clip-path: polygon(0 0, 100% 0, 100% 33%, 66% 33%, 66% 66%, 33% 66%, 33% 100%, 0 100%); }
 .bulle-queue.vu { opacity: 1; }
-.bulle b { display: block; font: 700 .78rem/1 var(--f-texte); letter-spacing: .08em; text-transform: uppercase; color: var(--elio-ombre); margin-bottom: 5px; }
+.bulle b { display: block; font: 700 .78rem/1 var(--f-texte); letter-spacing: .08em; text-transform: uppercase; color: var(--elio-encre); margin-bottom: 5px; }
 
 /* ---------- Bords au pixel entre deux ambiances ---------- */
 .bord { position: absolute; left: 0; right: 0; height: 48px; pointer-events: none; background: var(--bord-couleur, var(--toile));

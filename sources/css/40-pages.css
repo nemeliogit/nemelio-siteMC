@@ -221,7 +221,7 @@
 /* ---------- Rejoindre (toile claire) ---------- */
 .jouer { --texte: var(--goudron); --texte-doux: #5C4D36; --titre: var(--bois-1); background: var(--toile); color: var(--goudron); --bord-couleur: var(--toile); margin-block: 48px; }
 .jouer h2 { color: var(--bois-1); }
-.jouer .surtitre { color: var(--elio-ombre); }
+.jouer .surtitre { color: var(--elio-encre); }
 .jouer .surtitre .num { color: var(--laiton-ombre); }
 .jouer .encart { max-width: 760px; margin: 0 auto 40px; color: var(--goudron); background: rgba(196,141,63,.14); border-left-color: var(--laiton); }
 .jouer b, .jouer strong { color: var(--bois-0); }
@@ -252,10 +252,10 @@ body.accueil .pied-appel { display: none; }
 .bande { position: relative; padding-block: clamp(64px, 8vw, 112px); }
 .bande-toile { background: var(--toile); color: var(--goudron); --texte: var(--goudron); --texte-doux: #5C4D36; --titre: var(--bois-1); --filet: rgba(28,23,18,.14); }
 .bande-toile h2 { color: var(--bois-1); }
-.bande-toile a { color: var(--elio-ombre); }
+.bande-toile a { color: var(--elio-encre); }
 .bande-toile a:hover { color: var(--bois-0); }
 .bande-toile b, .bande-toile strong { color: var(--bois-0); }
-.bande-toile .surtitre { color: var(--elio-ombre); }
+.bande-toile .surtitre { color: var(--elio-encre); }
 .bande-toile .carte { background: var(--papier); border-color: #D6C6A2; }
 .bande-toile .carte p { color: #5C4D36; }
 .bande-toile .carte h3 { color: var(--bois-1); }

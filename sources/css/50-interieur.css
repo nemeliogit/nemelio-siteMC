@@ -18,7 +18,7 @@
 .recit-tete .descendre { position: static; margin-top: 34px; }
 .legende-photo { position: absolute; right: var(--gouttiere); bottom: 22px; margin: 0; font: 600 .74rem/1 var(--f-texte); letter-spacing: .12em; text-transform: uppercase; color: rgba(237, 227, 204, .6); }
 @media (max-width: 760px) {
-  .recit-photo img { object-position: 30% 40%; }
+  .recit-photo img { object-position: 47% 60%; }
   .recit-tete::before { background: linear-gradient(180deg, rgba(14, 18, 32, .5) 0%, transparent 25%, rgba(14, 18, 32, .55) 55%, rgba(14, 18, 32, .9) 100%); }
   .legende-photo { top: 92px; bottom: auto; right: auto; left: var(--gouttiere); }
 }
@@ -49,7 +49,7 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, .35); transform: rotate(-1.2deg); }
 .registre::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(122, 82, 34, .3); pointer-events: none; }
 .registre figcaption { display: grid; gap: 4px; margin-bottom: 18px; }
-.registre figcaption span { font: 700 .72rem/1 var(--f-texte); letter-spacing: .16em; text-transform: uppercase; color: var(--elio-ombre); }
+.registre figcaption span { font: 700 .72rem/1 var(--f-texte); letter-spacing: .16em; text-transform: uppercase; color: var(--elio-encre); }
 .registre figcaption b { font: 700 clamp(1.5rem, 2.6vw, 2rem)/1 var(--f-titre); color: var(--bois-1); }
 .registre-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .registre-table th, .registre-table td { text-align: left; padding: 10px 8px 10px 0; vertical-align: baseline; }
@@ -64,7 +64,7 @@
 .cachet small { font: 700 .55rem/1.2 var(--f-texte); letter-spacing: .1em; text-transform: uppercase; }
 .mvt .registre .cachet { opacity: 0; transform: rotate(-14deg) scale(1.8); transition: opacity .25s ease 1.2s, transform .45s var(--ease-ressort) 1.2s; }
 .mvt .registre.vu .cachet { opacity: 1; transform: rotate(-14deg) scale(1); }
-@media (max-width: 560px) { .registre-table thead { display: none; } .registre-table tbody tr { display: grid; grid-template-columns: 2.6em 1fr; } .registre-table tbody td:last-child { grid-column: 2; padding-top: 0; } .cachet { width: 88px; height: 88px; font-size: 1rem; bottom: -30px; } }
+@media (max-width: 560px) { .registre { background-image: none; } .registre-table thead { display: none; } .registre-table tbody tr { display: grid; grid-template-columns: 2.6em 1fr; border-bottom: 1px solid rgba(122, 82, 34, .18); } .registre-table tbody th { padding-bottom: 2px; } .registre-table tbody td:last-child { grid-column: 2; padding-top: 0; } .cachet { width: 88px; height: 88px; font-size: 1rem; bottom: -30px; } }
 
 /* la tempête : cendre qui balaie l'écran, texte qui s'allume */
 .tempete { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(120px, 18vw, 240px); }
@@ -217,10 +217,10 @@
 .feuille::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 6px; background: linear-gradient(90deg, var(--papier) 50%, transparent 0) 0 0 / 12px 6px; }
 .feuille > * { max-width: 72ch; }
 .feuille h2 { color: var(--bois-1); scroll-margin-top: 110px; padding-top: .2em; }
-.feuille a { color: var(--elio-ombre); }
+.feuille a { color: var(--elio-encre); }
 .feuille a:hover { color: var(--bois-0); }
 .feuille b, .feuille strong { color: var(--bois-0); }
-.feuille .discret { color: #7A6A4F; }
+.feuille .discret { color: #66573F; }
 .feuille li::marker { color: var(--laiton-ombre); }
 @media (max-width: 900px) {
   .feuille-grille { grid-template-columns: minmax(0, 1fr); }
@@ -251,3 +251,6 @@
 
 .page-tete.merci { min-height: 70svh; }
 .perdu .surtitre { justify-content: center; }
+
+/* ---------- Sans WebGL 2, ou si une scène échoue : on retire la scène, le texte et les photos suffisent ---------- */
+.sans-3d .scene3d:not(.ciel-scene), .scene3d.en-panne:not(.ciel-scene), .sans-3d .caresser { display: none !important; }

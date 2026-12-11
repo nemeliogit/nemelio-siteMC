@@ -14,7 +14,7 @@
   --toile: #EDE3CC; --toile-2: #D6C6A2; --toile-3: #A8936B; --papier: #F4EDDC;
   /* laiton, élio, ronce */
   --laiton: #C48D3F; --laiton-clair: #F2CB7E; --laiton-ombre: #7A5222;
-  --elio: #3CC8BE; --elio-clair: #9DF0E6; --elio-ombre: #1C7C83;
+  --elio: #3CC8BE; --elio-clair: #9DF0E6; --elio-ombre: #1C7C83; --elio-encre: #176A70; /* élio lisible sur toile et papier (5:1) */
   --ronce: #557A3C; --ronce-clair: #8DB86A; --ronce-sombre: #2F4527; --baie: #8E2B3F;
   --succes: #6FAE4A; --erreur: #C8553D;
   /* rôles */
