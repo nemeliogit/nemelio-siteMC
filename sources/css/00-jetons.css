@@ -1,0 +1,34 @@
+/* =====================================================================
+   JETONS DE LA MARQUE : le seul fichier à changer pour habiller une autre
+   activité Nemelio avec le même gabarit (couleurs, polices, rythmes).
+   Charte : docs/identite/7.6-CHARTE-GRAPHIQUE.md (dépôt nemelio-skyblock).
+   ===================================================================== */
+@font-face { font-family: "Pixelify Sans"; src: url("/assets/fonts/pixelify-sans-latin-wght.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("/assets/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  /* bois d'épave, goudron, nuit */
+  --goudron: #1C1712; --bois-0: #241B14; --bois-1: #3A2A1E; --bois-2: #5E4632; --bois-3: #8C6B4A;
+  --nuit-0: #070910; --nuit-1: #0E1220; --nuit-2: #171D33; --nuit-3: #2A3256;
+  /* toile de voile */
+  --toile: #EDE3CC; --toile-2: #D6C6A2; --toile-3: #A8936B; --papier: #F4EDDC;
+  /* laiton, élio, ronce */
+  --laiton: #C48D3F; --laiton-clair: #F2CB7E; --laiton-ombre: #7A5222;
+  --elio: #3CC8BE; --elio-clair: #9DF0E6; --elio-ombre: #1C7C83;
+  --ronce: #557A3C; --ronce-clair: #8DB86A; --ronce-sombre: #2F4527; --baie: #8E2B3F;
+  --succes: #6FAE4A; --erreur: #C8553D;
+  /* rôles */
+  --fond: var(--goudron); --texte: var(--toile); --texte-doux: #BFB396; --titre: var(--laiton-clair);
+  --actif: var(--elio); --actif-texte: #06231F; --filet: rgba(237, 227, 204, .14);
+  /* polices */
+  --f-titre: "Pixelify Sans", ui-monospace, "Courier New", monospace;
+  --f-texte: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* rythmes */
+  --largeur: 1240px; --gouttiere: clamp(20px, 4.5vw, 56px);
+  --rayon: 4px; --pixel: 4px;
+  --ease-sortie: cubic-bezier(.16, 1, .3, 1); --ease-ressort: cubic-bezier(.34, 1.56, .64, 1); --ease-doux: cubic-bezier(.65, 0, .35, 1);
+  --t-court: .25s; --t-moyen: .6s; --t-long: 1.1s;
+  /* ambiances de la descente (fond fixe qui se fond d'une section à l'autre) */
+  --amb-ciel: #2A3256; --amb-crepuscule: #3A3150; --amb-nuit: #0E1220; --amb-profondeurs: #0A0812; --amb-forge: #140907;
+  --amb-camp: #1C1712; --amb-toile: #EDE3CC;
+}
