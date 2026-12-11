@@ -14,6 +14,7 @@
   }).catch(function () {});
 
   var fen = $("[data-fenetre-achat]"), form = $("[data-form-achat]"), err = $("[data-achat-erreur]");
+  if (!fen || !form) return;   // mode aperçu : la fenêtre d'achat n'est pas dans la page (outils/construire.py)
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-acheter]"); if (!b || !cat) return;
     choisi = cat.articles.filter(function (a) { return a.id === b.getAttribute("data-acheter"); })[0];

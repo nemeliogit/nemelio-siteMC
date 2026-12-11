@@ -149,6 +149,9 @@
    ],
    "gardien": "contremaitre",
    "boss": "mere_echos",
+   "gardien_niveaux": [
+    3
+   ],
    "accroche": "Des galeries d'améthyste, des mineurs qui n'ont jamais remonté.",
    "couleur": "#B48EE0"
   },
@@ -159,6 +162,9 @@
    "niveaux": [],
    "gardien": null,
    "boss": null,
+   "gardien_niveaux": [
+    3
+   ],
    "accroche": "Des rayonnages sans fin et des grimoires qui mordent.",
    "couleur": "#4C5F86"
   },
@@ -215,6 +221,9 @@
    ],
    "gardien": "contremaitre_fours",
    "boss": "maitre_forge",
+   "gardien_niveaux": [
+    3
+   ],
    "accroche": "Le Nether sans dimension : la lave, les soufflets et le marteau.",
    "couleur": "#E0603A"
   },
@@ -225,6 +234,9 @@
    "niveaux": [],
    "gardien": null,
    "boss": null,
+   "gardien_niveaux": [
+    3
+   ],
    "accroche": "Des marais noyés sous les ronces.",
    "couleur": "#557A3C"
   }
