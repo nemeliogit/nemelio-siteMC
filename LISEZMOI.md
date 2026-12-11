@@ -27,6 +27,12 @@ Dans les sources, `{{adresse_jeu}}` (ou toute autre clé de `site.json`) est rem
 - Le gabarit (jetons, composants, mouvement, 3D) et comment le reprendre pour une autre activité : `docs/GABARIT.md`.
 - `docs/` : procédures pour Lucas, vote, boutique, compte rendu. Aucun secret.
 
+## Référencement (Google, Bing, assistants IA)
+
+- Chaque page indexée porte ses données structurées schema.org (site, serveur, FAQ de la page du serveur, fil d'Ariane), et `llms.txt` résume le serveur pour les IA : tout est écrit par `construire.py` depuis `donnees/`, rien à toucher à la main.
+- Après une publication importante : `python outils/indexnow.py` prévient Bing et les autres moteurs IndexNow (clé publique `indexnow_cle` de `site.json`).
+- Statistiques de recherche (sans traceur sur le site) : Google Search Console et Bing Webmaster Tools, propriété `https://mc.nemelio.fr/`.
+
 ## Essayer en local
 
 `python -m http.server 8642` dans ce dossier, puis http://localhost:8642/.
