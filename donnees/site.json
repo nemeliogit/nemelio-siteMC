@@ -1,5 +1,5 @@
 {
-  "_aide": "Réglages généraux du site. Après une modification : python outils/construire.py (ou laisser faire l'action GitHub). Voir LISEZMOI.md.",
+  "_aide": "Réglages généraux du site. Après une modification : python outils/construire.py. Voir LISEZMOI.md.",
   "nom": "Nemelio",
   "nom_long": "Nemelio Skyblock",
   "accroche": "Un Skyblock aux donjons uniques",
