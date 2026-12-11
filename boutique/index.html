@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr" class="no-js">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Boutique · Nemelio Skyblock</title>
   <meta name="description" content="La boutique de Nemelio Skyblock : titres, allure, tenues de compagnon et décor d&#x27;île. Que du cosmétique et du confort, jamais de caisse au hasard.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://mc.nemelio.fr/boutique/">
   <meta name="theme-color" content="#1C1712">
+  <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Nemelio Skyblock">
@@ -22,30 +23,37 @@
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/icone-180.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/fonts/silkscreen-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/pixelify-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
-  <script>document.documentElement.classList.remove("no-js")</script>
+  <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("mvt")})(document.documentElement)</script>
   <script src="/assets/js/commun.js" defer></script>
   <script src="/assets/js/boutique.js" defer></script>
 </head>
-<body class="">
+<body class="" data-amb-page="nuit">
+  <div class="fond-scene" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progression" aria-hidden="true"></div>
   <a class="saut" href="#contenu">Aller au contenu</a>
-  <div class="bandeau-beta" data-bandeau-beta>Bêta fermée · ouverture prochaine<span class="long"> · liste blanche réservée aux testeurs</span></div>
-  <header class="entete">
-    <div class="conteneur">
+  <header class="entete" data-entete>
+    <div class="conteneur entete-in">
       <a class="marque" href="/" aria-label="Nemelio Skyblock, accueil">
         <img src="/assets/img/embleme.svg" alt="" width="38" height="38">
-        <span>NEMELIO</span>
+        <span>Nemelio</span>
       </a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span></button>
+      <span class="etat-beta" data-bandeau-beta><span class="point"></span>Bêta fermée · ouverture prochaine</span>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="/serveur/">Le serveur</a>
-        <a href="/voter/">Voter</a>
-        <a href="/boutique/" aria-current="page">Boutique</a>
-        <a href="/reglement/">Règlement</a>
-        <a class="bouton petit" href="/#jouer">Jouer</a>
+          <a href="/serveur/" style="--i:0">Le serveur</a>
+          <a href="/voter/" style="--i:1">Voter</a>
+          <a href="/boutique/" aria-current="page" style="--i:2">Boutique</a>
+          <a href="/reglement/" style="--i:3">Règlement</a>
+        <div class="nav-mobile-pied">
+          <p class="discret petit">Adresse du serveur</p>
+          <button class="bouton clair copie" type="button" data-copier="play.nemelio.fr">play.nemelio.fr · Copier</button>
+        </div>
       </nav>
+      <a class="bouton petit jouer-entete" href="/#jouer">Jouer</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span></button>
     </div>
   </header>
   <main id="contenu">
@@ -61,7 +69,7 @@
     <section class="bande" style="padding-top:36px" aria-label="Articles">
       <div class="conteneur">
         <nav class="onglets" aria-label="Catégories"><a href="#cat-elios">Élios</a><a href="#cat-cosmetiques">Cosmétiques</a><a href="#cat-grades">Grades de soutien</a><a href="#cat-soutien">Soutenir le serveur</a></nav>
-        <div><section class="categorie" id="cat-elios" aria-labelledby="t-elios"><h2 id="t-elios">Élios</h2><p class="discret">La monnaie rare de Nemelio, un éclat de cristal turquoise. Elle sert uniquement à acheter des cosmétiques en jeu. Elle ne se convertit jamais en pièces, ne s&#x27;échange pas et ne se rembourse pas en argent.</p><div class="grille articles"><article class="cadre article"><img src="/assets/img/icones/elio.svg" alt="" width="56" height="56" class="icone"><h3>100 Élios</h3><p>100 Élios. Crédités sur ton compte à ta prochaine connexion.</p><div class="pied-article"><span class="prix">1,99 €</span><span class="pastille">Bientôt</span></div></article><article class="cadre article"><img src="/assets/img/icones/elio.svg" alt="" width="56" height="56" class="icone"><h3>330 Élios</h3><p>300 Élios + 30 offerts. Crédités sur ton compte à ta prochaine connexion.</p><div class="pied-article"><span class="prix">4,99 €</span><span class="pastille">Bientôt</span></div></article><article class="cadre article"><img src="/assets/img/icones/elio.svg" alt="" width="56" height="56" class="icone"><h3>750 Élios</h3><p>650 Élios + 100 offerts. Crédités sur ton compte à ta prochaine connexion.</p><div class="pied-article"><span class="prix">9,99 €</span><span class="pastille">Bientôt</span></div></article><article class="cadre article"><img src="/assets/img/icones/elio.svg" alt="" width="56" height="56" class="icone"><h3>1700 Élios</h3><p>1400 Élios + 300 offerts. Crédités sur ton compte à ta prochaine connexion.</p><div class="pied-article"><span class="prix">19,99 €</span><span class="pastille">Bientôt</span></div></article></div></section><section class="categorie" id="cat-cosmetiques" aria-labelledby="t-cosmetiques"><h2 id="t-cosmetiques">Cosmétiques</h2><p class="discret">Titres, allure, tenues de compagnon et décor d&#x27;île. S&#x27;achètent en jeu avec des Élios (/elios). Aucun ne donne d&#x27;avantage.</p><div class="grille articles"><article class="cadre article"><img src="/assets/img/icones/prestige.svg" alt="" width="56" height="56" class="icone"><h3>Titre « Mousse du ciel »</h3><p>Le premier titre du bord, pour celles et ceux qui ont aidé dès le début.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">200<small> Élios, en jeu</small></span></div></article><article class="cadre article"><img src="/assets/img/icones/prestige.svg" alt="" width="56" height="56" class="icone"><h3>Titre « Corsaire des nuées »</h3><p>En laiton, avec son écusson dans le chat.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">400<small> Élios, en jeu</small></span></div></article><article class="cadre article"><img src="/assets/img/icones/prestige.svg" alt="" width="56" height="56" class="icone"><h3>Titre « Figure de proue »</h3><p>Le titre de celles et ceux qui ont remis l&#x27;Élio à flot.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">700<small> Élios, en jeu</small></span></div></article><article class="cadre article"><img src="/assets/img/icones/vote.svg" alt="" width="56" height="56" class="icone"><h3>Couleur de pseudo</h3><p>Élio, laiton, ronce ou toile : choisis ta couleur en jeu, change quand tu veux.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">250<small> Élios, en jeu</small></span></div></article><article class="cadre article"><img src="/assets/img/icones/compagnon.svg" alt="" width="56" height="56" class="icone"><h3>Traînée « Plumes de chouette »</h3><p>Quelques plumes qui tombent derrière toi quand tu marches.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">300<small> Élios, en jeu</small></span></div></article><article class="cadre article"><img src="/assets/img/icones/donjon.svg" alt="" width="56" height="56" class="icone"><h3>Traînée « Éclats d&#x27;élio »</h3><p>Des éclats turquoise qui scintillent sur ton passage.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">400<small> Élios, en jeu</small></span></div></article><article class="cadre article"><img src="/assets/img/icones/compagnon.svg" alt="" width="56" height="56" class="icone"><h3>Écharpe de voile (chouette)</h3><p>Une écharpe taillée dans la toile de l&#x27;Élio, pour la chouette d&#x27;encre.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">250<small> Élios, en jeu</small></span></div></article><article class="cadre article"><img src="/assets/img/icones/compagnon.svg" alt="" width="56" height="56" class="icone"><h3>Lunettes de laiton (tous compagnons)</h3><p>Des lunettes d&#x27;aviateur pour n&#x27;importe quel compagnon.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">350<small> Élios, en jeu</small></span></div></article><article class="cadre article"><img src="/assets/img/icones/ile.svg" alt="" width="56" height="56" class="icone"><h3>Figure de proue décorative</h3><p>Une figure de proue en laiton à poser sur ton île. Pur décor.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">400<small> Élios, en jeu</small></span></div></article><article class="cadre article"><img src="/assets/img/icones/camps.svg" alt="" width="56" height="56" class="icone"><h3>Bannière de camp</h3><p>La bannière de ton camp, l&#x27;Équipage ou les Ronciers.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">200<small> Élios, en jeu</small></span></div></article></div></section><section class="categorie" id="cat-grades" aria-labelledby="t-grades"><h2 id="t-grades">Grades de soutien</h2><p class="discret">Du confort, jamais de quoi dominer les autres joueurs. Valables à vie.</p><div class="grille articles"><article class="cadre article"><img src="/assets/img/icones/metiers.svg" alt="" width="56" height="56" class="icone"><h3>Grade Matelot</h3><p>Couleur dans le chat, /chapeau, un point de téléportation en plus, place réservée quand le serveur est plein.</p><div class="pied-article"><span class="prix">6,99 €<small> à vie</small></span><span class="pastille">Bientôt</span></div></article><article class="cadre article"><img src="/assets/img/icones/caisse.svg" alt="" width="56" height="56" class="icone"><h3>Grade Quartier-maître</h3><p>Tout le Matelot, plus un établi portable, deux points de téléportation en plus et un titre exclusif.</p><div class="pied-article"><span class="prix">14,99 €<small> à vie</small></span><span class="pastille">Bientôt</span></div></article></div></section><section class="categorie" id="cat-soutien" aria-labelledby="t-soutien"><h2 id="t-soutien">Soutenir le serveur</h2><p class="discret">Un don pour payer le serveur. Aucune contrepartie en jeu, juste notre merci.</p><div class="grille articles"><article class="cadre article"><img src="/assets/img/icones/ile.svg" alt="" width="56" height="56" class="icone"><h3>Une planche pour l&#x27;Élio</h3><p>Un don libre (2 € minimum) pour payer l&#x27;électricité et l&#x27;hébergement. Aucune contrepartie en jeu.</p><div class="pied-article"><span class="prix">dès 2,00 €</span><span class="pastille">Bientôt</span></div></article></div></section></div>
+        <div><section class="categorie" id="cat-elios" aria-labelledby="t-elios"><h2 id="t-elios">Élios</h2><p class="discret">La monnaie rare de Nemelio, un éclat de cristal turquoise. Elle sert uniquement à acheter des cosmétiques en jeu. Elle ne se convertit jamais en pièces, ne s&#x27;échange pas et ne se rembourse pas en argent.</p><div class="grille articles"><article class="carte article" data-revele style="--i:0"><img src="/assets/img/icones/elio.svg" alt="" width="56" height="56" class="icone"><h3>100 Élios</h3><p>100 Élios. Crédités sur ton compte à ta prochaine connexion.</p><div class="pied-article"><span class="prix">1,99 €</span><span class="pastille">Bientôt</span></div></article><article class="carte article" data-revele style="--i:1"><img src="/assets/img/icones/elio.svg" alt="" width="56" height="56" class="icone"><h3>330 Élios</h3><p>300 Élios + 30 offerts. Crédités sur ton compte à ta prochaine connexion.</p><div class="pied-article"><span class="prix">4,99 €</span><span class="pastille">Bientôt</span></div></article><article class="carte article" data-revele style="--i:2"><img src="/assets/img/icones/elio.svg" alt="" width="56" height="56" class="icone"><h3>750 Élios</h3><p>650 Élios + 100 offerts. Crédités sur ton compte à ta prochaine connexion.</p><div class="pied-article"><span class="prix">9,99 €</span><span class="pastille">Bientôt</span></div></article><article class="carte article" data-revele style="--i:0"><img src="/assets/img/icones/elio.svg" alt="" width="56" height="56" class="icone"><h3>1700 Élios</h3><p>1400 Élios + 300 offerts. Crédités sur ton compte à ta prochaine connexion.</p><div class="pied-article"><span class="prix">19,99 €</span><span class="pastille">Bientôt</span></div></article></div></section><section class="categorie" id="cat-cosmetiques" aria-labelledby="t-cosmetiques"><h2 id="t-cosmetiques">Cosmétiques</h2><p class="discret">Titres, allure, tenues de compagnon et décor d&#x27;île. S&#x27;achètent en jeu avec des Élios (/elios). Aucun ne donne d&#x27;avantage.</p><div class="grille articles"><article class="carte article" data-revele style="--i:0"><img src="/assets/img/icones/prestige.svg" alt="" width="56" height="56" class="icone"><h3>Titre « Mousse du ciel »</h3><p>Le premier titre du bord, pour celles et ceux qui ont aidé dès le début.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">200<small> Élios, en jeu</small></span></div></article><article class="carte article" data-revele style="--i:1"><img src="/assets/img/icones/prestige.svg" alt="" width="56" height="56" class="icone"><h3>Titre « Corsaire des nuées »</h3><p>En laiton, avec son écusson dans le chat.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">400<small> Élios, en jeu</small></span></div></article><article class="carte article" data-revele style="--i:2"><img src="/assets/img/icones/prestige.svg" alt="" width="56" height="56" class="icone"><h3>Titre « Figure de proue »</h3><p>Le titre de celles et ceux qui ont remis l&#x27;Élio à flot.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">700<small> Élios, en jeu</small></span></div></article><article class="carte article" data-revele style="--i:0"><img src="/assets/img/icones/vote.svg" alt="" width="56" height="56" class="icone"><h3>Couleur de pseudo</h3><p>Élio, laiton, ronce ou toile : choisis ta couleur en jeu, change quand tu veux.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">250<small> Élios, en jeu</small></span></div></article><article class="carte article" data-revele style="--i:1"><img src="/assets/img/icones/compagnon.svg" alt="" width="56" height="56" class="icone"><h3>Traînée « Plumes de chouette »</h3><p>Quelques plumes qui tombent derrière toi quand tu marches.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">300<small> Élios, en jeu</small></span></div></article><article class="carte article" data-revele style="--i:2"><img src="/assets/img/icones/donjon.svg" alt="" width="56" height="56" class="icone"><h3>Traînée « Éclats d&#x27;élio »</h3><p>Des éclats turquoise qui scintillent sur ton passage.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">400<small> Élios, en jeu</small></span></div></article><article class="carte article" data-revele style="--i:0"><img src="/assets/img/icones/compagnon.svg" alt="" width="56" height="56" class="icone"><h3>Écharpe de voile (chouette)</h3><p>Une écharpe taillée dans la toile de l&#x27;Élio, pour la chouette d&#x27;encre.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">250<small> Élios, en jeu</small></span></div></article><article class="carte article" data-revele style="--i:1"><img src="/assets/img/icones/compagnon.svg" alt="" width="56" height="56" class="icone"><h3>Lunettes de laiton (tous compagnons)</h3><p>Des lunettes d&#x27;aviateur pour n&#x27;importe quel compagnon.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">350<small> Élios, en jeu</small></span></div></article><article class="carte article" data-revele style="--i:2"><img src="/assets/img/icones/ile.svg" alt="" width="56" height="56" class="icone"><h3>Figure de proue décorative</h3><p>Une figure de proue en laiton à poser sur ton île. Pur décor.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">400<small> Élios, en jeu</small></span></div></article><article class="carte article" data-revele style="--i:0"><img src="/assets/img/icones/camps.svg" alt="" width="56" height="56" class="icone"><h3>Bannière de camp</h3><p>La bannière de ton camp, l&#x27;Équipage ou les Ronciers.</p><div class="pied-article"><span class="prix elios"><img src="/assets/img/icones/elio.svg" alt="" width="20" height="20">200<small> Élios, en jeu</small></span></div></article></div></section><section class="categorie" id="cat-grades" aria-labelledby="t-grades"><h2 id="t-grades">Grades de soutien</h2><p class="discret">Du confort, jamais de quoi dominer les autres joueurs. Valables à vie.</p><div class="grille articles"><article class="carte article" data-revele style="--i:0"><img src="/assets/img/icones/metiers.svg" alt="" width="56" height="56" class="icone"><h3>Grade Matelot</h3><p>Couleur dans le chat, /chapeau, un point de téléportation en plus, place réservée quand le serveur est plein.</p><div class="pied-article"><span class="prix">6,99 €<small> à vie</small></span><span class="pastille">Bientôt</span></div></article><article class="carte article" data-revele style="--i:1"><img src="/assets/img/icones/caisse.svg" alt="" width="56" height="56" class="icone"><h3>Grade Quartier-maître</h3><p>Tout le Matelot, plus un établi portable, deux points de téléportation en plus et un titre exclusif.</p><div class="pied-article"><span class="prix">14,99 €<small> à vie</small></span><span class="pastille">Bientôt</span></div></article></div></section><section class="categorie" id="cat-soutien" aria-labelledby="t-soutien"><h2 id="t-soutien">Soutenir le serveur</h2><p class="discret">Un don pour payer le serveur. Aucune contrepartie en jeu, juste notre merci.</p><div class="grille articles"><article class="carte article" data-revele style="--i:0"><img src="/assets/img/icones/ile.svg" alt="" width="56" height="56" class="icone"><h3>Une planche pour l&#x27;Élio</h3><p>Un don libre (2 € minimum) pour payer l&#x27;électricité et l&#x27;hébergement. Aucune contrepartie en jeu.</p><div class="pied-article"><span class="prix">dès 2,00 €</span><span class="pastille">Bientôt</span></div></article></div></section></div>
       </div>
     </section>
 
@@ -102,42 +110,59 @@
     </dialog>
 
   </main>
-  <footer class="pied">
+  <footer class="pied" data-amb="nuit">
     <div class="conteneur">
+      <div class="pied-appel">
+        <div>
+          <p class="surtitre">Monte à bord</p>
+          <h2>Ton île t'attend au-dessus des nuages</h2>
+        </div>
+        <div class="fiche-serveur">
+          <img class="icone-serveur" src="/assets/img/embleme.svg" alt="" width="64" height="64" loading="lazy">
+          <span class="nom">Nemelio Skyblock</span>
+          <span class="reseau attente" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span>
+          <span class="motd"><b>Les naufragés de l&#x27;Élio</b> · <i>Bêta fermée · ouverture prochaine</i></span>
+          <div class="adresse"><code>play.nemelio.fr</code><button class="bouton petit copie" type="button" data-copier="play.nemelio.fr">Copier<span class="sr"> l'adresse play.nemelio.fr</span></button></div>
+        </div>
+      </div>
       <div class="colonnes">
         <div>
-          <img class="logo" src="/assets/img/logo-horizontal.svg" alt="Nemelio Skyblock, les naufragés de l'Élio" width="200" height="77" loading="lazy">
+          <img class="logo" src="/assets/img/logo-horizontal.svg" alt="Nemelio Skyblock, les naufragés de l'Élio" width="220" height="85" loading="lazy">
           <p>Un Skyblock aux donjons uniques. Serveur Minecraft Java francophone, pour les 13 ans et plus.</p>
         </div>
         <div>
-          <h2>Jouer</h2>
+          <h3>Jouer</h3>
           <ul>
             <li><a href="/serveur/">Le serveur</a></li>
+            <li><a href="/#jouer">Comment jouer</a></li>
             <li><a href="/voter/">Voter</a></li>
             <li><a href="/boutique/">Boutique</a></li>
-            <li><a href="/reglement/">Règlement</a></li>
           </ul>
         </div>
         <div>
-          <h2>Informations</h2>
+          <h3>Informations</h3>
           <ul>
+            <li><a href="/reglement/">Règlement</a></li>
             <li><a href="/mentions-legales/">Mentions légales</a></li>
             <li><a href="/confidentialite/">Confidentialité</a></li>
             <li><a href="/credits/">Crédits</a></li>
           </ul>
         </div>
         <div>
-          <h2>Communauté</h2>
+          <h3>Communauté</h3>
           <ul data-liens-communaute>
             <li><span class="discret">Discord : bientôt</span></li>
+            <li><a href="mailto:contact@nemelio.fr">contact@nemelio.fr</a></li>
           </ul>
         </div>
       </div>
+      <span class="mot-geant" aria-hidden="true">NEMELIO</span>
       <div class="bas">
-        <span>© 2026 Nemelio · Contact : <a href="mailto:contact@nemelio.fr">contact@nemelio.fr</a><br>PAS UN PRODUIT MINECRAFT OFFICIEL. NON APPROUVÉ OU ASSOCIÉ À MOJANG OU MICROSOFT.</span>
+        <span>© 2026 Nemelio · PAS UN PRODUIT MINECRAFT OFFICIEL. NON APPROUVÉ OU ASSOCIÉ À MOJANG OU MICROSOFT.</span>
         <span>Site sans publicité ni traceur.</span>
       </div>
     </div>
   </footer>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
 </body>
 </html>
