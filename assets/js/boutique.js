@@ -9,13 +9,7 @@
 
   N.json("/donnees/boutique.json").then(function (d) {
     cat = d;
-    var mode = $("[data-mode-boutique]");
-    if (d.mode !== "reel") {
-      mode.hidden = false;
-      mode.innerHTML = d.mode === "test"
-        ? "<strong>Mode test.</strong> Les paiements passent par le bac à sable de " + N.echapper(d.prestataire.nom) + " : aucune carte n'est débitée et rien n'est livré en jeu."
-        : "<strong>La boutique ouvre bientôt.</strong> Le catalogue est visible pour te donner une idée ; les achats seront possibles à l'ouverture du serveur.";
-    }
+    // le bandeau d'état (aperçu, test) est écrit par outils/construire.py : rien à faire ici
     document.querySelectorAll("[data-prestataire]").forEach(function (e) { e.textContent = d.prestataire.nom; });
   }).catch(function () {});
 

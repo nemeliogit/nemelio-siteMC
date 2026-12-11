@@ -102,7 +102,7 @@
   var fond = document.querySelector(".fond-scene");
   var AMB = { ciel: ["#1B2340", "rgba(91,95,134,.55)"], nuit: ["#0E1220", "rgba(42,50,86,.5)"], lagon: ["#0A191C", "rgba(60,200,190,.16)"],
     profondeurs: ["#0A0812", "rgba(140,90,220,.22)"], camp: ["#1C1712", "rgba(196,141,63,.18)"], crepuscule: ["#211B33", "rgba(227,154,98,.26)"],
-    forge: ["#140907", "rgba(224,96,58,.2)"] };
+    forge: ["#140907", "rgba(224,96,58,.2)"], tempete: ["#0D0C12", "rgba(120,110,140,.18)"] };
   function ambiance(nom) {
     var a = AMB[nom]; if (!a || !fond) return;
     fond.style.setProperty("--amb", a[0]); fond.style.setProperty("--lueur", a[1]);
@@ -145,6 +145,21 @@
   window.addEventListener("scroll", function () { if (!attente) { attente = true; requestAnimationFrame(defiler); } }, { passive: true });
   window.addEventListener("resize", defiler);
   defiler();
+
+  // ---------------------------------------------------------------- sommaire des pages de texte : la section lue est marquée
+  var liensSommaire = document.querySelectorAll(".sommaire a[href^='#']");
+  if (liensSommaire.length && "IntersectionObserver" in window) {
+    var parId = {};
+    liensSommaire.forEach(function (a) { parId[a.getAttribute("href").slice(1)] = a; });
+    var obsSommaire = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        liensSommaire.forEach(function (a) { a.classList.remove("ici"); a.removeAttribute("aria-current"); });
+        var a = parId[e.target.id]; if (a) { a.classList.add("ici"); a.setAttribute("aria-current", "location"); }
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    Object.keys(parId).forEach(function (id) { var h = document.getElementById(id); if (h) obsSommaire.observe(h); });
+  }
 
   // ---------------------------------------------------------------- lueur qui suit le curseur
   document.addEventListener("pointermove", function (e) {

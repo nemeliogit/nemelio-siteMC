@@ -30,7 +30,7 @@
   <script src="/assets/js/commun.js" defer></script>
   <script src="/assets/js/voter.js" defer></script>
 </head>
-<body class="" data-amb-page="nuit">
+<body class="" data-amb-page="ciel">
   <div class="fond-scene" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="progression" aria-hidden="true"></div>
@@ -57,20 +57,23 @@
     </div>
   </header>
   <main id="contenu">
-<section class="page-tete">
+<section class="page-tete" data-amb="ciel" aria-labelledby="t-voter">
       <div class="conteneur">
-        <p class="surtitre">Voter</p>
-        <h1>Un vote, une clé</h1>
-        <p class="chapeau">Chaque vote fait monter Nemelio dans les classements et te rapporte une clé du Tonneau du naufragé et 25 pièces. Tu peux voter même sans être connecté : tes récompenses t'attendent en jeu, tape <b>/vote</b> pour les récolter.</p>
+        <p class="surtitre"><span class="num">Voter</span>Fais monter l'Élio</p>
+        <h1 id="t-voter" data-mots>Un vote, une clé</h1>
+        <p class="chapeau" data-revele>Chaque vote fait monter Nemelio dans les classements et te rapporte des clés de caisses et des pièces. Pas besoin d'être connecté : tout t'attend en jeu, tape <b>/vote</b> pour le récolter.</p>
+        <img class="ilot-tete flotte" src="/assets/img/affiches/ilot-c.webp" alt="" width="440" height="600" decoding="async">
       </div>
     </section>
 
-    <section class="bande" style="padding-top:48px" aria-labelledby="titre-sites">
+    <section class="chapitre voter-etapes" id="voter" data-amb="ciel" aria-labelledby="t-comment">
       <div class="conteneur">
-        <div class="grille deux" style="align-items:start">
-          <div class="cadre">
-            <h2 id="titre-sites" style="font-size:1.4rem">1. Ton pseudo</h2>
-            <p class="discret" style="font-size:.95rem">Il reste dans ton navigateur et n'est envoyé à aucun serveur de Nemelio. Il sert à pré-remplir les sites qui l'acceptent.</p>
+        <h2 id="t-comment" class="sr">Comment voter</h2>
+        <ol class="trois-gestes">
+          <li class="geste" data-revele style="--i:0">
+            <span class="geste-n" aria-hidden="true">1</span>
+            <h3>Ton pseudo</h3>
+            <p class="discret">Il reste dans ton navigateur, rien n'est envoyé à Nemelio. Il pré-remplit les sites qui l'acceptent.</p>
             <form class="champ-pseudo" data-form-pseudo>
               <label for="pseudo">Pseudo Minecraft</label>
               <div class="ligne">
@@ -79,40 +82,51 @@
               </div>
               <p id="pseudo-aide" class="aide" data-pseudo-aide>3 à 16 caractères : lettres, chiffres et _</p>
             </form>
-          </div>
-          <div class="cadre">
-            <h2 style="font-size:1.4rem">2. Vote sur chaque site</h2>
+          </li>
+          <li class="geste" data-revele style="--i:1">
+            <span class="geste-n" aria-hidden="true">2</span>
+            <h3>Vote sur chaque site</h3>
             <ul class="liste-votes" data-sites-vote aria-live="polite">
               <li class="discret">Chargement des sites…</li>
             </ul>
-          </div>
-        </div>
+          </li>
+          <li class="geste" data-revele style="--i:2">
+            <span class="geste-n" aria-hidden="true">3</span>
+            <h3>Récolte en jeu</h3>
+            <p class="discret">Connecte-toi et tape la commande. Tes clés et tes pièces t'attendent, même si tu as voté hors ligne.</p>
+            <p class="commande"><code>/vote</code></p>
+            <p class="discret">Les clés s'ouvrent aux caisses du spawn.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="bande" style="padding-top:0" data-stats-vote hidden aria-labelledby="titre-stats">
+    <section class="chapitre" data-stats-vote hidden aria-labelledby="titre-stats">
       <div class="conteneur">
         <h2 id="titre-stats">Ce mois-ci</h2>
         <div class="grille" data-stats-contenu></div>
       </div>
     </section>
 
-    <section class="bande bande-toile" aria-labelledby="titre-recompenses">
+    <section class="chapitre" id="recompenses" data-amb="nuit" aria-labelledby="t-piste">
       <div class="conteneur">
-        <p class="surtitre" style="color:var(--elio-ombre)">Récompenses</p>
-        <h2 id="titre-recompenses">Ce que rapporte ton vote</h2>
-        <div class="grille" style="margin-top:28px" data-recompenses>
-          <div class="toile-carte"><h3>À chaque vote</h3><p>1 clé du Tonneau du naufragé et 25 pièces.</p></div>
+        <div class="tete-chapitre">
+          <p class="surtitre"><span class="num">Récompenses</span>La piste des votes</p>
+          <h2 id="t-piste" data-mots>Plus tu votes, plus ça monte</h2>
+          <p class="chapeau" data-revele>Chaque vote compte pour toi, et pour tout le serveur : à chaque palier de la communauté, une vote party arrose tous les joueurs connectés.</p>
         </div>
+        <ol class="piste" style="--n:4" data-revele><li class="etape-vote" style="--i:0"><span class="jalon"><b>1</b></span><h3>À chaque vote</h3><p>1 clé du tonneau et 25 pièces.</p><p class="discret">Une fois toutes les 20 h par site.</p></li><li class="etape-vote" style="--i:1"><span class="jalon"><b>7</b></span><h3>Tous les 7 votes</h3><p>En plus : 1 clé de la malle.</p><p class="discret">Compté sur tes votes à toi.</p></li><li class="etape-vote" style="--i:2"><span class="jalon"><b>30</b></span><h3>Tous les 30 votes</h3><p>En plus : 1 clé du capitaine.</p><p class="discret">Compté sur tes votes à toi.</p></li><li class="etape-vote commun" style="--i:3"><span class="jalon"><b>50</b></span><h3>Vote party</h3><p>Pour chaque joueur connecté : 100 pièces et 2 clés du tonneau.</p><p class="discret">Tous les 50 votes de toute la communauté.</p></li></ol>
       </div>
     </section>
 
-    <section class="bande" aria-labelledby="titre-caisses">
+    <section class="chapitre caisses-chapitre" id="caisses" data-amb="camp" aria-labelledby="t-caisses">
       <div class="conteneur">
-        <p class="surtitre">Les caisses du spawn</p>
-        <h2 id="titre-caisses">Trois caisses, de plus en plus solides</h2>
-        <p class="chapeau">Les clés s'ouvrent au spawn. Voici exactement ce qu'il y a dedans, avec les chances réelles réglées sur le serveur. Ces caisses ne s'achètent pas : on ne les gagne qu'en votant et en jouant.</p>
-        <div class="grille caisses" style="margin-top:36px" data-caisses></div>
+        <div class="tete-chapitre">
+          <p class="surtitre"><span class="num">Caisses</span>Au spawn</p>
+          <h2 id="t-caisses" data-mots>Trois caisses, chances comprises</h2>
+          <p class="chapeau" data-revele>Voici exactement ce qu'il y a dedans, avec les chances réglées sur le serveur. Ces caisses <b>ne s'achètent pas</b> : on ne les ouvre qu'en votant et en jouant.</p>
+        </div>
+        <div class="caisses-grille"><article class="caisse-carte" style="--teinte:#D2B27A;--i:0" data-revele><div class="caisse-tete"><span class="caisse-ico"><svg viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="5" y="1" width="6" height="1" fill="#1C1712"/><rect x="4" y="2" width="1" height="1" fill="#1C1712"/><rect x="5" y="2" width="6" height="1" fill="#A07A50"/><rect x="11" y="2" width="1" height="1" fill="#1C1712"/><rect x="3" y="3" width="1" height="1" fill="#1C1712"/><rect x="4" y="3" width="1" height="1" fill="#A07A50"/><rect x="5" y="3" width="6" height="1" fill="#6E5136"/><rect x="11" y="3" width="1" height="1" fill="#A07A50"/><rect x="12" y="3" width="1" height="1" fill="#1C1712"/><rect x="3" y="4" width="1" height="1" fill="#1C1712"/><rect x="4" y="4" width="8" height="1" fill="#9AA0A6"/><rect x="12" y="4" width="1" height="1" fill="#1C1712"/><rect x="2" y="5" width="1" height="1" fill="#1C1712"/><rect x="3" y="5" width="1" height="1" fill="#A07A50"/><rect x="4" y="5" width="8" height="1" fill="#6E5136"/><rect x="12" y="5" width="1" height="1" fill="#A07A50"/><rect x="13" y="5" width="1" height="1" fill="#1C1712"/><rect x="2" y="6" width="1" height="1" fill="#1C1712"/><rect x="3" y="6" width="1" height="1" fill="#A07A50"/><rect x="4" y="6" width="8" height="1" fill="#6E5136"/><rect x="12" y="6" width="1" height="1" fill="#A07A50"/><rect x="13" y="6" width="1" height="1" fill="#1C1712"/><rect x="2" y="7" width="1" height="1" fill="#1C1712"/><rect x="3" y="7" width="10" height="1" fill="#6E5136"/><rect x="13" y="7" width="1" height="1" fill="#1C1712"/><rect x="2" y="8" width="1" height="1" fill="#1C1712"/><rect x="3" y="8" width="10" height="1" fill="#9AA0A6"/><rect x="13" y="8" width="1" height="1" fill="#1C1712"/><rect x="2" y="9" width="1" height="1" fill="#1C1712"/><rect x="3" y="9" width="1" height="1" fill="#A07A50"/><rect x="4" y="9" width="8" height="1" fill="#6E5136"/><rect x="12" y="9" width="1" height="1" fill="#A07A50"/><rect x="13" y="9" width="1" height="1" fill="#1C1712"/><rect x="2" y="10" width="1" height="1" fill="#1C1712"/><rect x="3" y="10" width="1" height="1" fill="#A07A50"/><rect x="4" y="10" width="8" height="1" fill="#6E5136"/><rect x="12" y="10" width="1" height="1" fill="#A07A50"/><rect x="13" y="10" width="1" height="1" fill="#1C1712"/><rect x="3" y="11" width="1" height="1" fill="#1C1712"/><rect x="4" y="11" width="1" height="1" fill="#A07A50"/><rect x="5" y="11" width="6" height="1" fill="#6E5136"/><rect x="11" y="11" width="1" height="1" fill="#A07A50"/><rect x="12" y="11" width="1" height="1" fill="#1C1712"/><rect x="3" y="12" width="1" height="1" fill="#1C1712"/><rect x="4" y="12" width="8" height="1" fill="#5F656B"/><rect x="12" y="12" width="1" height="1" fill="#1C1712"/><rect x="4" y="13" width="1" height="1" fill="#1C1712"/><rect x="5" y="13" width="1" height="1" fill="#A07A50"/><rect x="6" y="13" width="4" height="1" fill="#6E5136"/><rect x="10" y="13" width="1" height="1" fill="#A07A50"/><rect x="11" y="13" width="1" height="1" fill="#1C1712"/><rect x="5" y="14" width="6" height="1" fill="#1C1712"/></svg></span><div><h3>Tonneau du naufragé</h3><p class="obtenir">À chaque vote</p></div></div><p class="cle-desc"><b>Clé du tonneau.</b> Un clou tordu. Ça ouvre un tonneau, paraît-il.</p><ul class="lots" aria-label="Lots et chances de Tonneau du naufragé"><li class="lot"><span class="nom-lot">Biscuits de mer (un peu mous)</span><span class="chance"><i style="--part:1.000"></i>28&nbsp;%</span></li><li class="lot"><span class="nom-lot">Une poignée d&#x27;algues séchées</span><span class="chance"><i style="--part:0.714"></i>20&nbsp;%</span></li><li class="lot"><span class="nom-lot">Une bourse trempée</span><span class="chance"><i style="--part:0.714"></i>20&nbsp;%</span></li><li class="lot"><span class="nom-lot">Une botte. Une seule.</span><span class="chance"><i style="--part:0.321"></i>9&nbsp;%</span></li><li class="lot"><span class="nom-lot">Une bouteille à la mer (vide, hélas)</span><span class="chance"><i style="--part:0.250"></i>7&nbsp;%</span></li><li class="lot"><span class="nom-lot">Clous de l&#x27;épave</span><span class="chance"><i style="--part:0.214"></i>6&nbsp;%</span></li><li class="lot"><span class="nom-lot">Un filet à compagnons (1 capture)</span><span class="chance"><i style="--part:0.214"></i>6&nbsp;%</span></li><li class="lot rare"><span class="nom-lot">Une clé de malle !</span><span class="chance"><i style="--part:0.107"></i>3&nbsp;%</span></li><li class="lot rare"><span class="nom-lot">Le magot du mousse</span><span class="chance"><i style="--part:0.036"></i>1&nbsp;%</span></li></ul></article><article class="caisse-carte" style="--teinte:#8A8F94;--i:1" data-revele><div class="caisse-tete"><span class="caisse-ico"><svg viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="2" y="2" width="12" height="1" fill="#1C1712"/><rect x="1" y="3" width="1" height="1" fill="#1C1712"/><rect x="2" y="3" width="12" height="1" fill="#7A5C3E"/><rect x="14" y="3" width="1" height="1" fill="#1C1712"/><rect x="1" y="4" width="1" height="1" fill="#1C1712"/><rect x="2" y="4" width="1" height="1" fill="#7A5C3E"/><rect x="3" y="4" width="10" height="1" fill="#4E3A28"/><rect x="13" y="4" width="1" height="1" fill="#7A5C3E"/><rect x="14" y="4" width="1" height="1" fill="#1C1712"/><rect x="1" y="5" width="1" height="1" fill="#1C1712"/><rect x="2" y="5" width="12" height="1" fill="#9AA0A6"/><rect x="14" y="5" width="1" height="1" fill="#1C1712"/><rect x="1" y="6" width="1" height="1" fill="#1C1712"/><rect x="2" y="6" width="1" height="1" fill="#7A5C3E"/><rect x="3" y="6" width="10" height="1" fill="#4E3A28"/><rect x="13" y="6" width="1" height="1" fill="#7A5C3E"/><rect x="14" y="6" width="1" height="1" fill="#1C1712"/><rect x="1" y="7" width="14" height="1" fill="#1C1712"/><rect x="1" y="8" width="1" height="1" fill="#1C1712"/><rect x="2" y="8" width="1" height="1" fill="#7A5C3E"/><rect x="3" y="8" width="4" height="1" fill="#4E3A28"/><rect x="7" y="8" width="2" height="1" fill="#9AA0A6"/><rect x="9" y="8" width="4" height="1" fill="#4E3A28"/><rect x="13" y="8" width="1" height="1" fill="#7A5C3E"/><rect x="14" y="8" width="1" height="1" fill="#1C1712"/><rect x="1" y="9" width="1" height="1" fill="#1C1712"/><rect x="2" y="9" width="1" height="1" fill="#7A5C3E"/><rect x="3" y="9" width="4" height="1" fill="#4E3A28"/><rect x="7" y="9" width="2" height="1" fill="#5F656B"/><rect x="9" y="9" width="4" height="1" fill="#4E3A28"/><rect x="13" y="9" width="1" height="1" fill="#7A5C3E"/><rect x="14" y="9" width="1" height="1" fill="#1C1712"/><rect x="1" y="10" width="1" height="1" fill="#1C1712"/><rect x="2" y="10" width="12" height="1" fill="#9AA0A6"/><rect x="14" y="10" width="1" height="1" fill="#1C1712"/><rect x="1" y="11" width="1" height="1" fill="#1C1712"/><rect x="2" y="11" width="1" height="1" fill="#7A5C3E"/><rect x="3" y="11" width="10" height="1" fill="#4E3A28"/><rect x="13" y="11" width="1" height="1" fill="#7A5C3E"/><rect x="14" y="11" width="1" height="1" fill="#1C1712"/><rect x="1" y="12" width="1" height="1" fill="#1C1712"/><rect x="2" y="12" width="1" height="1" fill="#7A5C3E"/><rect x="3" y="12" width="10" height="1" fill="#4E3A28"/><rect x="13" y="12" width="1" height="1" fill="#7A5C3E"/><rect x="14" y="12" width="1" height="1" fill="#1C1712"/><rect x="1" y="13" width="14" height="1" fill="#1C1712"/></svg></span><div><h3>Malle d&#x27;épave</h3><p class="obtenir">Tous les 7 votes, ou 3 % au tonneau</p></div></div><p class="cle-desc"><b>Clé de la malle.</b> En fer, rouillée juste ce qu&#x27;il faut.</p><ul class="lots" aria-label="Lots et chances de Malle d&#x27;épave"><li class="lot"><span class="nom-lot">Des planches presque sèches</span><span class="chance"><i style="--part:1.000"></i>21&nbsp;%</span></li><li class="lot"><span class="nom-lot">Une bourse de marin</span><span class="chance"><i style="--part:0.905"></i>19&nbsp;%</span></li><li class="lot"><span class="nom-lot">Ferraille de la coque</span><span class="chance"><i style="--part:0.762"></i>16&nbsp;%</span></li><li class="lot"><span class="nom-lot">Une longue-vue (fêlée)</span><span class="chance"><i style="--part:0.571"></i>12&nbsp;%</span></li><li class="lot"><span class="nom-lot">Un seau de lave (ne demandez pas)</span><span class="chance"><i style="--part:0.476"></i>10&nbsp;%</span></li><li class="lot"><span class="nom-lot">Deux clés de tonneau</span><span class="chance"><i style="--part:0.429"></i>9&nbsp;%</span></li><li class="lot"><span class="nom-lot">Boutons de laiton</span><span class="chance"><i style="--part:0.238"></i>5&nbsp;%</span></li><li class="lot"><span class="nom-lot">Un filet à compagnons (3 captures)</span><span class="chance"><i style="--part:0.286"></i>6&nbsp;%</span></li><li class="lot rare"><span class="nom-lot">La clé du capitaine !</span><span class="chance"><i style="--part:0.095"></i>2&nbsp;%</span></li></ul></article><article class="caisse-carte" style="--teinte:#F2CB7E;--i:2" data-revele><div class="caisse-tete"><span class="caisse-ico"><svg viewBox="0 0 16 16" width="56" height="56" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="2" y="2" width="12" height="1" fill="#1C1712"/><rect x="1" y="3" width="1" height="1" fill="#1C1712"/><rect x="2" y="3" width="12" height="1" fill="#F2CB7E"/><rect x="14" y="3" width="1" height="1" fill="#1C1712"/><rect x="1" y="4" width="1" height="1" fill="#1C1712"/><rect x="2" y="4" width="1" height="1" fill="#F2CB7E"/><rect x="3" y="4" width="10" height="1" fill="#3A2A1E"/><rect x="13" y="4" width="1" height="1" fill="#F2CB7E"/><rect x="14" y="4" width="1" height="1" fill="#1C1712"/><rect x="1" y="5" width="1" height="1" fill="#1C1712"/><rect x="2" y="5" width="1" height="1" fill="#F2CB7E"/><rect x="3" y="5" width="10" height="1" fill="#3A2A1E"/><rect x="13" y="5" width="1" height="1" fill="#F2CB7E"/><rect x="14" y="5" width="1" height="1" fill="#1C1712"/><rect x="1" y="6" width="1" height="1" fill="#1C1712"/><rect x="2" y="6" width="12" height="1" fill="#C48D3F"/><rect x="14" y="6" width="1" height="1" fill="#1C1712"/><rect x="1" y="7" width="6" height="1" fill="#1C1712"/><rect x="7" y="7" width="2" height="1" fill="#9DF0E6"/><rect x="9" y="7" width="6" height="1" fill="#1C1712"/><rect x="1" y="8" width="1" height="1" fill="#1C1712"/><rect x="2" y="8" width="1" height="1" fill="#F2CB7E"/><rect x="3" y="8" width="4" height="1" fill="#3A2A1E"/><rect x="7" y="8" width="2" height="1" fill="#3CC8BE"/><rect x="9" y="8" width="4" height="1" fill="#3A2A1E"/><rect x="13" y="8" width="1" height="1" fill="#F2CB7E"/><rect x="14" y="8" width="1" height="1" fill="#1C1712"/><rect x="1" y="9" width="1" height="1" fill="#1C1712"/><rect x="2" y="9" width="1" height="1" fill="#F2CB7E"/><rect x="3" y="9" width="10" height="1" fill="#3A2A1E"/><rect x="13" y="9" width="1" height="1" fill="#F2CB7E"/><rect x="14" y="9" width="1" height="1" fill="#1C1712"/><rect x="1" y="10" width="1" height="1" fill="#1C1712"/><rect x="2" y="10" width="1" height="1" fill="#F2CB7E"/><rect x="3" y="10" width="10" height="1" fill="#3A2A1E"/><rect x="13" y="10" width="1" height="1" fill="#F2CB7E"/><rect x="14" y="10" width="1" height="1" fill="#1C1712"/><rect x="1" y="11" width="1" height="1" fill="#1C1712"/><rect x="2" y="11" width="1" height="1" fill="#F2CB7E"/><rect x="3" y="11" width="10" height="1" fill="#3A2A1E"/><rect x="13" y="11" width="1" height="1" fill="#F2CB7E"/><rect x="14" y="11" width="1" height="1" fill="#1C1712"/><rect x="1" y="12" width="1" height="1" fill="#1C1712"/><rect x="2" y="12" width="12" height="1" fill="#C48D3F"/><rect x="14" y="12" width="1" height="1" fill="#1C1712"/><rect x="1" y="13" width="14" height="1" fill="#1C1712"/></svg></span><div><h3>Coffre du capitaine</h3><p class="obtenir">Tous les 30 votes, ou 2 % à la malle</p></div></div><p class="cle-desc"><b>Clé du capitaine.</b> En laiton. Elle brille comme un remords.</p><ul class="lots" aria-label="Lots et chances de Coffre du capitaine"><li class="lot"><span class="nom-lot">La solde du capitaine</span><span class="chance"><i style="--part:1.000"></i>20&nbsp;%</span></li><li class="lot"><span class="nom-lot">Diamants de contrebande</span><span class="chance"><i style="--part:1.000"></i>20&nbsp;%</span></li><li class="lot"><span class="nom-lot">Deux clés de malle</span><span class="chance"><i style="--part:0.800"></i>16&nbsp;%</span></li><li class="lot"><span class="nom-lot">Un trident (le propriétaire n&#x27;en a plus besoin)</span><span class="chance"><i style="--part:0.600"></i>12&nbsp;%</span></li><li class="lot"><span class="nom-lot">Un totem porte-bonheur</span><span class="chance"><i style="--part:0.500"></i>10&nbsp;%</span></li><li class="lot"><span class="nom-lot">Un cœur de la mer</span><span class="chance"><i style="--part:0.400"></i>8&nbsp;%</span></li><li class="lot"><span class="nom-lot">La cassette d&#x27;émeraudes</span><span class="chance"><i style="--part:0.300"></i>6&nbsp;%</span></li><li class="lot"><span class="nom-lot">Un filet à compagnons (5 captures)</span><span class="chance"><i style="--part:0.300"></i>6&nbsp;%</span></li><li class="lot rare"><span class="nom-lot">LE MAGOT DU CAPITAINE</span><span class="chance"><i style="--part:0.100"></i>2&nbsp;%</span></li></ul></article></div>
       </div>
     </section>
 

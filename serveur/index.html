@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Le serveur · Nemelio Skyblock</title>
-  <meta name="description" content="Les Profondeurs, les compagnons, les 7 métiers, les deux camps, le générateur à 6 niveaux : tout ce qui rend Nemelio Skyblock unique.">
+  <meta name="description" content="L&#x27;histoire des naufragés de l&#x27;Élio, échoués sur Brise-Voile, et tout ce que contient Nemelio Skyblock : îles, Profondeurs, compagnons, métiers, générateur, commerce. Questions fréquentes comprises.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://mc.nemelio.fr/serveur/">
   <meta name="theme-color" content="#1C1712">
@@ -13,9 +13,9 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Nemelio Skyblock">
   <meta property="og:title" content="Le serveur · Nemelio Skyblock">
-  <meta property="og:description" content="Les Profondeurs, les compagnons, les 7 métiers, les deux camps, le générateur à 6 niveaux : tout ce qui rend Nemelio Skyblock unique.">
+  <meta property="og:description" content="L&#x27;histoire des naufragés de l&#x27;Élio, échoués sur Brise-Voile, et tout ce que contient Nemelio Skyblock : îles, Profondeurs, compagnons, métiers, générateur, commerce. Questions fréquentes comprises.">
   <meta property="og:url" content="https://mc.nemelio.fr/serveur/">
-  <meta property="og:image" content="https://mc.nemelio.fr/assets/img/partage.png">
+  <meta property="og:image" content="https://mc.nemelio.fr/assets/img/jeu/plage-elio-1280.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,7 @@
   <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("mvt")})(document.documentElement)</script>
   <script src="/assets/js/commun.js" defer></script>
 </head>
-<body class="" data-amb-page="nuit">
+<body class="" data-amb-page="crepuscule">
   <div class="fond-scene" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="progression" aria-hidden="true"></div>
@@ -56,77 +56,117 @@
     </div>
   </header>
   <main id="contenu">
-<section class="page-tete">
+<section class="recit-tete" data-amb="crepuscule" data-sortie aria-labelledby="t-recit">
+      <picture class="recit-photo">
+        <img src="/assets/img/jeu/plage-elio-1920.webp" srcset="/assets/img/jeu/plage-elio-640.webp 640w, /assets/img/jeu/plage-elio-1280.webp 1280w, /assets/img/jeu/plage-elio-1920.webp 1920w" sizes="100vw" alt="L'épave de l'Élio, un grand voilier, échouée sur une plage de sable ; un naufragé se tient près des tonneaux sauvés." width="1920" height="1010" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="conteneur recit-tete-texte">
+        <p class="surtitre"><span class="num">Récit</span>Le serveur</p>
+        <h1 id="t-recit" data-mots>Les naufragés de l'Élio</h1>
+        <p class="chapeau" data-revele>Une tempête a brisé le ciel. Un navire volant s'est écrasé sur une île couverte de ronces. Voici comment tout a commencé, et pourquoi on a besoin de toi.</p>
+        <a class="descendre" href="#acte-1"><span class="sr">Lire le récit</span><span aria-hidden="true"></span></a>
+      </div>
+      <p class="legende-photo" aria-hidden="true">En jeu · l'épave sur la plage de Brise-Voile</p>
+    </section>
+
+    <section class="acte" id="acte-1" data-amb="ciel" aria-labelledby="t-acte-1">
+      <div class="conteneur acte-grille">
+        <div class="acte-texte">
+          <p class="surtitre"><span class="num">Acte I</span>Avant</p>
+          <h2 id="t-acte-1" data-mots>Des îles au-dessus des nuages</h2>
+          <p class="grand" data-allume>Les îles flottent grâce à des cristaux que les anciens appelaient <span class="elio">élios</span>. Une cité de marbre et d'or régnait sur elles, la <span class="fort">Cité des tridents</span>. Un jour, elle s'est tue : plus aucun navire n'en est revenu.</p>
+        </div>
+        <div class="archipel" aria-hidden="true">
+          <img class="flotte lent" src="/assets/img/affiches/ilot-a.webp" alt="" width="640" height="800" loading="lazy" decoding="async">
+          <img class="flotte" src="/assets/img/affiches/ilot-b.webp" alt="" width="520" height="660" loading="lazy" decoding="async">
+          <img class="flotte lent" src="/assets/img/affiches/ilot-c.webp" alt="" width="440" height="600" loading="lazy" decoding="async">
+          <span class="eclat" style="--x:22%;--y:30%;--d:0s"></span><span class="eclat" style="--x:70%;--y:18%;--d:1.4s"></span><span class="eclat" style="--x:58%;--y:66%;--d:2.6s"></span><span class="eclat" style="--x:12%;--y:74%;--d:3.3s"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="acte" id="acte-2" data-amb="camp" aria-labelledby="t-acte-2">
+      <div class="conteneur acte-grille inverse">
+        <div class="acte-texte">
+          <p class="surtitre"><span class="num">Acte II</span>Le voyage</p>
+          <h2 id="t-acte-2" data-mots>L'Élio part à sa recherche</h2>
+          <p class="grand" data-allume>Un trois-mâts céleste, la coque portée par des cristaux. À bord : une capitaine têtue, un charpentier qui compte tout, une cartographe qui parle trop vite, un moine gardien des cristaux, un marchand. Et un mousse qui pose <span class="fort">beaucoup</span> trop de questions.</p>
+        </div>
+        <figure class="registre" data-revele="zoom">
+          <figcaption><span>Registre de bord</span><b>Équipage de l'Élio</b></figcaption>
+          <table class="registre-table"><caption class="sr">Équipage de l'Élio</caption><thead><tr><th scope="col">N°</th><th scope="col">Nom</th><th scope="col">À bord</th></tr></thead><tbody><tr style="--i:0"><td class="no">01</td><th scope="row">Nok</th><td>Mousse de l&#x27;Élio</td></tr><tr style="--i:1"><td class="no">02</td><th scope="row">Capitaine Ysolde Marrec</th><td>Capitaine de l&#x27;Élio</td></tr><tr style="--i:2"><td class="no">03</td><th scope="row">Bastien Calfat</th><td>Maître charpentier</td></tr><tr style="--i:3"><td class="no">04</td><th scope="row">Maïwenn Tessier</th><td>Cartographe</td></tr><tr style="--i:4"><td class="no">05</td><th scope="row">Frère Oriel</th><td>Gardien des cristaux</td></tr><tr style="--i:5"><td class="no">06</td><th scope="row">Gaspard Vasseur</th><td>Marchand</td></tr></tbody></table>
+          <p class="cachet" aria-hidden="true">Élio<br><small>trois-mâts céleste</small></p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tempete" data-amb="tempete" aria-labelledby="t-acte-3">
+      <div class="cendres" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="conteneur tempete-texte">
+        <p class="surtitre"><span class="num">Acte III</span>La Grande Tempête</p>
+        <h2 id="t-acte-3" class="sr">La Grande Tempête</h2>
+        <p class="tres-grand" data-allume>Une tempête de cendre balaie le ciel. Les cristaux <span class="elio">éclatent</span>. Des îles entières se fendent et tombent sous les nuages. Les villages du peuple du ciel disparaissent.</p>
+        <p class="tres-grand suite" data-allume>Les voiles de l'Élio se déchirent. Le navire tombe, et s'écrase sur <span class="fort">Brise-Voile</span>.</p>
+      </div>
+    </section>
+
+    <section class="acte" id="acte-4" data-amb="lagon" aria-labelledby="t-acte-4">
+      <div class="conteneur acte-grille">
+        <div class="acte-texte">
+          <p class="surtitre"><span class="num">Acte IV</span>Aujourd'hui</p>
+          <h2 id="t-acte-4" data-mots>Et là, tu arrives</h2>
+          <p class="grand" data-allume>Tu es un enfant du <span class="fort">peuple du ciel</span>. La tempête t'a tout pris, sauf un coffre et un éclat d'île. Les naufragés savent rebâtir, toi tu sais vivre là-haut. <span class="elio">Ensemble</span>, vous relevez ce que la tempête a détruit.</p>
+          <div class="actions">
+            <a class="bouton fleche" href="/#ile">Choisir mon île</a>
+            <a class="bouton bois" href="/#jouer">Comment jouer</a>
+          </div>
+        </div>
+        <figure class="polaroid grand-polaroid" data-revele="droite">
+          <img src="/assets/img/jeu/ile-classique-1200.webp" srcset="/assets/img/jeu/ile-classique-640.webp 640w, /assets/img/jeu/ile-classique-1200.webp 1200w" sizes="(max-width: 860px) 88vw, 520px" alt="Une île de départ classique : herbe, chêne et coffre, suspendue au-dessus du vide." width="1200" height="631" loading="lazy" decoding="async">
+          <figcaption>En jeu · une île de départ</figcaption>
+        </figure>
+      </div>
+      <div class="conteneur horizon" data-revele>
+        <p><b>L'horizon.</b> Depuis Brise-Voile, on devine au loin le dôme bleu d'un temple : le premier vestige de la Cité. Le relever sera le premier grand chantier, à construire ensemble. <span class="pastille">Plus tard</span></p>
+      </div>
+    </section>
+
+    <section class="chapitre fiche-jeu" id="detail" data-amb="nuit" aria-labelledby="t-detail">
       <div class="conteneur">
-        <p class="surtitre">Le serveur</p>
-        <h1>Les naufragés de l'Élio</h1>
-        <p class="chapeau">Le navire volant l'Élio s'est écrasé sur Brise-Voile, une île couverte de ronces. Les rescapés rebâtissent avec ce qu'ils ont sauvé : des planches du pont, de la toile, des cordages, quelques éclats d'élio. Toi, tu es le peuple du ciel qui va les aider.</p>
-      </div>
-    </section>
-
-    <section class="bande" style="padding-top:48px">
-      <div class="conteneur chiffres">
-        <div class="cadre chiffre apparait"><b>7</b><span>métiers et leurs maîtres</span></div>
-        <div class="cadre chiffre apparait" data-delai="1"><b>2</b><span>camps rivaux</span></div>
-        <div class="cadre chiffre apparait" data-delai="2"><b>6</b><span>niveaux de générateur</span></div>
-        <div class="cadre chiffre apparait" data-delai="3"><b>4</b><span>îles de départ au choix</span></div>
-      </div>
-    </section>
-
-    <section class="bande" id="profondeurs" style="padding-top:0" aria-labelledby="t-prof">
-      <div class="conteneur vitrine">
-        <figure class="apparait"><img src="/assets/img/jeu/profondeurs-1200.webp" srcset="/assets/img/jeu/profondeurs-640.webp 640w, /assets/img/jeu/profondeurs-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 600px" alt="Une galerie des Cavernes éclairée, avec des minerais" width="1200" height="713" loading="lazy" decoding="async"></figure>
-        <div>
-          <p class="surtitre apparait">Donjons</p>
-          <h2 id="t-prof" class="apparait">Les Profondeurs</h2>
-          <p class="apparait">Sous les îles s'étend un labyrinthe fait de salles construites à la main, assemblées autrement chaque matin. Cinq niveaux à descendre, des monstres qu'on ne croise nulle part ailleurs, et un boss qui garde le fond.</p>
-          <ul class="apparait"><li>Un nouveau tracé chaque jour</li><li>Des mondes en rotation, à commencer par les Cavernes</li><li>Bestiaire et boss maison, comme la Mère des Échos</li></ul>
+        <div class="tete-chapitre">
+          <p class="surtitre"><span class="num">Guide</span>Le jeu, en détail</p>
+          <h2 id="t-detail" data-mots>Tout ce qui t'attend</h2>
+          <p class="chapeau" data-revele>Un Skyblock à l'ancienne, construit autour de ce qui fait revenir : ton île, ce qu'il y a dessous, et les gens du camp.</p>
         </div>
+        <dl class="specs">
+          <div data-revele style="--i:0"><dt><img src="/assets/img/icones/ile.svg" alt="" width="28" height="28">Ton île</dt><dd>Quatre îles de départ au choix. Invite tes amis dans ton équipe, règle la météo, le jour, le biome et l'apparition des animaux depuis le menu de l'île.</dd></div>
+          <div data-revele style="--i:1"><dt><img src="/assets/img/icones/generateur.svg" alt="" width="28" height="28">Générateur</dt><dd>Six niveaux. La pierre qui jaillit devient charbon, fer, or, puis diamant et émeraude. Ce que tu casses part droit dans ton sac.</dd></div>
+          <div data-revele style="--i:2"><dt><img src="/assets/img/icones/donjon.svg" alt="" width="28" height="28">Les Profondeurs</dt><dd>Un labyrinthe de salles faites main, réassemblé chaque matin à 5&nbsp;h. Cinq niveaux, un monde différent selon le jour, des monstres et des boss qu'on ne croise nulle part ailleurs.</dd></div>
+          <div data-revele style="--i:3"><dt><img src="/assets/img/icones/compagnon.svg" alt="" width="28" height="28">Compagnons</dt><dd>Capture-les au filet dans les Profondeurs, fusionne-les pour monter en rareté. Chacun a un talent utile, et ils sont animés en 3D sans mod.</dd></div>
+          <div data-revele style="--i:4"><dt><img src="/assets/img/icones/metiers.svg" alt="" width="28" height="28">Métiers et camps</dt><dd>Sept métiers, sept maîtres au camp. Rejoins l'Équipage ou les Ronciers et gagne des titres de prestige affichés au-dessus de ton pseudo.</dd></div>
+          <div data-revele style="--i:5"><dt><img src="/assets/img/icones/prestige.svg" alt="" width="28" height="28">Commerce</dt><dd>Des pièces qui se gagnent en jouant. Boutique du serveur, hôtel des ventes entre joueurs, boutiques et warps sur panneaux.</dd></div>
+          <div data-revele style="--i:6"><dt><img src="/assets/img/icones/vote.svg" alt="" width="28" height="28">Vote</dt><dd>Chaque vote rapporte une clé et des pièces, même hors ligne. Les caisses du spawn ne s'achètent pas : elles se gagnent.</dd></div>
+          <div data-revele style="--i:7"><dt><img src="/assets/img/icones/caisse.svg" alt="" width="28" height="28">Sans mod</dt><dd>Minecraft Java Java 26.3, rien à installer. Le pack de ressources (menus, modèles, sons) se charge tout seul à la connexion.</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="bande" style="padding-top:0" aria-labelledby="t-comp">
-      <div class="conteneur vitrine inverse">
-        <figure class="apparait"><img src="/assets/img/jeu/compagnon-780.webp" srcset="/assets/img/jeu/compagnon-560.webp 560w, /assets/img/jeu/compagnon-780.webp 780w" sizes="(max-width: 860px) 92vw, 560px" alt="La chouette d'encre, un compagnon, à côté d'un joueur" width="780" height="440" loading="lazy" decoding="async"></figure>
-        <div>
-          <p class="surtitre apparait">Compagnons</p>
-          <h2 id="t-comp" class="apparait">Des compagnons à collectionner</h2>
-          <p class="apparait">Attrape-les au filet, fais-les grandir, fusionne-les pour obtenir plus rare. La chouette d'encre t'accompagne dès la bêta ; d'autres attendent dans les Profondeurs.</p>
-          <ul class="apparait"><li>Capture au filet, fusion, raretés</li><li>Animés en 3D, sans mod à installer</li></ul>
+    <section class="chapitre" id="questions" data-amb="nuit" aria-labelledby="t-faq">
+      <div class="conteneur faq-grille">
+        <div class="tete-chapitre">
+          <p class="surtitre"><span class="num">FAQ</span>Questions de naufragés</p>
+          <h2 id="t-faq" data-mots>Avant de monter à bord</h2>
+          <p class="chapeau" data-revele>Une autre question ? Écris à <a href="mailto:contact@nemelio.fr">contact@nemelio.fr</a>.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="bande bande-toile" aria-labelledby="t-vie">
-      <div class="conteneur">
-        <h2 id="t-vie">La vie au camp</h2>
-        <div class="grille" style="margin-top:28px">
-          <div class="toile-carte apparait"><h3>7 métiers</h3><p>Artisan, pêcheur, chasseur, mineur, agriculteur, bûcheron et explorateur. Chaque maître du camp t'apprend son art et te confie ses chantiers.</p></div>
-          <div class="toile-carte apparait" data-delai="1"><h3>Deux camps</h3><p>L'Équipage, fidèle au navire, ou les Ronciers, qui ont choisi l'île. Ton camp te donne des titres de prestige affichés au-dessus de ton pseudo.</p></div>
-          <div class="toile-carte apparait" data-delai="2"><h3>Générateur à 6 niveaux</h3><p>La pierre qui jaillit devient charbon, fer, or, puis plus rare. Ce que tu casses part droit dans ton sac.</p></div>
-          <div class="toile-carte apparait"><h3>Îles de départ au choix</h3><p>Classique, de sable, enneigée, ou l'île en L d'origine pour les puristes.</p></div>
-          <div class="toile-carte apparait" data-delai="1"><h3>Commerce</h3><p>Boutique en pièces, hôtel des ventes, warps et boutiques de joueurs sur panneaux.</p></div>
-          <div class="toile-carte apparait" data-delai="2"><h3>Ensemble</h3><p>Groupes avec /party, classements, vote party pour toute la communauté.</p></div>
+        <div class="faq">
+          <details name="faq" open><summary>Faut-il installer un mod ?</summary><div><p>Non. Lance Minecraft Java en Java 26.3, ajoute <b>play.nemelio.fr</b> dans la liste des serveurs, et accepte le pack de ressources à la connexion. C'est tout.</p></div></details>
+          <details name="faq"><summary>Le serveur est-il ouvert ?</summary><div><p>Pas encore : Nemelio est en bêta fermée, avec une liste de testeurs invités. L'ouverture sera annoncée ici et sur le Discord.</p></div></details>
+          <details name="faq"><summary>Est-ce gratuit ?</summary><div><p>Oui, entièrement. La future boutique ne vendra que de l'allure et du confort : jamais de caisse au hasard, jamais d'avantage sur les autres joueurs.</p></div></details>
+          <details name="faq"><summary>Peut-on jouer depuis Bedrock (console, téléphone) ?</summary><div><p>Pas pour l'instant : le serveur est fait pour Minecraft Java sur ordinateur.</p></div></details>
+          <details name="faq"><summary>À partir de quel âge ?</summary><div><p>Le serveur s'adresse aux joueurs de 13 ans et plus. Le chat est modéré et le règlement s'applique à tout le monde.</p></div></details>
+          <details name="faq"><summary>Où trouver le guide du jeu ?</summary><div><p>En jeu : tape <b>/aide</b>. La boussole du camp (dernière case de ton inventaire) mène à ton île, au spawn, au vote et à ce site.</p></div></details>
+          <details name="faq"><summary>Peut-on jouer à plusieurs sur la même île ?</summary><div><p>Oui. Invite tes amis dans ton équipe d'île depuis le menu de l'île : vous construisez, récoltez et progressez ensemble.</p></div></details>
         </div>
-      </div>
-    </section>
-
-    <section class="bande" aria-labelledby="t-menus">
-      <div class="conteneur vitrine">
-        <figure class="apparait"><img src="/assets/img/jeu/menu-ile.webp" alt="Le menu Mon île : quatre colonnes d'icônes sur un fond de planches et de cordage" width="381" height="276" loading="lazy" decoding="async" style="image-rendering:pixelated;max-width:460px;width:100%"><figcaption>Le menu /is, tel qu'il s'affiche en jeu.</figcaption></figure>
-        <div>
-          <p class="surtitre apparait">Fait main</p>
-          <h2 id="t-menus" class="apparait">Des menus à la couleur de l'épave</h2>
-          <p class="apparait">Planches du pont, cordage, laiton : chaque menu est peint pour le serveur par le pack de ressources, qui se charge tout seul à la connexion. Pas de mod à installer, pas de menu de plugin repeint à la va-vite.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="bande appel">
-      <div class="conteneur">
-        <h2>Prêt à t'échouer ?</h2>
-        <div class="adresse" style="margin-top:12px"><code>play.nemelio.fr</code><button type="button" data-copier="play.nemelio.fr" aria-label="Copier l'adresse play.nemelio.fr">Copier</button></div>
-        <div class="actions"><a class="bouton" href="/#jouer">Comment jouer</a><a class="bouton laiton" href="/voter/">Voter</a></div>
       </div>
     </section>
 

@@ -1,5 +1,5 @@
 /* Page Voter : pseudo gardé dans le navigateur, boutons de vote pré-remplis, compte à rebours par site,
-   récompenses et lots lus dans donnees/vote.json et donnees/caisses.json. Aucun envoi vers un serveur de Nemelio. */
+   liste des sites lue dans donnees/vote.json (récompenses et caisses : générées par outils/construire.py). Aucun envoi vers un serveur de Nemelio. */
 (function () {
   "use strict";
   var N = window.Nemelio, $ = function (s) { return document.querySelector(s); };
@@ -41,8 +41,8 @@
   function afficherSites() {
     var ul = $("[data-sites-vote]"), actifs = sites.filter(function (s) { return s.actif; });
     if (!actifs.length) {
-      ul.innerHTML = '<li class="vide"><b>Les votes ouvrent avec le serveur public.</b><br><span class="discret">Nemelio est en bêta fermée : nous inscrirons le serveur sur ' + sites.length +
-        ' sites de classement le jour de l\'ouverture. Ta place est déjà prête ici.</span></li>' +
+      ul.innerHTML = '<li class="vide"><b>Les votes ouvrent avec le serveur public.</b><br><span class="discret">Nemelio est en bêta fermée : le serveur sera inscrit sur ' + sites.length +
+        ' sites de classement le jour de l\'ouverture.</span></li>' +
         sites.map(function (s) { return '<li class="site attente"><span class="nom">' + N.echapper(s.nom) + '</span><span class="etat">Bientôt</span></li>'; }).join("");
       return;
     }
@@ -63,35 +63,6 @@
 
   N.json("/donnees/vote.json").then(function (d) { sites = d.sites || []; afficherSites(); if (d.statistiques) statistiques(); })
     .catch(function () { $("[data-sites-vote]").innerHTML = '<li class="discret">Impossible de charger la liste des sites. Réessaie dans un instant.</li>'; });
-
-  // ---- Récompenses et caisses
-  var NOMS_CLES = {};
-  N.json("/donnees/caisses.json").then(function (d) {
-    d.caisses.forEach(function (c) { NOMS_CLES[c.id] = c.cle; });
-    function cles(obj) { return Object.keys(obj || {}).map(function (k) { return obj[k] + " " + (NOMS_CLES[k] || k).toLowerCase(); }).join(", "); }
-    function pieces(cmds) { var t = 0; (cmds || []).forEach(function (c) { var m = /pieces donner \{joueur\} (\d+)/.exec(c); if (m) t += +m[1]; }); return t; }
-    function clesCmd(cmds) { var r = []; (cmds || []).forEach(function (c) { var m = /crate cle \{joueur\} (\w+) (\d+)/.exec(c); if (m) r.push(m[2] + " " + (NOMS_CLES[m[1]] || m[1]).toLowerCase()); }); return r.join(", "); }
-    var cartes = [];
-    cartes.push('<div class="toile-carte"><h3>À chaque vote</h3><p>' + cles(d.par_vote.cles) + (pieces(d.par_vote.commandes) ? " et " + pieces(d.par_vote.commandes) + " pièces" : "") + '.</p><p class="discret" style="margin:0">Un vote compte une fois toutes les ' + d.delai_heures + ' h par site.</p></div>');
-    (d.paliers || []).forEach(function (p) {
-      cartes.push('<div class="toile-carte"><h3>Tous les ' + p.tous + ' votes</h3><p>En plus : ' + cles(p.cles) + '.</p></div>');
-    });
-    var vp = d.vote_party;
-    if (vp && vp.objectif) cartes.push('<div class="toile-carte"><h3>Vote party</h3><p>Tous les ' + vp.objectif + ' votes de la communauté, chaque joueur connecté reçoit ' +
-      [pieces(vp.commandes) ? pieces(vp.commandes) + " pièces" : "", clesCmd(vp.commandes)].filter(Boolean).join(" et ") + '.</p></div>');
-    $("[data-recompenses]").innerHTML = cartes.join("");
-
-    $("[data-caisses]").innerHTML = d.caisses.map(function (c, i) {
-      var max = Math.max.apply(null, c.lots.map(function (l) { return l.chance; }));
-      return '<article class="cadre caisse apparait vu" style="--teinte:' + N.echapper(c.couleur) + '">' +
-        '<img src="/assets/img/icones/caisse.svg" alt="" width="48" height="48" class="icone">' +
-        '<h3>' + N.echapper(c.nom) + '</h3><p class="obtenir">' + N.echapper(c.obtenir) + '</p>' +
-        '<table><caption class="sr">Lots de ' + N.echapper(c.nom) + '</caption><thead><tr><th scope="col">Lot</th><th scope="col">Chance</th></tr></thead><tbody>' +
-        c.lots.map(function (l) {
-          return '<tr' + (l.annonce ? ' class="rare"' : "") + '><td>' + N.echapper(l.nom) + '</td><td><span class="barre" style="--part:' + (l.chance / max * 100) + '%"></span>' + l.chance + ' %</td></tr>';
-        }).join("") + "</tbody></table></article>";
-    }).join("");
-  }).catch(function () {});
 
   // ---- Statistiques du mois (affichées seulement si le fichier existe : voir docs/vote/STATISTIQUES.md)
   function statistiques() { N.json("/donnees/stats-vote.json").then(function (s) {
