@@ -86,30 +86,6 @@
       </div>
     </section>
 
-    <dialog data-fenetre-achat aria-labelledby="achat-titre">
-      <form method="dialog" class="cadre" data-form-achat>
-        <button class="fermer" value="annuler" aria-label="Fermer">×</button>
-        <h2 id="achat-titre" style="font-size:1.3rem" data-achat-titre>Acheter</h2>
-        <p data-achat-prix class="pixel" style="color:var(--elio-clair);font-size:1.4rem;margin:.2em 0 1em"></p>
-        <div class="champ-pseudo">
-          <label for="achat-pseudo">Pseudo Minecraft qui recevra l'achat</label>
-          <div class="ligne"><input id="achat-pseudo" required maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="nickname" spellcheck="false"></div>
-          <p class="aide">Vérifie bien : l'achat arrive sur ce compte.</p>
-        </div>
-        <div class="champ-don" data-champ-don hidden>
-          <label for="achat-montant">Montant du don (euros)</label>
-          <input id="achat-montant" type="number" min="2" max="100" step="1" value="5" inputmode="numeric">
-        </div>
-        <label class="case"><input type="checkbox" required data-case-cgv> J'ai lu et j'accepte les <a href="/cgv/" target="_blank" rel="noopener">conditions de vente</a>. Je demande la livraison immédiate en jeu et je renonce donc à mon droit de rétractation.</label>
-        <label class="case"><input type="checkbox" required data-case-age> J'ai 18 ans, ou un parent est d'accord pour cet achat.</label>
-        <p class="aide erreur" data-achat-erreur role="alert"></p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
-          <button class="bouton" value="payer" data-achat-payer>Continuer vers le paiement</button>
-          <button class="bouton bois" value="annuler" formnovalidate>Annuler</button>
-        </div>
-      </form>
-    </dialog>
-
   </main>
   <footer class="pied" data-amb="nuit">
     <div class="conteneur">

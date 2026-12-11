@@ -46,7 +46,8 @@ def extraire(racine):
                 ids = [x.split()[0] for x in lst]
                 niveaux.append({"niveau": int(n), "mobs": ids})
         ailes.append({"id": cle, "nom": a["nom"], "jours": [JOURS.index(j) for j in a.get("jours", [])],
-                      "niveaux": niveaux, "gardien": b and b.get("gardien"), "boss": b and b.get("boss"), **t["ailes"].get(cle, {})})
+                      "niveaux": niveaux, "gardien": b and b.get("gardien"), "boss": b and b.get("boss"),
+                      "gardien_niveaux": best.get("apparitions", {}).get("gardien-niveaux", []), **t["ailes"].get(cle, {})})
     mobs = {k: {"nom": m["nom"], "pv": m.get("pv"), "boss": bool(m.get("boss")), **t["mobs"].get(k, {})} for k, m in best["mobs"].items()}
     naufrages = []
     for cle in PNJ_VITRINE:

@@ -105,10 +105,15 @@ def bestiaire():
             for mm in neufs:
                 boutons += bouton_mob(mm, f'dès le niveau {niv["niveau"]}', premier is None)
                 premier = premier or mm
-            lignes.append(f'<div class="niveau"><span class="n">Niv. {niv["niveau"]}</span><div class="mobs">{boutons}</div></div>')
-        for cle, titre, classe in (("gardien", "Gardien", "gardien"), ("boss", "Boss", "boss")):
+            lignes.append((niv["niveau"], f'<div class="niveau"><span class="n">Niv. {niv["niveau"]}</span><div class="mobs">{boutons}</div></div>'))
+        fond = max((n["niveau"] for n in a["niveaux"]), default=5)
+        # le gardien se place après le niveau où il garde l'escalier (gardien-niveaux du bestiaire), le boss tout au fond
+        ng = (a.get("gardien_niveaux") or [None])[0]
+        for cle, titre, classe, rang, ou in (("gardien", "Gardien", "gardien", (ng or fond) + .5, f"gardien du niveau {ng}" if ng else "gardien"),
+                                             ("boss", "Boss", "boss", fond + 1, f"au fond du niveau {fond}")):
             if a.get(cle) and a[cle] in MONDE["mobs"]:
-                lignes.append(f'<div class="niveau {classe}"><span class="n">{titre}</span><div class="mobs">{bouton_mob(a[cle], titre.lower() if cle == "gardien" else "au fond du niveau 5", False)}</div></div>')
+                lignes.append((rang, f'<div class="niveau {classe}"><span class="n">{titre}</span><div class="mobs">{bouton_mob(a[cle], ou, False)}</div></div>'))
+        lignes = [l for _, l in sorted(lignes, key=lambda x: x[0])]
         out.append(f'<div class="niveaux" data-aile="{e(a["id"])}" style="--teinte:{e(a["couleur"])}"{"" if i == 0 else " hidden"}>{"".join(lignes)}</div>')
     m = MONDE["mobs"][premier]
     out.append(f'<div class="fiche-mob" data-fiche-mob aria-live="polite"><p class="nom-mob" data-f-nom>{e(m["nom"])}</p>'
@@ -356,6 +361,9 @@ def construire():
         if "%%CATALOGUE%%" in page:
             ong, cat, mode = catalogue()
             page = page.replace("%%ONGLETS%%", ong).replace("%%CATALOGUE%%", cat).replace("%%MODE_BOUTIQUE%%", mode)
+            # en aperçu, rien ne s'achète : la fenêtre d'achat (et son lien vers des conditions de vente pas encore publiées) n'est pas servie
+            if lire_json("donnees", "boutique.json")["mode"] == "apercu":
+                page = re.sub(r"\s*<dialog data-fenetre-achat.*?</dialog>", "", page, flags=re.S)
         page = page.replace("%%ANNEE%%", str(datetime.date.today().year))
         open(sortie, "w", encoding="utf-8").write(remplir(page))
         if not meta.get("noindex"):
