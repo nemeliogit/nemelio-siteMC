@@ -9,6 +9,7 @@
   "version_jeu": "Java 26.3",
   "edition": "Java",
   "age_minimum": 13,
+  "contact": "contact@nemelio.fr",
   "statut": "beta-fermee",
   "statut_textes": {
     "beta-fermee": "Bêta fermée · ouverture prochaine",

@@ -13,7 +13,7 @@ Usage : python outils/construire.py
   du serveur par outils/monde_depuis_configs.py). Le contenu est donc dans la page, lisible sans script.
 - Écrit aussi sitemap.xml et robots.txt.
 """
-import json, os, re, html, datetime, glob
+import json, unicodedata, os, re, html, datetime, glob
 
 RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 def lire(*p): return open(os.path.join(RACINE, *p), encoding="utf-8").read()
@@ -187,8 +187,83 @@ def generateur():
     legende = "".join(f'<li style="--c:{COULEURS_MINERAIS.get(m, "#999")}">{e(m)}</li>' for m in tous)
     return "".join(out) + f'<ul class="legende-minerais" aria-hidden="true"><li class="pierre">Pierre</li>{legende}</ul>'
 
+
+def equipage():
+    """Registre de bord de l'Élio (page Le serveur), depuis les naufragés de monde.json."""
+    lignes = "".join(f'<tr style="--i:{i}"><td class="no">{i + 1:02d}</td><th scope="row">{e(n["nom"])}</th><td>{e(n.get("role", ""))}</td></tr>'
+                     for i, n in enumerate(MONDE["naufrages"]))
+    return ('<table class="registre-table"><caption class="sr">Équipage de l\'Élio</caption><thead><tr><th scope="col">N°</th>'
+            f'<th scope="col">Nom</th><th scope="col">À bord</th></tr></thead><tbody>{lignes}</tbody></table>')
+
+# ------------------------------------------------------------------ vote (depuis caisses.json, généré par le dépôt du serveur)
+NOMS_CLES = {c["id"]: c["cle"] for c in CAISSES["caisses"]}
+def _pieces(cmds): return sum(int(m) for c in cmds or [] for m in re.findall(r"pieces donner \{joueur\} (\d+)", c))
+def _cles_cmd(cmds): return [(k, int(n)) for c in cmds or [] for k, n in re.findall(r"crate cle \{joueur\} (\w+) (\d+)", c)]
+def _cles(liste):
+    morceaux = []
+    for k, n in liste:
+        nom = NOMS_CLES.get(k, k)
+        nom = nom[0].lower() + nom[1:]
+        morceaux.append(f"{n} {nom}" if n == 1 else f"{n} {nom.replace('Clé', 'clés').replace('clé', 'clés')}")
+    return morceaux
+def _et(liste): return " et ".join(", ".join(liste[:-1]) and [", ".join(liste[:-1]), liste[-1]] or liste)
+
+def piste_votes():
+    """Piste des récompenses : chaque vote, les paliers personnels, la vote party de la communauté."""
+    d = CAISSES; etapes = []
+    pv = _cles(list(d["par_vote"].get("cles", {}).items())) + ([f'{_pieces(d["par_vote"].get("commandes"))} pièces'] if _pieces(d["par_vote"].get("commandes")) else [])
+    etapes.append(("1", "À chaque vote", _et(pv), f'Une fois toutes les {nombre(d["delai_heures"])} h par site.', ""))
+    for p in d.get("paliers", []):
+        etapes.append((str(p["tous"]), f'Tous les {p["tous"]} votes', "En plus : " + _et(_cles(list(p.get("cles", {}).items()))), "Compté sur tes votes à toi.", ""))
+    vp = d.get("vote_party") or {}
+    if vp.get("objectif"):
+        r = ([f'{_pieces(vp.get("commandes"))} pièces'] if _pieces(vp.get("commandes")) else []) + _cles(_cles_cmd(vp.get("commandes")))
+        etapes.append((str(vp["objectif"]), "Vote party", "Pour chaque joueur connecté : " + _et(r), f'Tous les {vp["objectif"]} votes de toute la communauté.', " commun"))
+    lis = "".join(f'<li class="etape-vote{cl}" style="--i:{i}"><span class="jalon"><b>{e(n)}</b></span><h3>{e(t)}</h3><p>{e(g)}.</p><p class="discret">{e(x)}</p></li>'
+                  for i, (n, t, g, x, cl) in enumerate(etapes))
+    return f'<ol class="piste" style="--n:{len(etapes)}" data-revele>{lis}</ol>'
+
+
+# icônes de caisse en pixel art (16 x 16), dessinées ici pour rester modifiables sans outil
+PALETTE_PIXEL = {"#": "#1C1712", "o": "#A07A50", "O": "#6E5136", "i": "#9AA0A6", "I": "#5F656B", "b": "#7A5C3E", "B": "#4E3A28",
+                 "g": "#F2CB7E", "G": "#C48D3F", "R": "#3A2A1E", "e": "#3CC8BE", "E": "#9DF0E6"}
+ICONES_CAISSES = {
+    "tonneau": ["................", ".....######.....", "....#oooooo#....", "...#oOOOOOOo#...", "...#iiiiiiii#...", "..#oOOOOOOOOo#..",
+                "..#oOOOOOOOOo#..", "..#OOOOOOOOOO#..", "..#iiiiiiiiii#..", "..#oOOOOOOOOo#..", "..#oOOOOOOOOo#..", "...#oOOOOOOo#...",
+                "...#IIIIIIII#...", "....#oOOOOo#....", ".....######.....", "................"],
+    "malle":   ["................", "................", "..############..", ".#bbbbbbbbbbbb#.", ".#bBBBBBBBBBBb#.", ".#iiiiiiiiiiii#.",
+                ".#bBBBBBBBBBBb#.", ".##############.", ".#bBBBBiiBBBBb#.", ".#bBBBBIIBBBBb#.", ".#iiiiiiiiiiii#.", ".#bBBBBBBBBBBb#.",
+                ".#bBBBBBBBBBBb#.", ".##############.", "................", "................"],
+    "capitaine": ["................", "................", "..############..", ".#gggggggggggg#.", ".#gRRRRRRRRRRg#.", ".#gRRRRRRRRRRg#.",
+                  ".#GGGGGGGGGGGG#.", ".######EE######.", ".#gRRRReeRRRRg#.", ".#gRRRRRRRRRRg#.", ".#gRRRRRRRRRRg#.", ".#gRRRRRRRRRRg#.",
+                  ".#GGGGGGGGGGGG#.", ".##############.", "................", "................"],
+}
+def pixel_svg(lignes, taille=56):
+    rects = []
+    for y, ligne in enumerate(lignes):
+        x = 0
+        while x < len(ligne):
+            c = ligne[x]; n = 1
+            while x + n < len(ligne) and ligne[x + n] == c: n += 1
+            if c in PALETTE_PIXEL: rects.append(f'<rect x="{x}" y="{y}" width="{n}" height="1" fill="{PALETTE_PIXEL[c]}"/>')
+            x += n
+    return f'<svg viewBox="0 0 16 16" width="{taille}" height="{taille}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">{"".join(rects)}</svg>'
+
+def caisses_vote():
+    out = []
+    for i, c in enumerate(CAISSES["caisses"]):
+        plus = max(l["chance"] for l in c["lots"]) or 1
+        lots = "".join(f'<li class="lot{" rare" if l.get("annonce") else ""}"><span class="nom-lot">{e(l["nom"])}</span>'
+                       f'<span class="chance"><i style="--part:{l["chance"] / plus:.3f}"></i>{e(str(l["chance"]).replace(".", ","))}&nbsp;%</span></li>' for l in c["lots"])
+        out.append(f'<article class="caisse-carte" style="--teinte:{e(c["couleur"])};--i:{i}" data-revele>'
+                   f'<div class="caisse-tete"><span class="caisse-ico">{pixel_svg(ICONES_CAISSES[c["id"]]) if c["id"] in ICONES_CAISSES else '<img src="/assets/img/icones/caisse.svg" alt="" width="56" height="56">'}</span><div><h3>{e(c["nom"])}</h3><p class="obtenir">{e(c["obtenir"])}</p></div></div>'
+                   f'<p class="cle-desc"><b>{e(c["cle"])}.</b> {e(c.get("description_cle", ""))}</p>'
+                   f'<ul class="lots" aria-label="Lots et chances de {e(c["nom"])}">{lots}</ul></article>')
+    return "".join(out)
+
 BLOCS = {"CHIFFRES": chiffres, "SEMAINE": semaine, "BESTIAIRE": bestiaire, "AILES_A_VENIR": ailes_a_venir,
-         "COMPAGNONS": compagnons, "NAUFRAGES": naufrages, "CAMPS": camps, "GENERATEUR": generateur}
+         "COMPAGNONS": compagnons, "NAUFRAGES": naufrages, "CAMPS": camps, "GENERATEUR": generateur,
+         "EQUIPAGE": equipage, "PISTE_VOTES": piste_votes, "CAISSES_VOTE": caisses_vote}
 
 
 # ------------------------------------------------------------------ boutique
@@ -209,10 +284,34 @@ def catalogue():
                 bouton = (f'<button class="bouton petit" type="button" data-acheter="{e(a["id"])}">{"Faire un don" if a.get("prix_libre") else "Acheter"}<span class="sr"> : {e(a["nom"])}</span></button>'
                           if d["mode"] != "apercu" else '<span class="pastille">Bientôt</span>')
                 pied = (f'<span class="prix">{"dès " if a.get("prix_libre") else ""}{prix(a["prix"])}{"<small> à vie</small>" if a.get("a_vie") else ""}</span>' + bouton)
-            cartes.append(f'<article class="carte article" data-revele style="--i:{k % 3}"><img src="/assets/img/icones/{e(a["icone"])}.svg" alt="" width="56" height="56" class="icone"><h3>{e(a["nom"])}</h3><p>{e(a["texte"])}</p><div class="pied-article">{pied}</div></article>')
-        blocs.append(f'<section class="categorie" id="cat-{e(c["id"])}" aria-labelledby="t-{e(c["id"])}"><h2 id="t-{e(c["id"])}">{e(c["nom"])}</h2><p class="discret">{e(c["description"])}</p><div class="grille articles">{"".join(cartes)}</div></section>')
-    return onglets, "".join(blocs)
+            # Élios : un cristal de plus à chaque palier ; sinon l'icône de l'article
+            n = min(4, k + 1) if c["id"] == "elios" else 1
+            icones = "".join(f'<img src="/assets/img/icones/{e(a["icone"])}.svg" alt="" width="48" height="48" style="--j:{j}">' for j in range(n))
+            cartes.append(f'<article class="carte article" data-revele style="--i:{k % 4}"><div class="article-ico n{n}">{icones}</div><h3>{e(a["nom"])}</h3><p>{e(a["texte"])}</p><div class="pied-article">{pied}</div></article>')
+        blocs.append(f'<section class="categorie" id="cat-{e(c["id"])}" aria-labelledby="t-{e(c["id"])}"><div class="categorie-tete"><h2 id="t-{e(c["id"])}">{e(c["nom"])}</h2><p class="discret">{e(c["description"])}</p></div><div class="grille articles">{"".join(cartes)}</div></section>')
+    textes = {"apercu": "<strong>Aperçu.</strong> La boutique ouvrira avec le serveur. Le catalogue est là pour te donner une idée : rien ne peut encore s'acheter.",
+              "test": f"<strong>Mode test.</strong> Les paiements passent par le bac à sable de {e(d['prestataire']['nom'])} : aucune carte n'est débitée et rien n'est livré en jeu."}
+    mode = f'<p class="encart attention etat-boutique" data-mode-boutique data-revele>{textes[d["mode"]]}</p>' if d["mode"] in textes else '<p class="encart" data-mode-boutique hidden></p>'
+    return onglets, "".join(blocs), mode
 
+
+
+def ancre(t):
+    t = re.sub(r"<[^>]+>", "", t).lower()
+    t = unicodedata.normalize("NFD", t)
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+def sommaire(corps):
+    """Pages de texte : donne une ancre à chaque <h2> et remplace %%SOMMAIRE%% par la liste des sections."""
+    if "%%SOMMAIRE%%" not in corps: return corps
+    titres = []
+    def poser(m):
+        texte = m.group(1); a = ancre(texte); titres.append((a, re.sub(r"^\d+\.\s*", "", re.sub(r"<[^>]+>", "", texte))))
+        return f'<h2 id="{a}">{texte}</h2>'
+    corps = re.sub(r"<h2>(.*?)</h2>", poser, corps)
+    liens = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in titres)
+    return corps.replace("%%SOMMAIRE%%", f'<p class="sommaire-titre">Sur cette page</p><ol>{liens}</ol>')
 
 # ------------------------------------------------------------------ navigation
 NAV = [("serveur", "Le serveur", "/serveur/"), ("voter", "Voter", "/voter/"), ("boutique", "Boutique", "/boutique/"), ("reglement", "Règlement", "/reglement/")]
@@ -235,7 +334,7 @@ def construire():
         if not nom.endswith(".html"): continue
         brut = open(os.path.join(dossier, nom), encoding="utf-8").read()
         m = re.match(r"\s*<!--(\{.*?\})-->\s*", brut, re.S)
-        meta = json.loads(m.group(1)); corps = brut[m.end():]
+        meta = json.loads(m.group(1)); corps = sommaire(brut[m.end():])
         chemin = meta["chemin"]  # "" pour l'accueil, "voter/" etc., "404.html" pour la page d'erreur
         sortie = os.path.join(RACINE, chemin if chemin.endswith(".html") else os.path.join(chemin, "index.html"))
         os.makedirs(os.path.dirname(sortie), exist_ok=True)
@@ -246,7 +345,7 @@ def construire():
         page = GABARIT
         for cle, val in {
             "TITRE": e(titre), "DESCRIPTION": e(meta["description"]),
-            "URL": url, "IMAGE": SITE["domaine"].rstrip("/") + "/" + meta.get("image", "assets/img/partage.png"),
+            "URL": url, "IMAGE": SITE["domaine"].rstrip("/") + "/" + meta.get("image", SITE.get("image_partage", "assets/img/partage.png")).lstrip("/"),
             "NAV": nav(meta.get("nav", "")), "SCRIPTS": scripts, "CLASSE": meta.get("classe", ""),
             "ROBOTS": "noindex" if meta.get("noindex") else "index,follow", "CORPS": corps,
             "PRECHARGE": meta.get("precharge", ""), "AMB": meta.get("ambiance", "nuit"),
@@ -255,8 +354,8 @@ def construire():
         for cle, f in BLOCS.items():
             if "%%" + cle + "%%" in page: page = page.replace("%%" + cle + "%%", f())
         if "%%CATALOGUE%%" in page:
-            ong, cat = catalogue()
-            page = page.replace("%%ONGLETS%%", ong).replace("%%CATALOGUE%%", cat)
+            ong, cat, mode = catalogue()
+            page = page.replace("%%ONGLETS%%", ong).replace("%%CATALOGUE%%", cat).replace("%%MODE_BOUTIQUE%%", mode)
         page = page.replace("%%ANNEE%%", str(datetime.date.today().year))
         open(sortie, "w", encoding="utf-8").write(remplir(page))
         if not meta.get("noindex"):

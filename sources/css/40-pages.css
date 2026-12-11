@@ -243,11 +243,12 @@
 body.accueil .pied-appel { display: none; }
 
 /* ---------- Pages intérieures ---------- */
-.page-tete { position: relative; isolation: isolate; padding: clamp(150px, 20vw, 220px) 0 clamp(56px, 7vw, 96px); overflow: clip; }
+.page-tete { position: relative; isolation: isolate; padding: clamp(150px, 18vw, 210px) 0 clamp(64px, 8vw, 110px); overflow-x: clip; }
+.page-tete > .conteneur { position: relative; }
 .page-tete h1 { max-width: 15ch; }
 .page-tete .chapeau { max-width: 58ch; }
-.page-tete .ilot-tete { position: absolute; right: max(var(--gouttiere), calc(50% - 640px)); top: 50%; width: clamp(160px, 22vw, 320px); z-index: -1; transform: translateY(-46%); }
-@media (max-width: 760px) { .page-tete .ilot-tete { opacity: .3; right: -30px; top: 30%; } }
+.page-tete .ilot-tete { position: absolute; right: 0; top: 50%; width: clamp(150px, 19vw, 280px); margin-top: calc(clamp(150px, 19vw, 280px) * -.62); z-index: -1; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .35)); }
+@media (max-width: 760px) { .page-tete .ilot-tete { opacity: .35; right: -36px; top: -40px; margin-top: 0; width: 140px; } }
 .bande { position: relative; padding-block: clamp(64px, 8vw, 112px); }
 .bande-toile { background: var(--toile); color: var(--goudron); --texte: var(--goudron); --texte-doux: #5C4D36; --titre: var(--bois-1); --filet: rgba(28,23,18,.14); }
 .bande-toile h2 { color: var(--bois-1); }
@@ -329,8 +330,3 @@ body.accueil .pied-appel { display: none; }
 .prix small { font: 500 .8rem/1 var(--f-texte); color: var(--texte-doux); }
 .prix.elios { display: inline-flex; align-items: center; gap: 6px; color: var(--laiton-clair); }
 
-/* ---------- 404 ---------- */
-.perdu { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 120px 0 80px; }
-.perdu .scene3d { width: min(420px, 80vw); aspect-ratio: 1 / 1; margin: 0 auto -20px; }
-.perdu h1 { margin-inline: auto; }
-.perdu .chapeau { margin-inline: auto; }

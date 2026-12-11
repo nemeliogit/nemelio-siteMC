@@ -1,10 +1,16 @@
-<!--{"titre": "Page introuvable", "description": "Cette page s'est perdue dans les nuages.", "chemin": "404.html", "nav": "", "noindex": true}-->
-    <section class="scene" style="min-height:70vh;text-align:center">
-      <div class="conteneur"><div class="texte" style="margin:auto">
-        <img src="/assets/img/scene/ilot-c-240.webp" alt="" width="160" height="240" style="margin:0 auto 10px;width:120px" class="flotte">
-        <p class="devise">Erreur 404</p>
-        <h1>Perdu dans les nuages</h1>
-        <p class="chapeau">Cette page a dû tomber de l'Élio pendant le crash. On ne la retrouve pas.</p>
-        <div class="actions" style="justify-content:center"><a class="bouton" href="/">Retour au camp</a><a class="bouton bois" href="/voter/">Voter</a></div>
-      </div></div>
+<!--{"titre": "Page introuvable", "description": "Cette page s'est perdue dans les nuages.", "chemin": "404.html", "nav": "", "noindex": true, "ambiance": "ciel"}-->
+    <section class="perdu" data-amb="ciel" aria-labelledby="t-perdu">
+      <p class="perdu-num" aria-hidden="true">404</p>
+      <div class="perdu-ciel" aria-hidden="true">
+        <img class="nuage n1" src="/assets/img/nuage-1.svg" alt="" width="240" height="80">
+        <img class="nuage n2" src="/assets/img/nuage-2.svg" alt="" width="240" height="80">
+        <img class="nuage n3" src="/assets/img/nuage-3.svg" alt="" width="240" height="80">
+        <img class="ilot-chute" src="/assets/img/affiches/ilot-c.webp" alt="" width="440" height="600">
+      </div>
+      <div class="conteneur perdu-texte">
+        <p class="surtitre"><span class="num">Erreur 404</span>Page introuvable</p>
+        <h1 id="t-perdu" data-mots>Perdu dans les nuages</h1>
+        <p class="chapeau" data-revele>Cette page a dû tomber de l'Élio pendant le crash. On ne la retrouve pas.</p>
+        <div class="actions centre" data-revele><a class="bouton fleche" href="/">Retour au camp</a><a class="bouton bois" href="/serveur/">Le serveur</a><a class="bouton bois" href="/voter/">Voter</a></div>
+      </div>
     </section>
