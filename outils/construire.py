@@ -11,7 +11,8 @@ Usage : python outils/construire.py
 - %%CHIFFRES%%, %%SEMAINE%%, %%BESTIAIRE%%, %%COMPAGNONS%%, %%NAUFRAGES%%, %%CAMPS%%, %%GENERATEUR%%,
   %%AILES_A_VENIR%% : blocs de l'accueil rendus depuis donnees/monde.json (lui-même tiré des configs
   du serveur par outils/monde_depuis_configs.py). Le contenu est donc dans la page, lisible sans script.
-- Écrit aussi sitemap.xml et robots.txt.
+- Écrit aussi sitemap.xml, robots.txt et llms.txt (résumé pour les assistants IA), et pose dans chaque page
+  indexée ses données structurées schema.org (JSON-LD : site, serveur, FAQ, fil d'Ariane).
 """
 import json, unicodedata, os, re, html, datetime, glob
 
@@ -330,10 +331,82 @@ def nav(actif):
     return "\n          ".join(liens)
 
 
+# ------------------------------------------------------------------ référencement (moteurs et IA)
+STATUT_SCHEMA = {"ouvert": "https://schema.org/OnlineServerStatus",
+                 "maintenance": "https://schema.org/OfflineTemporarilyServerStatus"}
+
+def texte_brut(fragment):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+def faq_de(page):
+    """Questions de la FAQ telles qu'affichées (<details name="faq">), pour qu'elles ne divergent jamais."""
+    return [(texte_brut(q), texte_brut(r)) for q, r in
+            re.findall(r'<details name="faq"[^>]*><summary>(.*?)</summary><div>(.*?)</div></details>', page, re.S)]
+
+def donnees_structurees(meta, url, titre, page):
+    """Données structurées schema.org (JSON-LD) : qui publie, le site, le serveur, la FAQ, le fil d'Ariane.
+    Tout vient de donnees/site.json et du texte de la page : rien d'inventé, ni note ni avis."""
+    if meta.get("noindex"): return ""
+    dom = SITE["domaine"].rstrip("/")
+    org = {"@type": "Organization", "@id": dom + "/#nemelio", "name": SITE["nom"], "url": dom + "/",
+           "logo": dom + "/assets/img/embleme-512.png", "email": SITE["contact"]}
+    ailleurs = [v for v in SITE.get("liens", {}).values() if isinstance(v, str) and v.startswith("https://")]
+    if ailleurs: org["sameAs"] = ailleurs
+    graphe = [org,
+              {"@type": "WebSite", "@id": dom + "/#site", "name": SITE["nom_long"], "alternateName": SITE["nom"],
+               "url": dom + "/", "inLanguage": "fr-FR", "publisher": {"@id": org["@id"]}}]
+    page_web = {"@type": "WebPage", "@id": url, "url": url, "name": titre, "description": meta["description"],
+                "inLanguage": "fr-FR", "isPartOf": {"@id": dom + "/#site"}, "primaryImageOfPage": {"@type": "ImageObject", "url": dom + "/" + meta.get("image", SITE["image_partage"]).lstrip("/")}}
+    if meta["chemin"] == "":
+        serveur = {"@type": "GameServer", "@id": dom + "/#serveur", "name": SITE["nom_long"], "alternateName": SITE["devise"],
+                   "url": dom + "/",
+                   "description": f'{SITE["accroche"]}. Serveur Minecraft {SITE["edition"]} francophone ({SITE["version_jeu"]}), '
+                                  f'pour les {SITE["age_minimum"]} ans et plus. Adresse : {SITE["adresse_jeu"]}. '
+                                  f'{SITE["statut_textes"].get(SITE["statut"], "")}.',
+                   "game": {"@type": "VideoGame", "name": f'Minecraft: {SITE["edition"]} Edition', "gamePlatform": "PC"}}
+        if SITE["statut"] in STATUT_SCHEMA: serveur["serverStatus"] = STATUT_SCHEMA[SITE["statut"]]
+        graphe.append(serveur)
+        page_web["about"] = {"@id": dom + "/#serveur"}
+    else:
+        graphe.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": dom + "/"},
+            {"@type": "ListItem", "position": 2, "name": meta["titre"], "item": url}]})
+    questions = faq_de(page)
+    if questions:
+        page_web["@type"] = ["WebPage", "FAQPage"]
+        page_web["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in questions]
+    graphe.append(page_web)
+    brut = json.dumps({"@context": "https://schema.org", "@graph": graphe}, ensure_ascii=False, separators=(",", ":"))
+    return '\n  <script type="application/ld+json">' + brut.replace("</", "<\\/") + "</script>"
+
+def llms_txt(pages_lues):
+    """llms.txt : le serveur résumé pour les assistants IA (proposition llmstxt.org), tiré des mêmes données que le site."""
+    dom = SITE["domaine"].rstrip("/")
+    jours = [a["nom"] for a in MONDE["ailes"] if a["jours"]]
+    lignes = [f'# {SITE["nom_long"]}', "",
+              f'> Serveur Minecraft Skyblock francophone, « {SITE["devise"]} ». Minecraft {SITE["edition"]} {SITE["version_jeu"].split()[-1]}, '
+              f'gratuit, pour les {SITE["age_minimum"]} ans et plus. {SITE["statut_textes"].get(SITE["statut"], "")}.', "",
+              "## L'essentiel", "",
+              f'- Adresse du serveur : {SITE["adresse_jeu"]} (Minecraft {SITE["edition"]} {SITE["version_jeu"].split()[-1]}, aucun mod ; le pack de ressources se charge à la connexion).',
+              f'- Statut : {SITE["statut_textes"].get(SITE["statut"], "")}.',
+              f'- Histoire : le navire volant l\'Élio s\'est écrasé sur Brise-Voile ; les joueurs rebâtissent leur île avec ce qu\'ils ont sauvé.',
+              f'- Les Profondeurs : un donjon en labyrinthe de 5 niveaux, réassemblé chaque matin, avec un gardien et un boss. Mondes en rotation selon le jour : {" et ".join(jours)}.',
+              f'- {len(MONDE["mobs"])} monstres dessinés pour le serveur, {len(MONDE["metiers"])} métiers avec chacun son maître, des compagnons à attraper et faire grandir, deux camps (l\'Équipage et les Ronciers), un générateur à 6 niveaux, 4 îles de départ au choix.',
+              "- Gratuit. La future boutique ne vendra que de l'allure et du confort : jamais de caisse payante au hasard, jamais d'avantage sur les autres joueurs.",
+              f'- Contact : {SITE["contact"]}', "",
+              "## Pages", ""]
+    lignes += [f"- [{t}]({u}) : {d}" for u, t, d in pages_lues]
+    lignes += ["", "## À savoir", "",
+               "- Pas un produit Minecraft officiel. Non approuvé par Mojang ou Microsoft, ni associé à eux.",
+               "- Le site n'a ni publicité, ni traceur, ni cookie."]
+    open(os.path.join(RACINE, "llms.txt"), "w", encoding="utf-8").write("\n".join(lignes) + "\n")
+    print("llms.txt écrit")
+
+
 # ------------------------------------------------------------------ pages
 def construire():
     feuille()
-    pages = []
+    pages, lues = [], []
     dossier = os.path.join(RACINE, "sources", "pages")
     for nom in sorted(os.listdir(dossier)):
         if not nom.endswith(".html"): continue
@@ -364,10 +437,12 @@ def construire():
             # en aperçu, rien ne s'achète : la fenêtre d'achat (et son lien vers des conditions de vente pas encore publiées) n'est pas servie
             if lire_json("donnees", "boutique.json")["mode"] == "apercu":
                 page = re.sub(r"\s*<dialog data-fenetre-achat.*?</dialog>", "", page, flags=re.S)
-        page = page.replace("%%ANNEE%%", str(datetime.date.today().year))
-        open(sortie, "w", encoding="utf-8").write(remplir(page))
+        page = remplir(page.replace("%%ANNEE%%", str(datetime.date.today().year)))
+        page = page.replace("%%DONNEES%%", donnees_structurees(meta, url, titre, page))
+        open(sortie, "w", encoding="utf-8").write(page)
         if not meta.get("noindex"):
             pages.append((url, meta.get("priorite", "0.6")))
+            lues.append((-float(meta.get("priorite", "0.6")), url, meta["titre"] if meta["chemin"] else "Accueil", texte_brut(remplir(meta["description"]))))
         print("écrit", os.path.relpath(sortie, RACINE))
 
     jour = datetime.date.today().isoformat()
@@ -379,6 +454,10 @@ def construire():
     with open(os.path.join(RACINE, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nDisallow: /docs/\nDisallow: /outils/\nDisallow: /sources/\nSitemap: {SITE['domaine'].rstrip('/')}/sitemap.xml\n")
     print("sitemap.xml et robots.txt écrits")
+    llms_txt([l[1:] for l in sorted(lues)])
+    # IndexNow (Bing, Yandex, Seznam…) : la clé est publique par principe, elle prouve seulement que le site nous appartient
+    if SITE.get("indexnow_cle"):
+        open(os.path.join(RACINE, SITE["indexnow_cle"] + ".txt"), "w", encoding="utf-8").write(SITE["indexnow_cle"])
 
 if __name__ == "__main__":
     construire()
