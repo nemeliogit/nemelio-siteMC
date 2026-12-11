@@ -11,6 +11,7 @@
   "age_minimum": 13,
   "contact": "contact@nemelio.fr",
   "image_partage": "assets/img/partage-v2.jpg",
+  "indexnow_cle": "032b135d40339ee440d3a69ff4d77300",
   "statut": "beta-fermee",
   "statut_textes": {
     "beta-fermee": "Bêta fermée · ouverture prochaine",
