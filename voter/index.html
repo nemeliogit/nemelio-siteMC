@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voter pour le serveur · Nemelio Skyblock</title>
+  <meta name="description" content="Vote pour Nemelio Skyblock sur les sites de classement : chaque vote te rapporte des clés de caisses et des pièces en jeu, même si tu n&#x27;es pas connecté.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mc.nemelio.fr/voter/">
+  <meta name="theme-color" content="#1C1712">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Nemelio Skyblock">
+  <meta property="og:title" content="Voter pour le serveur · Nemelio Skyblock">
+  <meta property="og:description" content="Vote pour Nemelio Skyblock sur les sites de classement : chaque vote te rapporte des clés de caisses et des pièces en jeu, même si tu n&#x27;es pas connecté.">
+  <meta property="og:url" content="https://mc.nemelio.fr/voter/">
+  <meta property="og:image" content="https://mc.nemelio.fr/assets/img/partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/icone-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/silkscreen-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.classList.remove("no-js")</script>
+  <script src="/assets/js/commun.js" defer></script>
+  <script src="/assets/js/voter.js" defer></script>
+</head>
+<body class="">
+  <a class="saut" href="#contenu">Aller au contenu</a>
+  <div class="bandeau-beta" data-bandeau-beta>Bêta fermée · ouverture prochaine<span class="long"> · liste blanche réservée aux testeurs</span></div>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="marque" href="/" aria-label="Nemelio Skyblock, accueil">
+        <img src="/assets/img/embleme.svg" alt="" width="38" height="38">
+        <span>NEMELIO</span>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span></button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="/serveur/">Le serveur</a>
+        <a href="/voter/" aria-current="page">Voter</a>
+        <a href="/boutique/">Boutique</a>
+        <a href="/reglement/">Règlement</a>
+        <a class="bouton petit" href="/#jouer">Jouer</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+<section class="page-tete">
+      <div class="conteneur">
+        <p class="surtitre">Voter</p>
+        <h1>Un vote, une clé</h1>
+        <p class="chapeau">Chaque vote fait monter Nemelio dans les classements et te rapporte une clé du Tonneau du naufragé et 25 pièces. Tu peux voter même sans être connecté : tes récompenses t'attendent en jeu, tape <b>/vote</b> pour les récolter.</p>
+      </div>
+    </section>
+
+    <section class="bande" style="padding-top:48px" aria-labelledby="titre-sites">
+      <div class="conteneur">
+        <div class="grille deux" style="align-items:start">
+          <div class="cadre">
+            <h2 id="titre-sites" style="font-size:1.4rem">1. Ton pseudo</h2>
+            <p class="discret" style="font-size:.95rem">Il reste dans ton navigateur et n'est envoyé à aucun serveur de Nemelio. Il sert à pré-remplir les sites qui l'acceptent.</p>
+            <form class="champ-pseudo" data-form-pseudo>
+              <label for="pseudo">Pseudo Minecraft</label>
+              <div class="ligne">
+                <input id="pseudo" name="pseudo" autocomplete="nickname" inputmode="text" spellcheck="false" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Ex. Naufrage_42" aria-describedby="pseudo-aide">
+                <button class="bouton petit" type="submit">Retenir</button>
+              </div>
+              <p id="pseudo-aide" class="aide" data-pseudo-aide>3 à 16 caractères : lettres, chiffres et _</p>
+            </form>
+          </div>
+          <div class="cadre">
+            <h2 style="font-size:1.4rem">2. Vote sur chaque site</h2>
+            <ul class="liste-votes" data-sites-vote aria-live="polite">
+              <li class="discret">Chargement des sites…</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bande" style="padding-top:0" data-stats-vote hidden aria-labelledby="titre-stats">
+      <div class="conteneur">
+        <h2 id="titre-stats">Ce mois-ci</h2>
+        <div class="grille" data-stats-contenu></div>
+      </div>
+    </section>
+
+    <section class="bande bande-toile" aria-labelledby="titre-recompenses">
+      <div class="conteneur">
+        <p class="surtitre" style="color:var(--elio-ombre)">Récompenses</p>
+        <h2 id="titre-recompenses">Ce que rapporte ton vote</h2>
+        <div class="grille" style="margin-top:28px" data-recompenses>
+          <div class="toile-carte"><h3>À chaque vote</h3><p>1 clé du Tonneau du naufragé et 25 pièces.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bande" aria-labelledby="titre-caisses">
+      <div class="conteneur">
+        <p class="surtitre">Les caisses du spawn</p>
+        <h2 id="titre-caisses">Trois caisses, de plus en plus solides</h2>
+        <p class="chapeau">Les clés s'ouvrent au spawn. Voici exactement ce qu'il y a dedans, avec les chances réelles réglées sur le serveur. Ces caisses ne s'achètent pas : on ne les gagne qu'en votant et en jouant.</p>
+        <div class="grille caisses" style="margin-top:36px" data-caisses></div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="colonnes">
+        <div>
+          <img class="logo" src="/assets/img/logo-horizontal.svg" alt="Nemelio Skyblock, les naufragés de l'Élio" width="200" height="77" loading="lazy">
+          <p>Un Skyblock aux donjons uniques. Serveur Minecraft Java francophone, pour les 13 ans et plus.</p>
+        </div>
+        <div>
+          <h2>Jouer</h2>
+          <ul>
+            <li><a href="/serveur/">Le serveur</a></li>
+            <li><a href="/voter/">Voter</a></li>
+            <li><a href="/boutique/">Boutique</a></li>
+            <li><a href="/reglement/">Règlement</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Informations</h2>
+          <ul>
+            <li><a href="/mentions-legales/">Mentions légales</a></li>
+            <li><a href="/confidentialite/">Confidentialité</a></li>
+            <li><a href="/credits/">Crédits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Communauté</h2>
+          <ul data-liens-communaute>
+            <li><span class="discret">Discord : bientôt</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bas">
+        <span>© 2026 Nemelio · Contact : <a href="mailto:contact@nemelio.fr">contact@nemelio.fr</a><br>PAS UN PRODUIT MINECRAFT OFFICIEL. NON APPROUVÉ OU ASSOCIÉ À MOJANG OU MICROSOFT.</span>
+        <span>Site sans publicité ni traceur.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

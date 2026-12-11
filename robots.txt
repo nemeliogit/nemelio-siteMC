@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /outils/
+Disallow: /sources/
+Sitemap: https://mc.nemelio.fr/sitemap.xml
