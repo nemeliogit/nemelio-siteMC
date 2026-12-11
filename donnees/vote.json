@@ -1,0 +1,57 @@
+{
+  "_aide": "Sites de vote affichés sur /voter/. Un site avec \"actif\": false reste caché tant qu'il n'est pas inscrit. url_vote : adresse de la page de vote du serveur ; {pseudo} y est remplacé par le pseudo du joueur (laisser sans {pseudo} si le site ne l'accepte pas). delai_heures : délai entre deux votes sur CE site (sert au compte à rebours). service : nom de service Votifier envoyé par le site (à relever dans le journal au premier vote de test). Même liste à recopier dans sites: du config.yml de nemelio-vote : voir docs/vote/sites-vote.yml.",
+  "statistiques": false,
+  "statistiques_aide": "true quand donnees/stats-vote.json est publié (voir docs/vote/STATISTIQUES.md).",
+  "sites": [
+    {
+      "id": "serveur-prive",
+      "nom": "Serveur Privé",
+      "langue": "fr",
+      "actif": false,
+      "url_vote": "https://serveur-prive.net/minecraft/A-REMPLIR/vote",
+      "delai_heures": 1.5,
+      "votifier": "v2 (jeton) ou v1 (clé publique)",
+      "service": "A-RELEVER"
+    },
+    {
+      "id": "top-serveurs",
+      "nom": "Top Serveurs",
+      "langue": "fr",
+      "actif": false,
+      "url_vote": "https://top-serveurs.net/minecraft/vote/A-REMPLIR",
+      "delai_heures": 2,
+      "votifier": "v2 (jeton)",
+      "service": "A-RELEVER"
+    },
+    {
+      "id": "serveurs-minecraft-org",
+      "nom": "Serveurs-Minecraft.org",
+      "langue": "fr",
+      "actif": false,
+      "url_vote": "https://www.serveurs-minecraft.org/vote.php?id=A-REMPLIR",
+      "delai_heures": 24,
+      "votifier": "v1 (clé publique)",
+      "service": "A-RELEVER"
+    },
+    {
+      "id": "minecraft-mp",
+      "nom": "Minecraft-MP",
+      "langue": "en",
+      "actif": false,
+      "url_vote": "https://minecraft-mp.com/server/A-REMPLIR/vote/?username={pseudo}",
+      "delai_heures": 24,
+      "votifier": "v1 (clé publique) ou v2 (jeton)",
+      "service": "A-RELEVER"
+    },
+    {
+      "id": "minecraftservers-org",
+      "nom": "MinecraftServers.org",
+      "langue": "en",
+      "actif": false,
+      "url_vote": "https://minecraftservers.org/vote/A-REMPLIR?username={pseudo}",
+      "delai_heures": 24,
+      "votifier": "v1 (clé publique) ou v2 (jeton)",
+      "service": "A-RELEVER"
+    }
+  ]
+}

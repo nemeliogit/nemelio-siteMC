@@ -1,0 +1,20 @@
+# Bloc à coller dans plugins/NemelioVote/config.yml sur le serveur (clé « sites: »), le jour J.
+# Même liste que donnees/vote.json du site. Remplacer chaque A-REMPLIR par l'adresse de vote donnée par le site
+# après l'inscription. N'ajouter que les sites réellement inscrits.
+sites:
+  - nom: "Serveur Privé"
+    adresse: "https://serveur-prive.net/minecraft/A-REMPLIR/vote"
+  - nom: "Top Serveurs"
+    adresse: "https://top-serveurs.net/minecraft/vote/A-REMPLIR"
+  - nom: "Serveurs-Minecraft.org"
+    adresse: "https://www.serveurs-minecraft.org/vote.php?id=A-REMPLIR"
+  - nom: "Minecraft-MP"
+    adresse: "https://minecraft-mp.com/server/A-REMPLIR/vote/"
+  - nom: "MinecraftServers.org"
+    adresse: "https://minecraftservers.org/vote/A-REMPLIR"
+
+# Jetons Votifier v2, un par site (nom de service envoyé par le site, relevé au premier vote de test).
+# Les jetons sont des SECRETS : ils ne vont jamais dans un dépôt. Les générer sur le serveur, les coller ici sur l'AM16 seulement.
+# votifier:
+#   jetons:
+#     default: "<laissé tel quel : créé au premier démarrage>"

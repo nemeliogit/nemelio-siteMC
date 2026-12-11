@@ -1,0 +1,562 @@
+{
+ "_aide": "Généré par outils/monde_depuis_configs.py depuis les config.yml des plugins (dépôt nemelio-skyblock) et donnees/monde-textes.json. Ne pas modifier à la main.",
+ "raretes": [
+  {
+   "nom": "Commun",
+   "couleur": "#EDE3CC",
+   "captures": 1
+  },
+  {
+   "nom": "Peu commun",
+   "couleur": "#8DB86A",
+   "captures": 5
+  },
+  {
+   "nom": "Rare",
+   "couleur": "#3CC8BE",
+   "captures": 20
+  },
+  {
+   "nom": "Épique",
+   "couleur": "#B48EE0",
+   "captures": 80
+  },
+  {
+   "nom": "Légendaire",
+   "couleur": "#F2CB7E",
+   "captures": 320
+  },
+  {
+   "nom": "Mythique",
+   "couleur": "#E0607E",
+   "captures": 1000
+  }
+ ],
+ "captures_par_jour": 5,
+ "places_ecurie": 36,
+ "compagnons": [
+  {
+   "id": "taupe_cristal",
+   "nom": "Taupe-cristal",
+   "couleur": "#B48EE0",
+   "aile": "cavernes",
+   "talent": {
+    "nom": "Minerai double",
+    "description": "Double parfois le butin d'un minerai, partout, île comprise.",
+    "chances": [
+     2,
+     3,
+     4,
+     5,
+     7,
+     10
+    ]
+   },
+   "modele": "taupe_cristal",
+   "accroche": "Elle creuse, elle trouve, elle partage le butin.",
+   "ou": "Les Cavernes"
+  },
+  {
+   "id": "salamandre_braise",
+   "nom": "Salamandre de braise",
+   "couleur": "#E0603A",
+   "aile": "forge",
+   "talent": {
+    "nom": "Peau de braise",
+    "description": "Annule parfois une brûlure (feu, lave, magma) et protège du feu quelques secondes, partout.",
+    "chances": [
+     10,
+     15,
+     20,
+     25,
+     32,
+     40
+    ]
+   },
+   "modele": "salamandre_braise",
+   "accroche": "Elle sort des filons brûlants et ne craint pas la lave.",
+   "ou": "La Forge"
+  },
+  {
+   "id": "chouette_encre",
+   "a_venir": true,
+   "nom": "Chouette d'encre",
+   "couleur": "#4C5F86",
+   "aile": "bibliotheque",
+   "modele": "chouette_encre",
+   "ou": "La Bibliothèque",
+   "accroche": "Elle se pose sur ton épaule et veille sur les pages perdues.",
+   "talent": {
+    "nom": "Hululement",
+    "description": "Son talent arrive avec la Bibliothèque."
+   }
+  }
+ ],
+ "ailes": [
+  {
+   "id": "cavernes",
+   "nom": "Les Cavernes",
+   "jours": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "niveaux": [
+    {
+     "niveau": 1,
+     "mobs": [
+      "ronfle_caillou",
+      "rampe_lumiere"
+     ]
+    },
+    {
+     "niveau": 2,
+     "mobs": [
+      "ronfle_caillou",
+      "rampe_lumiere",
+      "mineur_fantome"
+     ]
+    },
+    {
+     "niveau": 3,
+     "mobs": [
+      "ronfle_caillou",
+      "rampe_lumiere",
+      "mineur_fantome",
+      "tatonneur"
+     ]
+    },
+    {
+     "niveau": 4,
+     "mobs": [
+      "rampe_lumiere",
+      "mineur_fantome",
+      "tatonneur",
+      "geode_bourrue",
+      "echo_fouisseur"
+     ]
+    },
+    {
+     "niveau": 5,
+     "mobs": [
+      "mineur_fantome",
+      "tatonneur",
+      "geode_bourrue",
+      "echo_fouisseur"
+     ]
+    }
+   ],
+   "gardien": "contremaitre",
+   "boss": "mere_echos",
+   "gardien_niveaux": [
+    3
+   ],
+   "accroche": "Des galeries d'améthyste, des mineurs qui n'ont jamais remonté.",
+   "couleur": "#B48EE0"
+  },
+  {
+   "id": "bibliotheque",
+   "nom": "La Bibliothèque",
+   "jours": [],
+   "niveaux": [],
+   "gardien": null,
+   "boss": null,
+   "gardien_niveaux": [
+    3
+   ],
+   "accroche": "Des rayonnages sans fin et des grimoires qui mordent.",
+   "couleur": "#4C5F86"
+  },
+  {
+   "id": "forge",
+   "nom": "La Forge",
+   "jours": [
+    1,
+    3,
+    5
+   ],
+   "niveaux": [
+    {
+     "niveau": 1,
+     "mobs": [
+      "cendreux",
+      "brasier_creux"
+     ]
+    },
+    {
+     "niveau": 2,
+     "mobs": [
+      "cendreux",
+      "brasier_creux",
+      "marteleur"
+     ]
+    },
+    {
+     "niveau": 3,
+     "mobs": [
+      "cendreux",
+      "brasier_creux",
+      "marteleur"
+     ]
+    },
+    {
+     "niveau": 4,
+     "mobs": [
+      "brasier_creux",
+      "marteleur",
+      "coulee",
+      "soufflard"
+     ]
+    },
+    {
+     "niveau": 5,
+     "mobs": [
+      "marteleur",
+      "brasier_creux",
+      "coulee",
+      "soufflard"
+     ]
+    }
+   ],
+   "gardien": "contremaitre_fours",
+   "boss": "maitre_forge",
+   "gardien_niveaux": [
+    3
+   ],
+   "accroche": "Le Nether sans dimension : la lave, les soufflets et le marteau.",
+   "couleur": "#E0603A"
+  },
+  {
+   "id": "ronciers",
+   "nom": "Les Ronciers noyés",
+   "jours": [],
+   "niveaux": [],
+   "gardien": null,
+   "boss": null,
+   "gardien_niveaux": [
+    3
+   ],
+   "accroche": "Des marais noyés sous les ronces.",
+   "couleur": "#557A3C"
+  }
+ ],
+ "mobs": {
+  "ronfle_caillou": {
+   "nom": "Ronfle-Caillou",
+   "pv": 10,
+   "boss": false,
+   "truc": "Il se fait passer pour un minerai. On l'entend ronfler."
+  },
+  "rampe_lumiere": {
+   "nom": "Rampe-Lumière",
+   "pv": 12,
+   "boss": false,
+   "truc": "Elle grimpe aux murs et éteint tes torches."
+  },
+  "mineur_fantome": {
+   "nom": "Mineur fantôme",
+   "pv": 20,
+   "boss": false,
+   "truc": "Touche à son filon, et il charge, pioche levée."
+  },
+  "tatonneur": {
+   "nom": "Tâtonneur",
+   "pv": 30,
+   "boss": false,
+   "truc": "Aveugle, il entend tout. Accroupis-toi."
+  },
+  "geode_bourrue": {
+   "nom": "Géode-Bourrue",
+   "pv": 60,
+   "boss": false,
+   "truc": "Un dos d'améthyste qui renvoie les flèches."
+  },
+  "echo_fouisseur": {
+   "nom": "Écho-Fouisseur",
+   "pv": 18,
+   "boss": false,
+   "truc": "Il sort du mur, mord, et replonge."
+  },
+  "contremaitre": {
+   "nom": "Le Contremaître",
+   "pv": 120,
+   "boss": false,
+   "truc": "Il garde l'escalier du niveau 3."
+  },
+  "mere_echos": {
+   "nom": "La Mère des Échos",
+   "pv": 400,
+   "boss": true,
+   "truc": "Un ver de pierre et de cristal qui déteste le bruit."
+  },
+  "cendreux": {
+   "nom": "Cendreux",
+   "pv": 16,
+   "boss": false,
+   "truc": "Près de la lave, il s'embrase."
+  },
+  "brasier_creux": {
+   "nom": "Brasier creux",
+   "pv": 18,
+   "boss": false,
+   "truc": "Une boule de neige l'éteint trois secondes."
+  },
+  "marteleur": {
+   "nom": "Marteleur",
+   "pv": 24,
+   "boss": false,
+   "truc": "Il frappe le sol. Saute au bon moment."
+  },
+  "coulee": {
+   "nom": "Coulée",
+   "pv": 30,
+   "boss": false,
+   "truc": "Elle laisse des flaques brûlantes derrière elle."
+  },
+  "soufflard": {
+   "nom": "Soufflard",
+   "pv": 50,
+   "boss": false,
+   "truc": "De face, il encaisse. Prends-le par le côté."
+  },
+  "contremaitre_fours": {
+   "nom": "Le Contremaître des fours",
+   "pv": 130,
+   "boss": false,
+   "truc": "Il garde les fours du niveau 3."
+  },
+  "maitre_forge": {
+   "nom": "Le Maître-Forge",
+   "pv": 420,
+   "boss": true,
+   "truc": "Son marteau chauffe à blanc quand il s'énerve."
+  }
+ },
+ "naufrages": [
+  {
+   "id": "nok",
+   "nom": "Nok",
+   "couleur": "#C48D3F",
+   "bulles": [
+    "T'as vu ? Y'a des îles qui flottent. Encore.",
+    "Je suis pas petit, je suis compact.",
+    "La capitaine dit que je pose trop de questions. C'est vrai ?",
+    "Si tu trouves ma deuxième chaussure, elle est à moi.",
+    "Grelot dit qu'il t'a rattrapé. Moi je l'ai jamais vu rattraper quoi que ce soit."
+   ],
+   "modele": "pnj_nok",
+   "role": "Mousse de l'Élio"
+  },
+  {
+   "id": "capitaine",
+   "nom": "Capitaine Ysolde Marrec",
+   "couleur": "#C48D3F",
+   "bulles": [
+    "Un navire, ça se rebâtit. Un équipage aussi.",
+    "Nok ! Descends de ce tonneau.",
+    "La tempête a pris nos voiles, pas notre fierté."
+   ],
+   "modele": "pnj_capitaine",
+   "role": "Capitaine de l'Élio"
+  },
+  {
+   "id": "bastien",
+   "nom": "Bastien Calfat",
+   "couleur": "#C48D3F",
+   "bulles": [
+    "Encore 3 412 planches et le quai tient debout. Je compte, moi.",
+    "Qui a encore pris mon maillet ? Ah. Il est dans ma main.",
+    "Du bois d'épave, c'est du bois qui a vécu."
+   ],
+   "modele": "pnj_bastien",
+   "role": "Maître charpentier"
+  },
+  {
+   "id": "maiwenn",
+   "nom": "Maïwenn Tessier",
+   "couleur": "#C48D3F",
+   "bulles": [
+    "Il manque un nom sur ma carte. Encore un.",
+    "Le nord est par là. Ou par là. Le compas est mouillé.",
+    "Tu as vu le moulin ? Je l'ai dessiné à l'envers."
+   ],
+   "modele": "pnj_maiwenn",
+   "role": "Cartographe"
+  },
+  {
+   "id": "oriel",
+   "nom": "Frère Oriel",
+   "couleur": "#C48D3F",
+   "bulles": [
+    "Un éclat d'élio ne se trouve pas. Il se mérite.",
+    "Le ciel se souvient de tout.",
+    "Chut. Les cristaux chantent, ce soir."
+   ],
+   "modele": "pnj_oriel",
+   "role": "Gardien des cristaux"
+  },
+  {
+   "id": "gaspard",
+   "nom": "Gaspard Vasseur",
+   "couleur": "#C48D3F",
+   "bulles": [
+    "Tout se vend, tout s'achète. Presque tout.",
+    "Prix d'ami ! Pour les amis riches.",
+    "Cette bourse ? Elle était vide quand je l'ai trouvée. Promis."
+   ],
+   "modele": "pnj_gaspard",
+   "role": "Marchand"
+  }
+ ],
+ "camps": [
+  {
+   "id": "equipage",
+   "nom": "L'Équipage",
+   "lignes": [
+    "Les gens du navire :",
+    "l'atelier, la mer et la soute."
+   ],
+   "metiers": [
+    "artisan",
+    "pecheur",
+    "mineur"
+   ],
+   "devise": "Fidèles au navire",
+   "couleur": "#C48D3F"
+  },
+  {
+   "id": "ronciers",
+   "nom": "Les Ronciers",
+   "lignes": [
+    "Les gens de l'île :",
+    "la terre, le bois et la traque."
+   ],
+   "metiers": [
+    "agriculteur",
+    "bucheron",
+    "chasseur",
+    "explorateur"
+   ],
+   "devise": "Ils ont choisi l'île",
+   "couleur": "#557A3C"
+  }
+ ],
+ "metiers": [
+  {
+   "id": "mineur",
+   "nom": "Mineur",
+   "maitre": "La Soute",
+   "geste": "Fait parler le générateur"
+  },
+  {
+   "id": "bucheron",
+   "nom": "Bûcheron",
+   "maitre": "Aubin",
+   "geste": "Abat et replante"
+  },
+  {
+   "id": "agriculteur",
+   "nom": "Agriculteur",
+   "maitre": "Mère Gertrude",
+   "geste": "Sème, récolte, replante"
+  },
+  {
+   "id": "pecheur",
+   "nom": "Pêcheur",
+   "maitre": "Bouillabaisse",
+   "geste": "Lance sa ligne au bord du vide"
+  },
+  {
+   "id": "chasseur",
+   "nom": "Chasseur",
+   "maitre": "Sauvine",
+   "geste": "Traque les monstres"
+  },
+  {
+   "id": "artisan",
+   "nom": "Artisan",
+   "maitre": "Bastien",
+   "geste": "Fabrique, cuit, enchante"
+  },
+  {
+   "id": "explorateur",
+   "nom": "Explorateur",
+   "maitre": "La Fouine",
+   "geste": "Va voir plus loin"
+  }
+ ],
+ "generateur": [
+  {
+   "niveau": 1,
+   "minerais": 10,
+   "liste": [
+    "Charbon",
+    "Fer"
+   ]
+  },
+  {
+   "niveau": 2,
+   "minerais": 25,
+   "liste": [
+    "Charbon",
+    "Cuivre",
+    "Fer",
+    "Or"
+   ]
+  },
+  {
+   "niveau": 3,
+   "minerais": 40,
+   "liste": [
+    "Charbon",
+    "Cuivre",
+    "Fer",
+    "Or",
+    "Redstone",
+    "Lapis"
+   ]
+  },
+  {
+   "niveau": 4,
+   "minerais": 55,
+   "liste": [
+    "Charbon",
+    "Cuivre",
+    "Fer",
+    "Or",
+    "Redstone",
+    "Lapis",
+    "Diamant"
+   ]
+  },
+  {
+   "niveau": 5,
+   "minerais": 70,
+   "liste": [
+    "Charbon",
+    "Cuivre",
+    "Fer",
+    "Or",
+    "Redstone",
+    "Lapis",
+    "Diamant",
+    "Émeraude"
+   ]
+  },
+  {
+   "niveau": 6,
+   "minerais": 85,
+   "liste": [
+    "Charbon",
+    "Cuivre",
+    "Fer",
+    "Or",
+    "Redstone",
+    "Lapis",
+    "Diamant",
+    "Émeraude"
+   ]
+  }
+ ]
+}

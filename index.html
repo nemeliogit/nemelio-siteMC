@@ -1,256 +1,326 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nemelio · Skyblock</title>
-<meta name="description" content="Nemelio, le Skyblock des naufragés de l'Élio : une île, un tonneau, et des votes qui t'attendent même quand tu dors.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion : affiche illustrée, drôle, du monde des naufragés
-   IDEA la planche de bord d'une épave : bois sombre, ferrures de laiton, élio qui luit
-   PICTURE une île flottante à la tombée du jour, la coque échouée dessus, le tonneau qui dérive
-   COLOUR bois d'épave #3A2A1E, toile #EDE3CC, laiton #F2CB7E, élio #3CC8BE, ronce #557A3C (charte 0.4)
-   TYPE Pixelify Sans gras (police du jeu) + Karla
-   LAYOUT scène pleine largeur, titre dans le ciel à gauche ; sur téléphone titre, scène, adresse */
-:root{color-scheme:dark;--bois:#3A2A1E;--bois2:#2a1e15;--pont:#5E4632;--toile:#EDE3CC;--ombre:#A8936B;--laiton:#F2CB7E;--laiton2:#C48D3F;--elio:#3CC8BE;--elio2:#9DF0E6;--ronce:#8DB86A;--goudron:#1C1712;--baie:#8E2B3F}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bois);color:var(--toile);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--elio)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--elio2);outline-offset:3px}
-h1,h2,h3,.px{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:700;letter-spacing:.01em;line-height:1.05;margin:0}
-h1{font-size:clamp(56px,10vw,112px);color:var(--laiton);text-shadow:0 4px 0 var(--goudron)}
-h2{font-size:clamp(32px,4.4vw,48px);color:var(--laiton);text-wrap:balance}
-h3{font-size:24px;color:var(--toile)}
-p{margin:0 0 1em;max-width:62ch}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--goudron) 88%,transparent);backdrop-filter:blur(6px);border-bottom:2px solid var(--laiton2)}
-nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
-nav .marque{font-family:"Pixelify Sans",monospace;font-weight:700;font-size:24px;color:var(--laiton);text-decoration:none;margin-right:auto}
-nav a{color:var(--toile);text-decoration:none;font-weight:600;padding:8px 0}
-nav a:hover{color:var(--elio2)}
-nav a.cta{background:var(--elio);color:var(--goudron);padding:8px 16px;border-radius:3px;box-shadow:0 3px 0 #1C7C83}
-.hero{position:relative;min-height:min(86svh,760px);display:grid;align-items:start;overflow:hidden;background:#1d2a44}
-.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
-.hero .txt{position:relative;padding:clamp(36px,7vw,96px) max(5vw,16px) 0;max-width:640px}
-.hero .sous{font-size:clamp(19px,2.2vw,23px);margin:18px 0 26px;color:var(--toile);text-shadow:0 2px 0 var(--goudron)}
-.ip{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--goudron);border:2px solid var(--laiton2);padding:10px 10px 10px 16px;border-radius:4px;width:max-content;max-width:100%}
-.ip span{font-family:"Pixelify Sans",monospace;font-size:24px;color:var(--elio2);white-space:nowrap}
-button{font:700 16px Karla,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:3px;cursor:pointer;background:var(--laiton);color:var(--goudron);box-shadow:0 3px 0 var(--laiton2)}
-button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--laiton2)}
-.etat{display:inline-block;margin-top:14px;font-size:15px;color:var(--toile);background:color-mix(in srgb,var(--goudron) 80%,transparent);padding:4px 10px;border-radius:3px}
-.etat b{color:var(--laiton)}
-.planche{background:repeating-linear-gradient(0deg,var(--bois) 0 46px,var(--bois2) 46px 48px)}
-.deux{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.etapes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.etapes li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;background:var(--pont);border:2px solid var(--goudron);border-radius:4px;padding:14px}
-.etapes .n{font-family:"Pixelify Sans",monospace;font-size:30px;color:var(--goudron);background:var(--laiton);width:52px;height:52px;display:grid;place-items:center;border-radius:3px}
-.etapes b{color:var(--laiton)}
-.urne{background:var(--goudron);border:2px solid var(--laiton2);border-radius:4px;padding:20px}
-.flux{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;margin:8px 0 18px}
-.flux div{background:var(--pont);border-radius:3px;padding:12px 6px}
-.flux .px{font-size:30px;color:var(--elio2)}
-.flux small{display:block;font-size:14px;color:var(--toile);margin-top:4px}
-.sites{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.sites a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;background:var(--elio);color:var(--goudron);font-weight:700;text-decoration:none;border-radius:3px;box-shadow:0 3px 0 #1C7C83}
-.vide{color:var(--ombre);font-size:15px;margin:0}
-.crates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.crate{background:var(--pont);border:2px solid var(--goudron);border-radius:4px;padding:16px;display:flex;flex-direction:column}
-.crate svg{width:100%;height:150px;display:block;margin-bottom:10px}
-.crate .cle{font-size:15px;color:var(--ombre);margin:4px 0 12px}
-.lots{list-style:none;margin:auto 0 0;padding:0;font-size:15px}
-.lots li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--goudron) 60%,transparent)}
-.lots .pc{color:var(--laiton);white-space:nowrap;font-variant-numeric:tabular-nums}
-.lots .rare{color:var(--elio2)}
-.note{font-size:15px;color:var(--ombre);margin-top:16px}
-footer{background:var(--goudron);color:var(--ombre);font-size:15px}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
-footer p{margin:0}
-@keyframes derive{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(0,-10px) rotate(4deg)}}
-.tonneau-volant{animation:derive 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@media(prefers-reduced-motion:reduce){.tonneau-volant{animation:none}html{scroll-behavior:auto}}
-@media(max-width:900px){.deux{grid-template-columns:minmax(0,1fr)}.crates{grid-template-columns:minmax(0,1fr)}.crate{display:grid;grid-template-columns:140px minmax(0,1fr);gap:0 16px}.crate svg{grid-row:span 4;height:140px}}
-@media(max-width:600px){.hero{min-height:0;display:block}.hero svg.scene{position:relative;height:300px;margin-top:-20px}.hero .txt{padding-top:32px}.crate{display:flex}.crate svg{height:130px}nav .lien{display:none}.flux .px{font-size:24px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nemelio Skyblock · Un Skyblock aux donjons uniques</title>
+  <meta name="description" content="Serveur Minecraft Skyblock francophone : rebâtis ton île sur les restes de l&#x27;Élio, descends dans les Profondeurs, apprivoise des compagnons et choisis ton camp. Adresse : play.nemelio.fr">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mc.nemelio.fr/">
+  <meta name="theme-color" content="#1C1712">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Nemelio Skyblock">
+  <meta property="og:title" content="Nemelio Skyblock · Un Skyblock aux donjons uniques">
+  <meta property="og:description" content="Serveur Minecraft Skyblock francophone : rebâtis ton île sur les restes de l&#x27;Élio, descends dans les Profondeurs, apprivoise des compagnons et choisis ton camp. Adresse : play.nemelio.fr">
+  <meta property="og:url" content="https://mc.nemelio.fr/">
+  <meta property="og:image" content="https://mc.nemelio.fr/assets/img/partage-v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/icone-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/pixelify-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/img/affiches/accueil-1600.webp" imagesrcset="/assets/img/affiches/accueil-1000.webp 1000w, /assets/img/affiches/accueil-1600.webp 1600w, /assets/img/affiches/accueil-2400.webp 2400w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/img/affiches/accueil-tel-720.webp" imagesrcset="/assets/img/affiches/accueil-tel-540.webp 540w, /assets/img/affiches/accueil-tel-720.webp 720w, /assets/img/affiches/accueil-tel-1080.webp 1080w" imagesizes="100vw" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("mvt");setTimeout(function(){if(!window.Nemelio)d.classList.remove("mvt")},4000)}})(document.documentElement)</script>
+  <script src="/assets/js/commun.js" defer></script>
+  <script type="module" src="/assets/js/accueil.js"></script>
 </head>
-<body>
-<nav><div class="in">
-  <a class="marque" href="#">Nemelio</a>
-  <a class="lien" href="#jouer">Jouer</a>
-  <a class="lien" href="#crates">Crates</a>
-  <a class="cta" href="#voter">Voter</a>
-</div></nav>
-
-<header class="hero">
-  <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a44"/><stop offset=".55" stop-color="#5b4a6b"/><stop offset="1" stop-color="#d9875a"/></linearGradient>
-      <radialGradient id="lueur"><stop offset="0" stop-color="#9DF0E6" stop-opacity=".9"/><stop offset="1" stop-color="#3CC8BE" stop-opacity="0"/></radialGradient>
-      <g id="nuage"><rect x="0" y="16" width="120" height="16" fill="#f3d9c4" opacity=".55"/><rect x="24" y="0" width="64" height="16" fill="#f3d9c4" opacity=".55"/></g>
-      <g id="planche"><rect width="40" height="12" fill="#8C6B4A"/><rect y="10" width="40" height="2" fill="#5E4632"/></g>
-    </defs>
-    <rect width="1200" height="700" fill="url(#ciel)"/>
-    <g id="etoiles" fill="#EDE3CC"></g>
-    <use href="#nuage" x="80" y="430" transform="scale(1.4)"/>
-    <use href="#nuage" x="640" y="120"/>
-    <use href="#nuage" x="980" y="300" transform="scale(.8)"/>
-    <!-- île lointaine -->
-    <g opacity=".45"><rect x="140" y="520" width="120" height="16" fill="#557A3C"/><rect x="152" y="536" width="96" height="16" fill="#5E4632"/><rect x="176" y="552" width="48" height="16" fill="#3A2A1E"/></g>
-    <!-- île principale -->
-    <g transform="translate(560 330)">
-      <rect x="-40" y="120" width="540" height="40" fill="#557A3C"/>
-      <rect x="-40" y="152" width="540" height="8" fill="#2F4527"/>
-      <rect x="-20" y="160" width="500" height="48" fill="#8C6B4A"/>
-      <rect x="20" y="208" width="420" height="48" fill="#5E4632"/>
-      <rect x="80" y="256" width="300" height="48" fill="#3A2A1E"/>
-      <rect x="150" y="304" width="160" height="40" fill="#2a1e15"/>
-      <rect x="200" y="344" width="60" height="32" fill="#1C1712"/>
-      <!-- ronces qui pendent -->
-      <g fill="#2F4527"><rect x="40" y="256" width="8" height="70"/><rect x="120" y="304" width="8" height="60"/><rect x="330" y="304" width="8" height="80"/><rect x="420" y="256" width="8" height="50"/></g>
-      <g fill="#8E2B3F"><rect x="38" y="300" width="12" height="10"/><rect x="328" y="350" width="12" height="10"/><rect x="118" y="340" width="12" height="10"/></g>
-      <!-- arbre -->
-      <rect x="40" y="30" width="20" height="90" fill="#5E4632"/>
-      <rect x="0" y="-30" width="100" height="70" fill="#557A3C"/><rect x="20" y="-56" width="60" height="30" fill="#6d9a4c"/><rect x="0" y="22" width="100" height="18" fill="#2F4527"/>
-      <!-- coque échouée -->
-      <g transform="translate(200 20) rotate(-8)">
-        <path d="M0 100 L230 100 L260 30 L-10 40 Z" fill="#5E4632"/>
-        <path d="M0 100 L230 100 L238 82 L-4 82 Z" fill="#3A2A1E"/>
-        <g fill="#8C6B4A"><rect x="10" y="52" width="230" height="10"/><rect x="6" y="66" width="234" height="10"/></g>
-        <g fill="#3A2A1E"><rect x="40" y="0" width="12" height="100"/><rect x="110" y="-12" width="12" height="112"/><rect x="180" y="4" width="12" height="96"/></g>
-        <rect x="70" y="58" width="34" height="34" fill="#1C1712"/>
-        <rect x="110" y="-70" width="8" height="60" fill="#5E4632"/>
-        <path d="M118 -70 L170 -46 L118 -26 Z" fill="#EDE3CC" opacity=".85"/>
-      </g>
-      <!-- tonneau et lanterne d'élio -->
-      <circle cx="470" cy="80" r="70" fill="url(#lueur)"/>
-      <rect x="440" y="60" width="56" height="60" fill="#8C6B4A"/><rect x="440" y="70" width="56" height="6" fill="#7A5222"/><rect x="440" y="104" width="56" height="6" fill="#7A5222"/><rect x="452" y="60" width="4" height="60" fill="#5E4632"/><rect x="478" y="60" width="4" height="60" fill="#5E4632"/>
-      <rect x="460" y="38" width="16" height="22" fill="#3CC8BE"/><rect x="458" y="34" width="20" height="6" fill="#C48D3F"/>
-    </g>
-    <!-- tonneau qui dérive -->
-    <g class="tonneau-volant"><g transform="translate(250 560)"><rect width="44" height="48" fill="#8C6B4A"/><rect y="8" width="44" height="5" fill="#7A5222"/><rect y="35" width="44" height="5" fill="#7A5222"/><rect x="10" width="3" height="48" fill="#5E4632"/><rect x="30" width="3" height="48" fill="#5E4632"/></g></g>
-  </svg>
-  <div class="txt">
-    <h1>Nemelio</h1>
-    <p class="sous">Un Skyblock esprit 1.8. Ton navire a coulé, ton île tient dans un mouchoir de poche, et il te reste un tonneau. Bonne chance.</p>
-    <div class="ip"><span id="adresse">nemelio.fr</span><button id="copier" type="button">Copier l'adresse</button></div>
-    <p class="etat">Minecraft Java <b>26.3</b> · ouverture <b>bientôt</b>, le serveur est encore en essais.</p>
-  </div>
-</header>
-
-<section id="jouer" class="band planche">
-  <div class="in deux">
-    <div>
-      <h2>Monter à bord en trois gestes</h2>
-      <p style="margin-top:14px">Pas de lanceur à installer, pas de mod. Le serveur envoie lui-même son pack de ressources : les menus en bois d'épave, les ferrures de laiton, tout le décor.</p>
+<body class="accueil" data-amb-page="nuit">
+  <div class="fond-scene" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progression" aria-hidden="true"></div>
+  <a class="saut" href="#contenu">Aller au contenu</a>
+  <header class="entete" data-entete>
+    <div class="conteneur entete-in">
+      <a class="marque" href="/" aria-label="Nemelio Skyblock, accueil">
+        <img src="/assets/img/embleme.svg" alt="" width="38" height="38">
+        <span>Nemelio</span>
+      </a>
+      <span class="etat-beta" data-bandeau-beta><span class="point"></span>Bêta fermée · ouverture prochaine</span>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+          <a href="/serveur/" style="--i:0">Le serveur</a>
+          <a href="/voter/" style="--i:1">Voter</a>
+          <a href="/boutique/" style="--i:2">Boutique</a>
+          <a href="/reglement/" style="--i:3">Règlement</a>
+        <div class="nav-mobile-pied">
+          <p class="discret petit">Adresse du serveur</p>
+          <button class="bouton clair copie" type="button" data-copier="play.nemelio.fr">play.nemelio.fr · Copier</button>
+        </div>
+      </nav>
+      <a class="bouton petit jouer-entete" href="/#jouer">Jouer</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span></button>
     </div>
-    <ol class="etapes">
-      <li><span class="n">1</span><div><b>Minecraft Java 26.3.</b> La version du jeu, sans rien d'autre.</div></li>
-      <li><span class="n">2</span><div><b>Multijoueur, Ajouter un serveur</b>, adresse <b>nemelio.fr</b>.</div></li>
-      <li><span class="n">3</span><div><b>Accepter le pack</b> à la connexion. Sans lui, les menus ressemblent à des radeaux.</div></li>
-    </ol>
-  </div>
-</section>
-
-<section id="voter" class="band">
-  <div class="in deux">
-    <div>
-      <h2>Vote, même depuis ton lit</h2>
-      <p style="margin-top:14px">Un vote par site et par jour. Tu n'as pas besoin d'être connecté au serveur : chaque vote est gardé au chaud sous ton pseudo, aussi longtemps qu'il faut. Le jour où tu passes, tape <b class="px" style="color:var(--elio2)">/vote</b> et récolte tout d'un coup.</p>
-      <p>Chaque vote rapporte une clé du tonneau et quelques pièces. Au 7<sup>e</sup> vote, une clé de la malle ; au 30<sup>e</sup>, la clé du capitaine. Les clés rares, c'est à peu près tout.</p>
-    </div>
-    <div class="urne">
-      <div class="flux">
-        <div><span class="px">1</span><small>Tu votes sur un site</small></div>
-        <div><span class="px">2</span><small>Le vote t'attend</small></div>
-        <div><span class="px">3</span><small>/vote : tes clés</small></div>
+  </header>
+  <main id="contenu">
+<section class="ciel" id="haut" data-amb="ciel" aria-labelledby="titre-accueil">
+      <div class="scene3d ciel-scene" data-scene="accueil">
+        <picture class="affiche">
+          <source media="(max-width: 760px)" srcset="/assets/img/affiches/accueil-tel-540.webp 540w, /assets/img/affiches/accueil-tel-720.webp 720w, /assets/img/affiches/accueil-tel-1080.webp 1080w" sizes="100vw">
+          <img src="/assets/img/affiches/accueil-1600.webp" srcset="/assets/img/affiches/accueil-1000.webp 1000w, /assets/img/affiches/accueil-1600.webp 1600w, /assets/img/affiches/accueil-2400.webp 2400w" sizes="100vw" alt="L'île de Brise-Voile flotte au-dessus d'une mer de nuages au crépuscule ; l'épave de l'Élio s'y est échouée, sa voile déchirée." width="1600" height="900" fetchpriority="high">
+        </picture>
+        <canvas aria-hidden="true"></canvas>
       </div>
-      <h3 style="margin-bottom:12px">Sites de vote</h3>
-      <ul class="sites" id="sites"></ul>
-      <p class="vide" id="sites-vide">Les sites de vote arrivent avec l'ouverture du serveur.</p>
+      <div class="conteneur ciel-texte">
+        <p class="devise" data-revele>Les naufragés de l&#x27;Élio</p>
+        <h1 id="titre-accueil" data-mots>Un Skyblock aux <em>donjons uniques</em></h1>
+        <p class="chapeau" data-revele style="--i:4">L'Élio, le navire volant, s'est écrasé sur Brise-Voile. Rebâtis ton île avec ce que tu as sauvé, descends dans les Profondeurs et ramène des compagnons que personne d'autre n'a.</p>
+        <div class="fiche-serveur" data-revele style="--i:5">
+          <img class="icone-serveur" src="/assets/img/embleme.svg" alt="" width="64" height="64">
+          <span class="nom">Nemelio Skyblock</span>
+          <span class="reseau attente" title="Bêta fermée : liste blanche"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span>
+          <span class="motd"><b>Les naufragés de l&#x27;Élio</b> · <i data-statut>Bêta fermée · ouverture prochaine</i> · Java 26.3</span>
+          <div class="adresse">
+            <code>play.nemelio.fr</code>
+            <button class="bouton petit copie" type="button" data-copier="play.nemelio.fr">Copier<span class="sr"> l'adresse play.nemelio.fr</span></button>
+          </div>
+        </div>
+        <div class="actions" data-revele style="--i:6">
+          <a class="bouton" href="#jouer">Comment jouer <span class="fleche" aria-hidden="true">→</span></a>
+          <a class="bouton laiton" href="/voter/">Voter</a>
+          <a class="bouton bois" href="#" data-si-discord hidden rel="noopener">Discord</a>
+        </div>
+      </div>
+      <a class="descendre" href="#histoire" aria-label="Descendre vers la suite"><span aria-hidden="true"></span></a>
+    </section>
+
+    <section class="chapitre manifeste" id="histoire" data-amb="nuit" aria-labelledby="titre-histoire">
+      <div class="conteneur">
+        <p class="surtitre" data-revele><span class="num">01</span>L'histoire</p>
+        <h2 id="titre-histoire" class="sr">L'histoire</h2>
+        <p class="texte-manifeste" data-allume>Une île, un arbre, un coffre. Le <span class="fort">Skyblock</span> comme on l'aime. Sauf qu'ici, sous tes pieds, un <span class="elio">labyrinthe</span> change de forme chaque matin, des <span class="elio">compagnons</span> attendent qu'on les apprivoise, et un mousse nommé <span class="fort">Nok</span> cherche encore sa deuxième chaussure.</p>
+        <dl class="chiffres"><div data-revele style="--i:0"><dt>monstres dessinés pour le serveur</dt><dd data-compte="15">15</dd></div><div data-revele style="--i:1"><dt>métiers, chacun son maître</dt><dd data-compte="7">7</dd></div><div data-revele style="--i:2"><dt>îles de départ au choix</dt><dd data-compte="4">4</dd></div><div data-revele style="--i:3"><dt>raretés de compagnon</dt><dd data-compte="6">6</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="chapitre depart" id="ile" data-amb="ciel" aria-labelledby="titre-ile">
+      <div class="conteneur depart-grille">
+        <div class="depart-texte">
+          <div class="tete-chapitre">
+            <p class="surtitre" data-revele><span class="num">02</span>Ton départ</p>
+            <h2 id="titre-ile" data-mots>Choisis où tu t'échoues</h2>
+            <p class="chapeau" data-revele>Quatre îles de départ. Celles-ci sont les vraies, lues bloc par bloc dans les constructions du serveur.</p>
+          </div>
+          <div class="choix" role="group" aria-label="Île de départ" data-revele style="--i:1">
+            <button class="puce" type="button" aria-pressed="true" data-ile="ILEBASIQUEV1.1" data-photo="ile-classique" style="--teinte:#6FAE4A">Classique<small>herbe, chêne, ruisseau</small></button>
+            <button class="puce" type="button" aria-pressed="false" data-ile="ILESABLEV1.1" data-photo="ile-sable" style="--teinte:#E3C77A">Sable<small>cactus et terre cuite</small></button>
+            <button class="puce" type="button" aria-pressed="false" data-ile="ILENEIGEV1" data-photo="ile-neige" style="--teinte:#CFE6F5">Enneigée<small>glace et sapins</small></button>
+            <button class="puce" type="button" aria-pressed="false" data-ile="ILE_L" style="--teinte:#C48D3F">En L d'origine<small>pour les puristes</small></button>
+          </div>
+          <figure class="polaroid" data-photo-ile data-revele style="--i:2">
+            <img src="/assets/img/jeu/ile-classique-640.webp" alt="L'île classique en jeu : un coffre, des fleurs, un ruisseau et un chêne" width="640" height="336" loading="lazy" decoding="async">
+            <figcaption>En jeu</figcaption>
+          </figure>
+        </div>
+        <div class="scene3d scene-ile tirable" data-scene="ile" data-revele="zoom">
+          <canvas aria-label="L'île de départ en 3D : fais-la tourner en glissant" role="img"></canvas>
+          <span class="indice" aria-hidden="true">Glisse pour tourner</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapitre profondeurs" id="profondeurs" data-amb="profondeurs" aria-labelledby="titre-profondeurs">
+      <div class="bord haut roche" aria-hidden="true"></div>
+      <div class="conteneur">
+        <div class="tete-chapitre">
+          <p class="surtitre" data-revele><span class="num">03</span>Sous les nuages</p>
+          <h2 id="titre-profondeurs" data-mots>Les Profondeurs</h2>
+          <p class="chapeau" data-revele>Sous les îles, un labyrinthe de salles bâties à la main, réassemblé chaque matin à 5&nbsp;h. Cinq niveaux à descendre, un gardien à mi-chemin et un boss tout au fond.</p>
+        </div>
+        <div class="donjon-jour" data-revele>
+          <div class="aujourdhui" data-aujourdhui>
+            <p class="petit">Aujourd'hui, le donjon s'ouvre sur</p>
+            <p class="aile-jour" data-aile-nom>Un monde par jour</p>
+            <p class="aile-accroche" data-aile-accroche></p>
+            <p class="petit discret" data-demain></p>
+          </div>
+          <ol class="semaine" aria-label="Rotation des donjons sur la semaine"><li data-jour="0" data-aile="cavernes" data-nom="Les Cavernes" data-accroche="Des galeries d&#x27;améthyste, des mineurs qui n&#x27;ont jamais remonté." style="--teinte:#B48EE0"><span class="j" aria-hidden="true">Lun</span><span class="sr">lundi : </span><span class="a">Cavernes</span></li><li data-jour="1" data-aile="forge" data-nom="La Forge" data-accroche="Le Nether sans dimension : la lave, les soufflets et le marteau." style="--teinte:#E0603A"><span class="j" aria-hidden="true">Mar</span><span class="sr">mardi : </span><span class="a">Forge</span></li><li data-jour="2" data-aile="cavernes" data-nom="Les Cavernes" data-accroche="Des galeries d&#x27;améthyste, des mineurs qui n&#x27;ont jamais remonté." style="--teinte:#B48EE0"><span class="j" aria-hidden="true">Mer</span><span class="sr">mercredi : </span><span class="a">Cavernes</span></li><li data-jour="3" data-aile="forge" data-nom="La Forge" data-accroche="Le Nether sans dimension : la lave, les soufflets et le marteau." style="--teinte:#E0603A"><span class="j" aria-hidden="true">Jeu</span><span class="sr">jeudi : </span><span class="a">Forge</span></li><li data-jour="4" data-aile="cavernes" data-nom="Les Cavernes" data-accroche="Des galeries d&#x27;améthyste, des mineurs qui n&#x27;ont jamais remonté." style="--teinte:#B48EE0"><span class="j" aria-hidden="true">Ven</span><span class="sr">vendredi : </span><span class="a">Cavernes</span></li><li data-jour="5" data-aile="forge" data-nom="La Forge" data-accroche="Le Nether sans dimension : la lave, les soufflets et le marteau." style="--teinte:#E0603A"><span class="j" aria-hidden="true">Sam</span><span class="sr">samedi : </span><span class="a">Forge</span></li><li data-jour="6" data-aile="cavernes" data-nom="Les Cavernes" data-accroche="Des galeries d&#x27;améthyste, des mineurs qui n&#x27;ont jamais remonté." style="--teinte:#B48EE0"><span class="j" aria-hidden="true">Dim</span><span class="sr">dimanche : </span><span class="a">Cavernes</span></li></ol><ul class="legende-semaine" aria-hidden="true"><li style="--teinte:#B48EE0">Les Cavernes</li><li style="--teinte:#E0603A">La Forge</li></ul><ol hidden></ol>
+        </div>
+        <div class="bestiaire">
+          <div class="scene3d scene-mob" data-scene="mob" data-revele="zoom">
+            <div class="sol-lueur" aria-hidden="true"></div>
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="bestiaire-panneau" data-revele="droite">
+            <div class="choix" role="group" aria-label="Monde des Profondeurs"><button class="puce" type="button" aria-pressed="true" data-aile-choix="cavernes" style="--teinte:#B48EE0">Les Cavernes</button><button class="puce" type="button" aria-pressed="false" data-aile-choix="forge" style="--teinte:#E0603A">La Forge</button></div><div class="niveaux" data-aile="cavernes" style="--teinte:#B48EE0"><div class="niveau"><span class="n">Niv. 1</span><div class="mobs"><button class="mob" type="button" aria-pressed="true" data-mob="ronfle_caillou" data-nom="Ronfle-Caillou" data-pv="10" data-truc="Il se fait passer pour un minerai. On l&#x27;entend ronfler." data-niveau="dès le niveau 1">Ronfle-Caillou</button><button class="mob" type="button" aria-pressed="false" data-mob="rampe_lumiere" data-nom="Rampe-Lumière" data-pv="12" data-truc="Elle grimpe aux murs et éteint tes torches." data-niveau="dès le niveau 1">Rampe-Lumière</button></div></div><div class="niveau"><span class="n">Niv. 2</span><div class="mobs"><button class="mob" type="button" aria-pressed="false" data-mob="mineur_fantome" data-nom="Mineur fantôme" data-pv="20" data-truc="Touche à son filon, et il charge, pioche levée." data-niveau="dès le niveau 2">Mineur fantôme</button></div></div><div class="niveau"><span class="n">Niv. 3</span><div class="mobs"><button class="mob" type="button" aria-pressed="false" data-mob="tatonneur" data-nom="Tâtonneur" data-pv="30" data-truc="Aveugle, il entend tout. Accroupis-toi." data-niveau="dès le niveau 3">Tâtonneur</button></div></div><div class="niveau gardien"><span class="n">Gardien</span><div class="mobs"><button class="mob" type="button" aria-pressed="false" data-mob="contremaitre" data-nom="Le Contremaître" data-pv="120" data-truc="Il garde l&#x27;escalier du niveau 3." data-niveau="gardien du niveau 3">Le Contremaître</button></div></div><div class="niveau"><span class="n">Niv. 4</span><div class="mobs"><button class="mob" type="button" aria-pressed="false" data-mob="geode_bourrue" data-nom="Géode-Bourrue" data-pv="60" data-truc="Un dos d&#x27;améthyste qui renvoie les flèches." data-niveau="dès le niveau 4">Géode-Bourrue</button><button class="mob" type="button" aria-pressed="false" data-mob="echo_fouisseur" data-nom="Écho-Fouisseur" data-pv="18" data-truc="Il sort du mur, mord, et replonge." data-niveau="dès le niveau 4">Écho-Fouisseur</button></div></div><div class="niveau boss"><span class="n">Boss</span><div class="mobs"><button class="mob" type="button" aria-pressed="false" data-mob="mere_echos" data-nom="La Mère des Échos" data-pv="400" data-truc="Un ver de pierre et de cristal qui déteste le bruit." data-niveau="au fond du niveau 5">La Mère des Échos</button></div></div></div><div class="niveaux" data-aile="forge" style="--teinte:#E0603A" hidden><div class="niveau"><span class="n">Niv. 1</span><div class="mobs"><button class="mob" type="button" aria-pressed="false" data-mob="cendreux" data-nom="Cendreux" data-pv="16" data-truc="Près de la lave, il s&#x27;embrase." data-niveau="dès le niveau 1">Cendreux</button><button class="mob" type="button" aria-pressed="false" data-mob="brasier_creux" data-nom="Brasier creux" data-pv="18" data-truc="Une boule de neige l&#x27;éteint trois secondes." data-niveau="dès le niveau 1">Brasier creux</button></div></div><div class="niveau"><span class="n">Niv. 2</span><div class="mobs"><button class="mob" type="button" aria-pressed="false" data-mob="marteleur" data-nom="Marteleur" data-pv="24" data-truc="Il frappe le sol. Saute au bon moment." data-niveau="dès le niveau 2">Marteleur</button></div></div><div class="niveau gardien"><span class="n">Gardien</span><div class="mobs"><button class="mob" type="button" aria-pressed="false" data-mob="contremaitre_fours" data-nom="Le Contremaître des fours" data-pv="130" data-truc="Il garde les fours du niveau 3." data-niveau="gardien du niveau 3">Le Contremaître des fours</button></div></div><div class="niveau"><span class="n">Niv. 4</span><div class="mobs"><button class="mob" type="button" aria-pressed="false" data-mob="coulee" data-nom="Coulée" data-pv="30" data-truc="Elle laisse des flaques brûlantes derrière elle." data-niveau="dès le niveau 4">Coulée</button><button class="mob" type="button" aria-pressed="false" data-mob="soufflard" data-nom="Soufflard" data-pv="50" data-truc="De face, il encaisse. Prends-le par le côté." data-niveau="dès le niveau 4">Soufflard</button></div></div><div class="niveau boss"><span class="n">Boss</span><div class="mobs"><button class="mob" type="button" aria-pressed="false" data-mob="maitre_forge" data-nom="Le Maître-Forge" data-pv="420" data-truc="Son marteau chauffe à blanc quand il s&#x27;énerve." data-niveau="au fond du niveau 5">Le Maître-Forge</button></div></div></div><div class="fiche-mob" data-fiche-mob aria-live="polite"><p class="nom-mob" data-f-nom>Ronfle-Caillou</p><p class="pv"><span class="coeur" aria-hidden="true"></span><span data-f-pv>10</span> PV · <span data-f-niveau>dès le niveau 1</span></p><p class="truc" data-f-truc>Il se fait passer pour un minerai. On l&#x27;entend ronfler.</p></div>
+          </div>
+        </div>
+        <div class="ailes-venir"><h3 class="petit-titre" data-revele>Bientôt sous les îles</h3><div class="grille deux"><article class="carte aile-venir avec-photo" style="--teinte:#4C5F86" data-revele><img src="/assets/img/jeu/bibliotheque-640.webp" srcset="/assets/img/jeu/bibliotheque-640.webp 640w, /assets/img/jeu/bibliotheque-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 560px" alt="En construction : une salle de la Bibliothèque, ses rayonnages et un Grimoire mordeur au fond" width="640" height="336" loading="lazy" decoding="async"><div><span class="pastille"><span class="point laiton"></span>En construction</span><h3>La Bibliothèque</h3><p>Des rayonnages sans fin et des grimoires qui mordent.</p></div></article><article class="carte aile-venir" style="--teinte:#557A3C" data-revele><div><span class="pastille"><span class="point laiton"></span>En construction</span><h3>Les Ronciers noyés</h3><p>Des marais noyés sous les ronces.</p></div></article></div></div>
+      </div>
+    </section>
+
+    <section class="chapitre compagnons" id="compagnons" data-amb="lagon" aria-labelledby="titre-compagnons">
+      <div class="conteneur compagnons-grille">
+        <div class="scene3d scene-compagnon" data-scene="compagnon" data-revele="zoom">
+          <div class="sol-lueur" aria-hidden="true"></div>
+          <canvas aria-hidden="true"></canvas>
+          <button class="bouton petit clair caresser" type="button" data-caresser>Caresser</button>
+        </div>
+        <div>
+          <div class="tete-chapitre">
+            <p class="surtitre" data-revele><span class="num">04</span>À tes côtés</p>
+            <h2 id="titre-compagnons" data-mots>Des compagnons que personne d'autre n'a</h2>
+            <p class="chapeau" data-revele>Attrape-les au filet dans les Profondeurs, fais-les grandir, fusionne-les. Chacun a un talent qui marche partout, même sur ton île.</p>
+          </div>
+          <div class="choix" role="group" aria-label="Compagnon" data-revele><button class="puce" type="button" aria-pressed="true" data-compagnon="taupe_cristal" data-modele="taupe_cristal" style="--teinte:#B48EE0">Taupe-cristal</button><button class="puce" type="button" aria-pressed="false" data-compagnon="salamandre_braise" data-modele="salamandre_braise" style="--teinte:#E0603A">Salamandre de braise</button><button class="puce a-venir" type="button" aria-pressed="false" data-compagnon="chouette_encre" data-modele="chouette_encre" style="--teinte:#4C5F86">Chouette d&#x27;encre<small>arrive avec la Bibliothèque</small></button></div><div class="fiche-compagnon" data-fiche="taupe_cristal" style="--teinte:#B48EE0"><p class="ou">Vit dans <b>Les Cavernes</b></p><p class="accroche-compagnon">Elle creuse, elle trouve, elle partage le butin.</p><h3>Talent : Minerai double</h3><p class="talent">Double parfois le butin d&#x27;un minerai, partout, île comprise.</p><p class="legende-raretes">Chance du talent selon la rareté. Un compagnon vaut les captures qu'il a absorbées en fusionnant.</p><ol class="raretes"><li style="--r:#EDE3CC;--h:0.200"><span class="barre" aria-hidden="true"></span><b>2&nbsp;%</b><span class="nom-rang">Commun</span><small>1 capture</small></li><li style="--r:#8DB86A;--h:0.300"><span class="barre" aria-hidden="true"></span><b>3&nbsp;%</b><span class="nom-rang">Peu commun</span><small>5 captures</small></li><li style="--r:#3CC8BE;--h:0.400"><span class="barre" aria-hidden="true"></span><b>4&nbsp;%</b><span class="nom-rang">Rare</span><small>20 captures</small></li><li style="--r:#B48EE0;--h:0.500"><span class="barre" aria-hidden="true"></span><b>5&nbsp;%</b><span class="nom-rang">Épique</span><small>80 captures</small></li><li style="--r:#F2CB7E;--h:0.700"><span class="barre" aria-hidden="true"></span><b>7&nbsp;%</b><span class="nom-rang">Légendaire</span><small>320 captures</small></li><li style="--r:#E0607E;--h:1.000"><span class="barre" aria-hidden="true"></span><b>10&nbsp;%</b><span class="nom-rang">Mythique</span><small>1 000 captures</small></li></ol></div><div class="fiche-compagnon" data-fiche="salamandre_braise" style="--teinte:#E0603A" hidden><p class="ou">Vit dans <b>La Forge</b></p><p class="accroche-compagnon">Elle sort des filons brûlants et ne craint pas la lave.</p><h3>Talent : Peau de braise</h3><p class="talent">Annule parfois une brûlure (feu, lave, magma) et protège du feu quelques secondes, partout.</p><p class="legende-raretes">Chance du talent selon la rareté. Un compagnon vaut les captures qu'il a absorbées en fusionnant.</p><ol class="raretes"><li style="--r:#EDE3CC;--h:0.250"><span class="barre" aria-hidden="true"></span><b>10&nbsp;%</b><span class="nom-rang">Commun</span><small>1 capture</small></li><li style="--r:#8DB86A;--h:0.375"><span class="barre" aria-hidden="true"></span><b>15&nbsp;%</b><span class="nom-rang">Peu commun</span><small>5 captures</small></li><li style="--r:#3CC8BE;--h:0.500"><span class="barre" aria-hidden="true"></span><b>20&nbsp;%</b><span class="nom-rang">Rare</span><small>20 captures</small></li><li style="--r:#B48EE0;--h:0.625"><span class="barre" aria-hidden="true"></span><b>25&nbsp;%</b><span class="nom-rang">Épique</span><small>80 captures</small></li><li style="--r:#F2CB7E;--h:0.800"><span class="barre" aria-hidden="true"></span><b>32&nbsp;%</b><span class="nom-rang">Légendaire</span><small>320 captures</small></li><li style="--r:#E0607E;--h:1.000"><span class="barre" aria-hidden="true"></span><b>40&nbsp;%</b><span class="nom-rang">Mythique</span><small>1 000 captures</small></li></ol></div><div class="fiche-compagnon" data-fiche="chouette_encre" style="--teinte:#4C5F86" hidden><p class="ou">Arrive avec <b>La Bibliothèque</b></p><p class="accroche-compagnon">Elle se pose sur ton épaule et veille sur les pages perdues.</p><h3>Talent : Hululement</h3><p class="talent">Son talent arrive avec la Bibliothèque.</p></div><p class="petit discret regles-capture">5 captures par jour · 36 places à l'écurie, puis il faut fusionner</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapitre camp" id="camp" data-amb="camp" aria-labelledby="titre-camp">
+      <div class="conteneur">
+        <div class="tete-chapitre">
+          <p class="surtitre" data-revele><span class="num">05</span>Le camp</p>
+          <h2 id="titre-camp" data-mots>Des naufragés qui ont un avis sur tout</h2>
+          <p class="chapeau" data-revele>Ils bougent, ils parlent, ils t'envoient sur les chantiers qui feront revivre Brise-Voile. Choisis-en un pour l'écouter.</p>
+        </div>
+      </div>
+      <div class="scene3d scene-camp" data-scene="camp" data-revele>
+        <canvas aria-hidden="true"></canvas>
+        <div class="bulle" data-bulle aria-live="polite"><b data-bulle-nom></b><span data-bulle-texte aria-hidden="true"></span><span class="sr" data-bulle-sr></span></div>
+        <div class="bulle-queue" data-bulle-queue aria-hidden="true"></div>
+      </div>
+      <div class="conteneur">
+        <div class="choix naufrages" role="group" aria-label="Naufragés du camp" data-revele><button class="puce" type="button" aria-pressed="true" data-naufrage="0" data-modele="pnj_nok" data-bulles="[&quot;T&#x27;as vu ? Y&#x27;a des îles qui flottent. Encore.&quot;, &quot;Je suis pas petit, je suis compact.&quot;, &quot;La capitaine dit que je pose trop de questions. C&#x27;est vrai ?&quot;, &quot;Si tu trouves ma deuxième chaussure, elle est à moi.&quot;, &quot;Grelot dit qu&#x27;il t&#x27;a rattrapé. Moi je l&#x27;ai jamais vu rattraper quoi que ce soit.&quot;]" style="--teinte:#C48D3F">Nok<small>Mousse de l&#x27;Élio</small></button><button class="puce" type="button" aria-pressed="false" data-naufrage="1" data-modele="pnj_capitaine" data-bulles="[&quot;Un navire, ça se rebâtit. Un équipage aussi.&quot;, &quot;Nok ! Descends de ce tonneau.&quot;, &quot;La tempête a pris nos voiles, pas notre fierté.&quot;]" style="--teinte:#C48D3F">Capitaine Ysolde Marrec<small>Capitaine de l&#x27;Élio</small></button><button class="puce" type="button" aria-pressed="false" data-naufrage="2" data-modele="pnj_bastien" data-bulles="[&quot;Encore 3 412 planches et le quai tient debout. Je compte, moi.&quot;, &quot;Qui a encore pris mon maillet ? Ah. Il est dans ma main.&quot;, &quot;Du bois d&#x27;épave, c&#x27;est du bois qui a vécu.&quot;]" style="--teinte:#C48D3F">Bastien Calfat<small>Maître charpentier</small></button><button class="puce" type="button" aria-pressed="false" data-naufrage="3" data-modele="pnj_maiwenn" data-bulles="[&quot;Il manque un nom sur ma carte. Encore un.&quot;, &quot;Le nord est par là. Ou par là. Le compas est mouillé.&quot;, &quot;Tu as vu le moulin ? Je l&#x27;ai dessiné à l&#x27;envers.&quot;]" style="--teinte:#C48D3F">Maïwenn Tessier<small>Cartographe</small></button><button class="puce" type="button" aria-pressed="false" data-naufrage="4" data-modele="pnj_oriel" data-bulles="[&quot;Un éclat d&#x27;élio ne se trouve pas. Il se mérite.&quot;, &quot;Le ciel se souvient de tout.&quot;, &quot;Chut. Les cristaux chantent, ce soir.&quot;]" style="--teinte:#C48D3F">Frère Oriel<small>Gardien des cristaux</small></button><button class="puce" type="button" aria-pressed="false" data-naufrage="5" data-modele="pnj_gaspard" data-bulles="[&quot;Tout se vend, tout s&#x27;achète. Presque tout.&quot;, &quot;Prix d&#x27;ami ! Pour les amis riches.&quot;, &quot;Cette bourse ? Elle était vide quand je l&#x27;ai trouvée. Promis.&quot;]" style="--teinte:#C48D3F">Gaspard Vasseur<small>Marchand</small></button></div>
+        <figure class="en-jeu" data-revele>
+          <img src="/assets/img/jeu/bastien-forge-1280.webp" srcset="/assets/img/jeu/bastien-forge-640.webp 640w, /assets/img/jeu/bastien-forge-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 560px" alt="En jeu : Bastien Calfat martèle à sa forge, sous un auvent de planches, près d'un feu de camp" width="1280" height="807" loading="lazy" decoding="async">
+          <figcaption><b>En jeu.</b> Bastien Calfat à sa forge : animé en 3D, sans mod à installer.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapitre camps" id="metiers" data-amb="camp" aria-labelledby="titre-metiers">
+      <div class="conteneur">
+        <div class="tete-chapitre">
+          <p class="surtitre" data-revele><span class="num">06</span>Ta place</p>
+          <h2 id="titre-metiers" data-mots>Deux camps, sept métiers</h2>
+          <p class="chapeau" data-revele>L'Équipage est resté fidèle au navire, les Ronciers ont choisi l'île. Chaque métier a son maître au camp, et chaque camp ses titres de prestige au-dessus du pseudo.</p>
+        </div>
+        <div class="duel"><article class="camp-bloc" style="--teinte:#C48D3F" data-revele="gauche"><p class="devise-camp">Fidèles au navire</p><h3>L&#x27;Équipage</h3><p class="lignes">Les gens du navire : l&#x27;atelier, la mer et la soute.</p><ul class="metiers"><li><b>Artisan</b><span>Fabrique, cuit, enchante</span><small>Maître : Bastien</small></li><li><b>Pêcheur</b><span>Lance sa ligne au bord du vide</span><small>Maître : Bouillabaisse</small></li><li><b>Mineur</b><span>Fait parler le générateur</span><small>Maître : La Soute</small></li></ul></article><article class="camp-bloc" style="--teinte:#557A3C" data-revele="droite"><p class="devise-camp">Ils ont choisi l&#x27;île</p><h3>Les Ronciers</h3><p class="lignes">Les gens de l&#x27;île : la terre, le bois et la traque.</p><ul class="metiers"><li><b>Agriculteur</b><span>Sème, récolte, replante</span><small>Maître : Mère Gertrude</small></li><li><b>Bûcheron</b><span>Abat et replante</span><small>Maître : Aubin</small></li><li><b>Chasseur</b><span>Traque les monstres</span><small>Maître : Sauvine</small></li><li><b>Explorateur</b><span>Va voir plus loin</span><small>Maître : La Fouine</small></li></ul></article></div>
+      </div>
+    </section>
+
+    <section class="chapitre generateur" id="generateur" data-amb="nuit" aria-labelledby="titre-generateur">
+      <div class="conteneur generateur-grille">
+        <div class="tete-chapitre">
+          <p class="surtitre" data-revele><span class="num">07</span>Le cœur de l'île</p>
+          <h2 id="titre-generateur" data-mots>La pierre qui jaillit devient trésor</h2>
+          <p class="chapeau" data-revele>Le générateur grimpe de six niveaux. Plus il monte, plus la pierre se change en minerai, et ce que tu casses file droit dans ton sac.</p>
+        </div>
+        <div class="paliers" data-revele><div class="palier" style="--i:0"><span class="n">Niv. 1</span><div class="jauge-palier" role="img" aria-label="10 % de minerais : Charbon, Fer"><span style="--c:#3B3B3B;--w:5.00%" title="Charbon"></span><span style="--c:#D8C2A8;--w:5.00%" title="Fer"></span></div><span class="pc">10&nbsp;%</span></div><div class="palier" style="--i:1"><span class="n">Niv. 2</span><div class="jauge-palier" role="img" aria-label="25 % de minerais : Charbon, Cuivre, Fer, Or"><span style="--c:#3B3B3B;--w:6.25%" title="Charbon"></span><span style="--c:#C9744A;--w:6.25%" title="Cuivre"></span><span style="--c:#D8C2A8;--w:6.25%" title="Fer"></span><span style="--c:#F2CB4E;--w:6.25%" title="Or"></span></div><span class="pc">25&nbsp;%</span></div><div class="palier" style="--i:2"><span class="n">Niv. 3</span><div class="jauge-palier" role="img" aria-label="40 % de minerais : Charbon, Cuivre, Fer, Or, Redstone, Lapis"><span style="--c:#3B3B3B;--w:6.67%" title="Charbon"></span><span style="--c:#C9744A;--w:6.67%" title="Cuivre"></span><span style="--c:#D8C2A8;--w:6.67%" title="Fer"></span><span style="--c:#F2CB4E;--w:6.67%" title="Or"></span><span style="--c:#C8302E;--w:6.67%" title="Redstone"></span><span style="--c:#2E58C8;--w:6.67%" title="Lapis"></span></div><span class="pc">40&nbsp;%</span></div><div class="palier" style="--i:3"><span class="n">Niv. 4</span><div class="jauge-palier" role="img" aria-label="55 % de minerais : Charbon, Cuivre, Fer, Or, Redstone, Lapis, Diamant"><span style="--c:#3B3B3B;--w:7.86%" title="Charbon"></span><span style="--c:#C9744A;--w:7.86%" title="Cuivre"></span><span style="--c:#D8C2A8;--w:7.86%" title="Fer"></span><span style="--c:#F2CB4E;--w:7.86%" title="Or"></span><span style="--c:#C8302E;--w:7.86%" title="Redstone"></span><span style="--c:#2E58C8;--w:7.86%" title="Lapis"></span><span style="--c:#5CE0D8;--w:7.86%" title="Diamant"></span></div><span class="pc">55&nbsp;%</span></div><div class="palier" style="--i:4"><span class="n">Niv. 5</span><div class="jauge-palier" role="img" aria-label="70 % de minerais : Charbon, Cuivre, Fer, Or, Redstone, Lapis, Diamant, Émeraude"><span style="--c:#3B3B3B;--w:8.75%" title="Charbon"></span><span style="--c:#C9744A;--w:8.75%" title="Cuivre"></span><span style="--c:#D8C2A8;--w:8.75%" title="Fer"></span><span style="--c:#F2CB4E;--w:8.75%" title="Or"></span><span style="--c:#C8302E;--w:8.75%" title="Redstone"></span><span style="--c:#2E58C8;--w:8.75%" title="Lapis"></span><span style="--c:#5CE0D8;--w:8.75%" title="Diamant"></span><span style="--c:#3BC46A;--w:8.75%" title="Émeraude"></span></div><span class="pc">70&nbsp;%</span></div><div class="palier" style="--i:5"><span class="n">Niv. 6</span><div class="jauge-palier" role="img" aria-label="85 % de minerais : Charbon, Cuivre, Fer, Or, Redstone, Lapis, Diamant, Émeraude"><span style="--c:#3B3B3B;--w:10.62%" title="Charbon"></span><span style="--c:#C9744A;--w:10.62%" title="Cuivre"></span><span style="--c:#D8C2A8;--w:10.62%" title="Fer"></span><span style="--c:#F2CB4E;--w:10.62%" title="Or"></span><span style="--c:#C8302E;--w:10.62%" title="Redstone"></span><span style="--c:#2E58C8;--w:10.62%" title="Lapis"></span><span style="--c:#5CE0D8;--w:10.62%" title="Diamant"></span><span style="--c:#3BC46A;--w:10.62%" title="Émeraude"></span></div><span class="pc">85&nbsp;%</span></div><ul class="legende-minerais" aria-hidden="true"><li class="pierre">Pierre</li><li style="--c:#3B3B3B">Charbon</li><li style="--c:#C9744A">Cuivre</li><li style="--c:#D8C2A8">Fer</li><li style="--c:#F2CB4E">Or</li><li style="--c:#C8302E">Redstone</li><li style="--c:#2E58C8">Lapis</li><li style="--c:#5CE0D8">Diamant</li><li style="--c:#3BC46A">Émeraude</li></ul></div>
+      </div>
+    </section>
+
+    <section class="chapitre menus" id="menus" data-amb="nuit" aria-labelledby="titre-menus">
+      <div class="conteneur menus-grille">
+        <div class="tete-chapitre">
+          <p class="surtitre" data-revele><span class="num">08</span>Fait main</p>
+          <h2 id="titre-menus" data-mots>Des menus peints aux couleurs de l'épave</h2>
+          <p class="chapeau" data-revele>Planches du pont, cordage, laiton : chaque écran est dessiné pour le serveur et arrive avec le pack de ressources, chargé tout seul à la connexion. Aucun mod à installer.</p>
+        </div>
+        <div class="eventail" data-eventail data-revele="zoom">
+          <img src="/assets/img/jeu/menus/journal-de-bord.webp" alt="Le menu Journal de bord" width="405" height="495" loading="lazy" decoding="async" style="--n:0">
+          <img src="/assets/img/jeu/menus/boutique.webp" alt="Le menu Boutique" width="405" height="495" loading="lazy" decoding="async" style="--n:1">
+          <img src="/assets/img/jeu/menus/mon-ile.webp" alt="Le menu Mon île, en quatre colonnes" width="405" height="495" loading="lazy" decoding="async" style="--n:2">
+          <img src="/assets/img/jeu/menus/ameliorations-ile.webp" alt="Le menu Améliorations de l'île" width="405" height="495" loading="lazy" decoding="async" style="--n:3">
+          <img src="/assets/img/jeu/menus/reglages-ile.webp" alt="Le menu Réglages de l'île" width="405" height="492" loading="lazy" decoding="async" style="--n:4">
+        </div>
+      </div>
+    </section>
+
+    <section class="chapitre jouer" id="jouer" data-amb="toile" aria-labelledby="titre-jouer">
+      <div class="bord haut herbe" aria-hidden="true"></div>
+      <div class="conteneur">
+        <div class="tete-chapitre centre">
+          <p class="surtitre" data-revele><span class="num">09</span>Monter à bord</p>
+          <h2 id="titre-jouer" data-mots>Rejoindre en trois gestes</h2>
+        </div>
+        <div class="encart" data-bandeau-beta data-revele><strong>Bêta fermée.</strong> Le serveur est en test avec une liste blanche : seuls les testeurs invités peuvent entrer pour l'instant. L'ouverture sera annoncée ici<span data-si-discord hidden> et sur le Discord</span>.</div>
+        <ol class="etapes">
+          <li data-revele><span class="chiffre-etape" aria-hidden="true">1</span><h3>Lance Minecraft Java</h3><p>Version Java 26.3, puis ouvre le menu <b>Multijoueur</b>.</p></li>
+          <li data-revele style="--i:1"><span class="chiffre-etape" aria-hidden="true">2</span><h3>Ajoute le serveur</h3><p>Clique sur <b>Ajouter un serveur</b> et colle l'adresse.</p><button class="bouton petit copie" type="button" data-copier="play.nemelio.fr">Copier play.nemelio.fr</button></li>
+          <li data-revele style="--i:2"><span class="chiffre-etape" aria-hidden="true">3</span><h3>Accepte le pack</h3><p>Le pack de ressources maison se télécharge tout seul : clique sur <b>Continuer</b>. Ton île t'attend.</p></li>
+        </ol>
+      </div>
+      <div class="bord bas herbe" aria-hidden="true"></div>
+    </section>
+
+    <section class="chapitre appel" data-amb="crepuscule" aria-labelledby="titre-appel">
+      <img class="ilot-deco gauche flotte" src="/assets/img/affiches/ilot-a.webp" alt="" width="320" height="400" loading="lazy" decoding="async">
+      <img class="ilot-deco droite flotte lent" src="/assets/img/affiches/ilot-b.webp" alt="" width="260" height="330" loading="lazy" decoding="async">
+      <div class="conteneur">
+        <div class="tete-chapitre centre">
+          <p class="surtitre" data-revele>Un coup de main ?</p>
+          <h2 id="titre-appel" data-mots>Aide l'Élio à reprendre l'air</h2>
+          <p class="chapeau" data-revele>Chaque vote fait connaître le serveur et te rapporte des clés de caisses en jeu. Tous les 50 votes de la communauté, chaque joueur connecté gagne aussi.</p>
+        </div>
+        <div class="actions centre" data-revele style="--i:2">
+          <a class="bouton laiton" href="/voter/">Voter pour Nemelio <span class="fleche" aria-hidden="true">→</span></a>
+          <a class="bouton bois" href="/serveur/">Tout sur le serveur</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="pied" data-amb="nuit">
+    <div class="conteneur">
+      <div class="pied-appel">
+        <div>
+          <p class="surtitre">Monte à bord</p>
+          <h2>Ton île t'attend au-dessus des nuages</h2>
+        </div>
+        <div class="fiche-serveur">
+          <img class="icone-serveur" src="/assets/img/embleme.svg" alt="" width="64" height="64" loading="lazy">
+          <span class="nom">Nemelio Skyblock</span>
+          <span class="reseau attente" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span>
+          <span class="motd"><b>Les naufragés de l&#x27;Élio</b> · <i>Bêta fermée · ouverture prochaine</i></span>
+          <div class="adresse"><code>play.nemelio.fr</code><button class="bouton petit copie" type="button" data-copier="play.nemelio.fr">Copier<span class="sr"> l'adresse play.nemelio.fr</span></button></div>
+        </div>
+      </div>
+      <div class="colonnes">
+        <div>
+          <img class="logo" src="/assets/img/logo-horizontal.svg" alt="Nemelio Skyblock, les naufragés de l'Élio" width="220" height="85" loading="lazy">
+          <p>Un Skyblock aux donjons uniques. Serveur Minecraft Java francophone, pour les 13 ans et plus.</p>
+        </div>
+        <div>
+          <h3>Jouer</h3>
+          <ul>
+            <li><a href="/serveur/">Le serveur</a></li>
+            <li><a href="/#jouer">Comment jouer</a></li>
+            <li><a href="/voter/">Voter</a></li>
+            <li><a href="/boutique/">Boutique</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="/reglement/">Règlement</a></li>
+            <li><a href="/mentions-legales/">Mentions légales</a></li>
+            <li><a href="/confidentialite/">Confidentialité</a></li>
+            <li><a href="/credits/">Crédits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Communauté</h3>
+          <ul data-liens-communaute>
+            <li><span class="discret">Discord : bientôt</span></li>
+            <li><a href="mailto:contact@nemelio.fr">contact@nemelio.fr</a></li>
+          </ul>
+        </div>
+      </div>
+      <span class="mot-geant" aria-hidden="true">NEMELIO</span>
+      <div class="bas">
+        <span>© 2026 Nemelio · PAS UN PRODUIT MINECRAFT OFFICIEL. NON APPROUVÉ OU ASSOCIÉ À MOJANG OU MICROSOFT.</span>
+        <span>Site sans publicité ni traceur.</span>
+      </div>
     </div>
-  </div>
-</section>
-
-<section id="crates" class="band planche">
-  <div class="in">
-    <h2>Trois coffres, de plus en plus solides</h2>
-    <p style="margin-top:14px">Au spawn, sur le quai. Clic droit avec la bonne clé, la bande défile, ralentit, et s'arrête sur ton lot. Les chances sont affichées, ici comme en jeu.</p>
-    <div class="crates" id="liste-crates"></div>
-    <p class="note">Lots provisoires, ceux du serveur d'essai : ils changeront avant l'ouverture.</p>
-  </div>
-</section>
-
-<footer class="band">
-  <div class="in">
-    <p><b class="px" style="color:var(--laiton);font-size:20px">Nemelio</b> · Les naufragés de l'Élio</p>
-    <p>Serveur non officiel, sans lien avec Mojang ni Microsoft.</p>
-  </div>
-</footer>
-
-<script>
-{
-  // Sites de vote : à remplir à l'inscription du serveur (même liste que sites: dans le config.yml de nemelio-vote).
-  const SITES = [];
-  const CRATES = [
-    {nom: "Tonneau du naufragé", cle: "Clé du tonneau : chaque vote", bois: "#8C6B4A", fer: "#7A5222", lots: [
-      ["Biscuits de mer (un peu mous)", 28], ["Une poignée d'algues séchées", 20], ["Une bourse trempée", 20], ["Une botte. Une seule.", 12],
-      ["Une bouteille à la mer (vide, hélas)", 10], ["Clous de l'épave", 6], ["Une clé de malle !", 3, 1], ["Le magot du mousse", 1, 1]]},
-    {nom: "Malle d'épave", cle: "Clé de la malle : au 7e vote, ou 3 % au tonneau", bois: "#5E4632", fer: "#8A8F94", lots: [
-      ["Des planches presque sèches", 24], ["Une bourse de marin", 22], ["Ferraille de la coque", 16], ["Une longue-vue (fêlée)", 12],
-      ["Un seau de lave (ne demandez pas)", 10], ["Deux clés de tonneau", 9], ["Boutons de laiton", 5], ["La clé du capitaine !", 2, 1]]},
-    {nom: "Coffre du capitaine", cle: "Clé du capitaine : au 30e vote, ou 2 % à la malle", bois: "#3A2A1E", fer: "#F2CB7E", elio: true, lots: [
-      ["La solde du capitaine", 26], ["Diamants de contrebande", 20], ["Deux clés de malle", 16], ["Un trident (le propriétaire n'en a plus besoin)", 12],
-      ["Un totem porte-bonheur", 10], ["Un cœur de la mer", 8], ["La cassette d'émeraudes", 6], ["LE MAGOT DU CAPITAINE", 2, 1]]}
-  ];
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-
-  const dessin = (c, i) => {
-    const sangles = i === 0
-      ? `<rect x="62" y="58" width="76" height="8" fill="${c.fer}"/><rect x="62" y="112" width="76" height="8" fill="${c.fer}"/><rect x="84" y="44" width="5" height="90" fill="#3A2A1E" opacity=".5"/><rect x="111" y="44" width="5" height="90" fill="#3A2A1E" opacity=".5"/>`
-      : `<rect x="78" y="44" width="12" height="90" fill="${c.fer}"/><rect x="112" y="44" width="12" height="90" fill="${c.fer}"/><rect x="56" y="70" width="90" height="6" fill="#1C1712" opacity=".6"/>`
-        + (i === 2 ? `<rect x="56" y="122" width="14" height="14" fill="${c.fer}"/><rect x="132" y="122" width="14" height="14" fill="${c.fer}"/><rect x="56" y="44" width="14" height="14" fill="${c.fer}"/><rect x="132" y="44" width="14" height="14" fill="${c.fer}"/>` : "");
-    const corps = i === 0
-      ? `<rect x="62" y="44" width="76" height="90" fill="${c.bois}"/>`
-      : `<rect x="56" y="44" width="90" height="92" fill="${c.bois}"/><rect x="56" y="44" width="90" height="28" fill="${c.bois}" stroke="#1C1712" stroke-width="2"/>`;
-    const serrure = i === 0 ? "" : `<rect x="94" y="66" width="14" height="18" fill="${i === 2 ? "#3CC8BE" : "#2A2620"}"/>`;
-    const halo = c.elio ? `<circle cx="100" cy="90" r="78" fill="url(#h${i})"/>` : "";
-    return `<svg viewBox="0 0 200 150" role="img" aria-label="${esc(c.nom)}"><defs><radialGradient id="h${i}"><stop offset="0" stop-color="#3CC8BE" stop-opacity=".45"/><stop offset="1" stop-color="#3CC8BE" stop-opacity="0"/></radialGradient></defs>${halo}<ellipse cx="100" cy="140" rx="62" ry="8" fill="#1C1712" opacity=".55"/>${corps}${sangles}${serrure}</svg>`;
-  };
-
-  document.getElementById("liste-crates").innerHTML = CRATES.map((c, i) => {
-    const total = c.lots.reduce((s, l) => s + l[1], 0);
-    return `<article class="crate">${dessin(c, i)}<h3>${esc(c.nom)}</h3><p class="cle">${esc(c.cle)}</p><ul class="lots">${
-      c.lots.map(l => `<li><span class="${l[2] ? "rare" : ""}">${esc(l[0])}</span><span class="pc">${Math.round(l[1] * 1000 / total) / 10} %</span></li>`).join("")
-    }</ul></article>`;
-  }).join("");
-
-  const ul = document.getElementById("sites");
-  ul.innerHTML = SITES.map(s => `<li><a href="${esc(s.adresse)}" rel="noopener" target="_blank">${esc(s.nom)}<span aria-hidden="true">›</span></a></li>`).join("");
-  document.getElementById("sites-vide").hidden = SITES.length > 0;
-
-  const et = document.getElementById("etoiles");
-  let g = 7;
-  const hasard = () => (g = g * 16807 % 2147483647) / 2147483647;
-  et.innerHTML = Array.from({length: 70}, () => {
-    const t = hasard() < .2 ? 4 : 2;
-    return `<rect x="${Math.round(hasard() * 1200)}" y="${Math.round(hasard() * 300)}" width="${t}" height="${t}" opacity="${(.3 + hasard() * .6).toFixed(2)}"/>`;
-  }).join("");
-
-  const b = document.getElementById("copier");
-  b.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(document.getElementById("adresse").textContent);
-      b.textContent = "Copiée !";
-    } catch (e) {
-      b.textContent = "Copie refusée : nemelio.fr";
-    }
-    setTimeout(() => { b.textContent = "Copier l'adresse"; }, 2200);
-  });
-}
-</script>
+  </footer>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
 </body>
 </html>
