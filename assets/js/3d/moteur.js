@@ -247,7 +247,11 @@ function normaliser(a) {
 // ------------------------------------------------------------------ chargement des scènes en blocs (NVX1)
 const cacheBin = new Map();
 export function chargerBin(url) {
-  if (!cacheBin.has(url)) cacheBin.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(url + " " + r.status); return r.arrayBuffer(); }));
+  if (!cacheBin.has(url)) cacheBin.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(url + " " + r.status); return r.arrayBuffer(); }).then((buf) => {
+    // .nvz = NVX1 en gzip ; si le serveur l'a déjà décompressé (Content-Encoding), on reçoit directement NVX1
+    const u = new Uint8Array(buf, 0, 2);
+    return u[0] === 0x1f && u[1] === 0x8b ? new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : buf;
+  }));
   return cacheBin.get(url);
 }
 const AXES = [[[0, 0, -1], [0, 1, 0]], [[0, 0, 1], [0, 1, 0]], [[1, 0, 0], [0, 0, -1]], [[1, 0, 0], [0, 0, 1]], [[1, 0, 0], [0, 1, 0]], [[-1, 0, 0], [0, 1, 0]]];
@@ -588,6 +592,17 @@ export class Nuages {
   }
 }
 
+/* WebGL 2 avec une vraie carte graphique. Un rendu logiciel (SwiftShader, llvmpipe…) ferait tourner le processeur
+   à plein pour rien : les affiches pré-rendues montrent la même chose. « ?3d » dans l'adresse force la 3D (essais, affiches). */
 export function webglDisponible() {
-  try { const c = document.createElement("canvas"); return !!c.getContext("webgl2"); } catch { return false; }
+  if (typeof DecompressionStream !== "function") return false;
+  try {
+    const c = document.createElement("canvas"), gl = c.getContext("webgl2");
+    if (!gl) return false;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const rendu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    const perdre = gl.getExtension("WEBGL_lose_context"); if (perdre) perdre.loseContext();
+    if (/[?&]3d\b/.test(location.search)) return true;
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rendu);
+  } catch { return false; }
 }

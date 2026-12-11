@@ -15,7 +15,7 @@ Format NVX1 (petit-boutiste) :
           occlusion des 4 coins (2 bits chacun), soleil des 4 coins (2 bits chacun), ordre (u8),
           matière de la lumière reçue (u8), lumière des 4 coins (4 bits chacun, u16), 4 octets libres
 """
-import math, struct
+import gzip, math, struct
 import blocs as B
 
 # Directions : origine, axe U, axe V (U × V = normale)
@@ -264,5 +264,9 @@ def ecrire(chemin, monde, **options):
         sob = sol[0] | sol[1] << 2 | sol[2] << 4 | sol[3] << 6
         lub = lum[0] | lum[1] << 4 | lum[2] << 8 | lum[3] << 12
         out += struct.pack("<3hBBBBBBBBH4x", ox, oy, oz, du, dv, d, mi, aob, sob, ordre, lmat, lub)
-    open(chemin, "wb").write(bytes(out))
-    return {"faces": len(faces), "matieres": len(noms_mat), "octets": len(out), "inconnus": monde.inconnus}
+    donnees = bytes(out)
+    # .nvz : le même format compressé en gzip (GitHub Pages ne compresse pas les fichiers binaires) ;
+    # la page le décompresse avec DecompressionStream. mtime=0 : le même monde donne le même fichier.
+    if chemin.endswith(".nvz"): donnees = gzip.compress(donnees, 9, mtime=0)
+    open(chemin, "wb").write(donnees)
+    return {"faces": len(faces), "matieres": len(noms_mat), "octets": len(donnees), "inconnus": monde.inconnus}

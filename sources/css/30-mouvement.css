@@ -26,6 +26,14 @@
 .mvt [data-mots] .mot > span { display: inline-block; transform: translate3d(0, 112%, 0) rotate(5deg); transform-origin: 0 100%;
   transition: transform 1.05s var(--ease-sortie); transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 60ms); }
 .mvt [data-mots].vu .mot > span { transform: none; }
+.mvt [data-mots]:not(.coupe) { visibility: hidden; }   /* le temps que commun.js coupe le titre en mots (pas de clignement) */
+
+/* Haut de page : l'entrée part au premier affichage, sans attendre le défilement ni le script
+   (le texte d'ouverture est souvent le plus grand élément de la page : il ne doit pas arriver en retard) */
+.mvt main > section:first-child [data-revele] { animation: entree 1s var(--ease-sortie) both; animation-delay: calc(.15s + var(--i, 0) * 90ms); transition: none; }
+.mvt main > section:first-child [data-mots].coupe .mot > span { animation: mot-entree 1.05s var(--ease-sortie) both; animation-delay: calc(.05s + var(--i, 0) * 60ms); transition: none; }
+@keyframes entree { from { opacity: 0; transform: translate3d(0, 24px, 0); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes mot-entree { from { transform: translate3d(0, 112%, 0) rotate(5deg); } to { transform: none; } }
 
 /* Manifeste : les mots s'allument au fil du défilement */
 [data-allume] .m { transition: opacity .35s linear, color .35s linear; }

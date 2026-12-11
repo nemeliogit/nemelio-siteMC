@@ -1,6 +1,6 @@
 """Scène d'accueil : l'île de Brise-Voile et l'épave de l'Élio, en blocs, dessinées par ce script (rien du jeu ni d'un tiers).
 
-    python outils/3d/scene_accueil.py            -> assets/3d/accueil.bin (et les îlots : assets/3d/ilot-*.bin)
+    python outils/3d/scene_accueil.py            -> assets/3d/accueil.nvz (et les îlots : assets/3d/ilot-*.nvz)
 
 Rejouable : la graine fixe le dessin. Pour changer l'île, modifier les constantes ci-dessous puis relancer.
 """
@@ -256,9 +256,12 @@ def pont_du_camp():
     for x in (1, 10, 19, 28):
         for y in range(1, 6): m.pose(x, y, 0, "spruce_fence")
     for x in (1, 28): m.pose(x, 6, 0, "lanterne")
+    # voile déchirée (c'est Brise-Voile) : pleine en haut, effilochée en bas, un cordage tendu au-dessus
     for x in range(2, 28):
+        if x not in (10, 19): m.pose(x, 6, 0, "corde_x")
         for y in range(3, 6):
-            if rnd.random() < .94 and not (x in (10, 19)): m.pose(x, y, 0, "toile_voile" if (x + y) % 5 else "toile_ombre")
+            garde = {5: .93, 4: .72, 3: .42}[y]
+            if rnd.random() < garde and x not in (10, 19): m.pose(x, y, 0, "toile_voile" if (x * 3 + y) % 7 else "toile_ombre")
     for (x, z, n) in ((3, 1, "barrel"), (4, 1, "barrel"), (3, 2, "chest[facing=south]"), (25, 1, "barrel"), (26, 1, "chest[facing=south]"),
                       (14, 1, "barrel"), (15, 1, "spruce_slab[type=bottom]")):
         m.pose(x, 1, z, n)
@@ -267,9 +270,9 @@ def pont_du_camp():
 
 if __name__ == "__main__":
     os.makedirs(SORTIE, exist_ok=True)
-    print("accueil", voxels.ecrire(os.path.join(SORTIE, "accueil.bin"), principale(), ordre="aucun"))
+    print("accueil", voxels.ecrire(os.path.join(SORTIE, "accueil.nvz"), principale(), ordre="aucun"))
     for nom, (g, r, p, deco) in {"ilot-a": (11, 6, 9, "arbre"), "ilot-b": (12, 4.5, 7, "cristaux"), "ilot-c": (13, 3.5, 5, "caisse")}.items():
-        print(nom, voxels.ecrire(os.path.join(SORTIE, nom + ".bin"), ilot(g, r, p, deco), ordre="aucun"))
+        print(nom, voxels.ecrire(os.path.join(SORTIE, nom + ".nvz"), ilot(g, r, p, deco), ordre="aucun"))
     os.makedirs(os.path.join(SORTIE, "iles"), exist_ok=True)
-    print("île en L", voxels.ecrire(os.path.join(SORTIE, "iles", "ILE_L.bin"), ile_en_l()))
-    print("pont du camp", voxels.ecrire(os.path.join(SORTIE, "camp.bin"), pont_du_camp(), ordre="aucun"))
+    print("île en L", voxels.ecrire(os.path.join(SORTIE, "iles", "ILE_L.nvz"), ile_en_l()))
+    print("pont du camp", voxels.ecrire(os.path.join(SORTIE, "camp.nvz"), pont_du_camp(), ordre="aucun"))

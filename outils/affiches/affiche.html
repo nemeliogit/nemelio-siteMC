@@ -27,7 +27,7 @@ if (scene.startsWith("accueil") || scene === "partage") {
   }
 } else {
   vue = new Vue(canvas, { ambiance: "crepuscule", ciel: false, fov: 24 });
-  const b = vue.ajouter(new Blocs(lireNVX(await chargerBin("/assets/3d/" + scene + ".bin"))));
+  const b = vue.ajouter(new Blocs(lireNVX(await chargerBin("/assets/3d/" + scene + ".nvz"))));
   const [w, h, p] = b.taille, R = Math.max(Math.hypot(w, p) * .5, h * .55), d = R / Math.tan(vue.fov / 2) * 1.12;
   b.rotation = .5;
   vue.cam.oeil = [0, h * .5 + d * .25, d]; vue.cam.cible = [0, h * .5, 0];

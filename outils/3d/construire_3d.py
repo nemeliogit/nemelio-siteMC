@@ -3,8 +3,8 @@
     python outils/3d/construire_3d.py [chemin du dépôt nemelio-skyblock]
 
 - Îles de départ : sources/3d/iles/*.schem (builds du serveur, copiés depuis nemelio-skyblock/schematics)
-  -> assets/3d/iles/<nom>.bin, assemblées bloc par bloc sur la page (ordre « couches »).
-- Scène d'accueil et îlots : dessinés par outils/3d/scene_accueil.py -> assets/3d/accueil.bin, ilot-*.bin.
+  -> assets/3d/iles/<nom>.nvz, assemblées bloc par bloc sur la page (ordre « couches »).
+- Scène d'accueil et îlots : dessinés par outils/3d/scene_accueil.py -> assets/3d/accueil.nvz, ilot-*.nvz.
 - Avec le dépôt nemelio-skyblock : modèles animés (modeles/bettermodel/*.bbmodel) et mobs du bestiaire
   (config du plugin + pack) -> assets/3d/modeles/.
 """
@@ -21,7 +21,7 @@ def iles():
         if f.endswith(".schem"):
             monde, _ = schem.lire_schem(os.path.join(src, f))
             print("île", f, "repères isolés enlevés :", monde.garder_principal())
-            print("île", f, voxels.ecrire(os.path.join(dst, f[:-6] + ".bin"), monde))
+            print("île", f, voxels.ecrire(os.path.join(dst, f[:-6] + ".nvz"), monde))
 
 if __name__ == "__main__":
     iles()
