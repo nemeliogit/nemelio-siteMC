@@ -1,0 +1,199 @@
+{
+  "_aide": "Catalogue de la boutique. prix : euros TTC (achat sur le site, via le prestataire). prix_elios : prix en Élios (achat en jeu avec la commande /elios ; affiché ici pour information). tebex_id : numéro du paquet dans Tebex une fois le compte créé. livraison : commande exécutée par le serveur ; « A-CREER » = n'existe pas encore dans les plugins. Proposition de lancement de Claude, à valider par Lucas : voir docs/boutique/CATALOGUE.md.",
+  "mode": "apercu",
+  "modes_aide": "apercu = catalogue visible, achat impossible (message « bientôt ») ; test = paiement Tebex en bac à sable ; reel = vrais paiements (seulement après accord écrit de Lucas, statut et pages légales complètes).",
+  "prestataire": {
+    "nom": "Tebex",
+    "jeton_public": "",
+    "jeton_aide": "Jeton PUBLIC de la boutique Tebex (Webstore identifier), jamais la clé privée. Tebex : Integrations > API Keys.",
+    "url_merci": "/boutique/merci/",
+    "url_annulation": "/boutique/"
+  },
+  "categories": [
+    {
+      "id": "elios",
+      "nom": "Élios",
+      "description": "La monnaie rare de Nemelio, un éclat de cristal turquoise. Elle sert uniquement à acheter des cosmétiques en jeu. Elle ne se convertit jamais en pièces, ne s'échange pas et ne se rembourse pas en argent."
+    },
+    {
+      "id": "cosmetiques",
+      "nom": "Cosmétiques",
+      "description": "Titres, allure, tenues de compagnon et décor d'île. S'achètent en jeu avec des Élios (/elios). Aucun ne donne d'avantage."
+    },
+    {
+      "id": "grades",
+      "nom": "Grades de soutien",
+      "description": "Du confort, jamais de quoi dominer les autres joueurs. Valables à vie."
+    },
+    {
+      "id": "soutien",
+      "nom": "Soutenir le serveur",
+      "description": "Un don pour payer le serveur. Aucune contrepartie en jeu, juste notre merci."
+    }
+  ],
+  "articles": [
+    {
+      "id": "elios-100",
+      "categorie": "elios",
+      "nom": "100 Élios",
+      "prix": 1.99,
+      "icone": "elio",
+      "texte": "100 Élios. Crédités sur ton compte à ta prochaine connexion.",
+      "livraison": "A-CREER : elios donner {username} 100",
+      "tebex_id": null
+    },
+    {
+      "id": "elios-300",
+      "categorie": "elios",
+      "nom": "330 Élios",
+      "prix": 4.99,
+      "icone": "elio",
+      "texte": "300 Élios + 30 offerts. Crédités sur ton compte à ta prochaine connexion.",
+      "livraison": "A-CREER : elios donner {username} 330",
+      "tebex_id": null
+    },
+    {
+      "id": "elios-650",
+      "categorie": "elios",
+      "nom": "750 Élios",
+      "prix": 9.99,
+      "icone": "elio",
+      "texte": "650 Élios + 100 offerts. Crédités sur ton compte à ta prochaine connexion.",
+      "livraison": "A-CREER : elios donner {username} 750",
+      "tebex_id": null
+    },
+    {
+      "id": "elios-1400",
+      "categorie": "elios",
+      "nom": "1700 Élios",
+      "prix": 19.99,
+      "icone": "elio",
+      "texte": "1400 Élios + 300 offerts. Crédités sur ton compte à ta prochaine connexion.",
+      "livraison": "A-CREER : elios donner {username} 1700",
+      "tebex_id": null
+    },
+    {
+      "id": "titre-mousse",
+      "categorie": "cosmetiques",
+      "nom": "Titre « Mousse du ciel »",
+      "icone": "prestige",
+      "texte": "Le premier titre du bord, pour celles et ceux qui ont aidé dès le début.",
+      "livraison": "A-CREER : prestige titre-soutien {joueur} mousse (achat en jeu)",
+      "prix_elios": 200
+    },
+    {
+      "id": "titre-corsaire",
+      "categorie": "cosmetiques",
+      "nom": "Titre « Corsaire des nuées »",
+      "icone": "prestige",
+      "texte": "En laiton, avec son écusson dans le chat.",
+      "livraison": "A-CREER : prestige titre-soutien {joueur} corsaire (achat en jeu)",
+      "prix_elios": 400
+    },
+    {
+      "id": "titre-figure",
+      "categorie": "cosmetiques",
+      "nom": "Titre « Figure de proue »",
+      "icone": "prestige",
+      "texte": "Le titre de celles et ceux qui ont remis l'Élio à flot.",
+      "livraison": "A-CREER : prestige titre-soutien {joueur} figure (achat en jeu)",
+      "prix_elios": 700
+    },
+    {
+      "id": "couleur-pseudo",
+      "categorie": "cosmetiques",
+      "nom": "Couleur de pseudo",
+      "icone": "vote",
+      "texte": "Élio, laiton, ronce ou toile : choisis ta couleur en jeu, change quand tu veux.",
+      "livraison": "A-CREER : permission nemelio.couleur.pseudo (achat en jeu)",
+      "prix_elios": 250
+    },
+    {
+      "id": "trainee-plumes",
+      "categorie": "cosmetiques",
+      "nom": "Traînée « Plumes de chouette »",
+      "icone": "compagnon",
+      "texte": "Quelques plumes qui tombent derrière toi quand tu marches.",
+      "livraison": "A-CREER : particules donner {joueur} plumes (achat en jeu)",
+      "prix_elios": 300
+    },
+    {
+      "id": "trainee-eclats",
+      "categorie": "cosmetiques",
+      "nom": "Traînée « Éclats d'élio »",
+      "icone": "donjon",
+      "texte": "Des éclats turquoise qui scintillent sur ton passage.",
+      "livraison": "A-CREER : particules donner {joueur} elio (achat en jeu)",
+      "prix_elios": 400
+    },
+    {
+      "id": "tenue-chouette",
+      "categorie": "cosmetiques",
+      "nom": "Écharpe de voile (chouette)",
+      "icone": "compagnon",
+      "texte": "Une écharpe taillée dans la toile de l'Élio, pour la chouette d'encre.",
+      "livraison": "A-CREER : compagnons tenue donner {joueur} chouette-echarpe (achat en jeu)",
+      "prix_elios": 250
+    },
+    {
+      "id": "tenue-lunettes",
+      "categorie": "cosmetiques",
+      "nom": "Lunettes de laiton (tous compagnons)",
+      "icone": "compagnon",
+      "texte": "Des lunettes d'aviateur pour n'importe quel compagnon.",
+      "livraison": "A-CREER : compagnons tenue donner {joueur} lunettes (achat en jeu)",
+      "prix_elios": 350
+    },
+    {
+      "id": "deco-proue",
+      "categorie": "cosmetiques",
+      "nom": "Figure de proue décorative",
+      "icone": "ile",
+      "texte": "Une figure de proue en laiton à poser sur ton île. Pur décor.",
+      "livraison": "A-CREER : decor donner {joueur} figure-proue (achat en jeu)",
+      "prix_elios": 400
+    },
+    {
+      "id": "deco-banniere",
+      "categorie": "cosmetiques",
+      "nom": "Bannière de camp",
+      "icone": "camps",
+      "texte": "La bannière de ton camp, l'Équipage ou les Ronciers.",
+      "livraison": "A-CREER : decor donner {joueur} banniere-camp (achat en jeu)",
+      "prix_elios": 200
+    },
+    {
+      "id": "grade-matelot",
+      "categorie": "grades",
+      "nom": "Grade Matelot",
+      "prix": 6.99,
+      "icone": "metiers",
+      "texte": "Couleur dans le chat, /chapeau, un point de téléportation en plus, place réservée quand le serveur est plein.",
+      "livraison": "A-CREER : groupe matelot (LuckPerms ou équivalent)",
+      "tebex_id": null,
+      "a_vie": true
+    },
+    {
+      "id": "grade-quartier-maitre",
+      "categorie": "grades",
+      "nom": "Grade Quartier-maître",
+      "prix": 14.99,
+      "icone": "caisse",
+      "texte": "Tout le Matelot, plus un établi portable, deux points de téléportation en plus et un titre exclusif.",
+      "livraison": "A-CREER : groupe quartier-maitre",
+      "tebex_id": null,
+      "a_vie": true
+    },
+    {
+      "id": "don",
+      "categorie": "soutien",
+      "nom": "Une planche pour l'Élio",
+      "prix": 2.0,
+      "icone": "ile",
+      "texte": "Un don libre (2 € minimum) pour payer l'électricité et l'hébergement. Aucune contrepartie en jeu.",
+      "livraison": "aucune",
+      "tebex_id": null,
+      "prix_libre": true
+    }
+  ]
+}

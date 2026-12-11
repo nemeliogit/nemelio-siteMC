@@ -1,0 +1,139 @@
+<!--{"titre": "Nemelio Skyblock · Un Skyblock aux donjons uniques", "titre_seul": true, "description": "Serveur Minecraft Skyblock francophone : rebâtis ton île sur les restes de l'Élio, explore les Profondeurs, apprivoise des compagnons et choisis ton métier. Adresse : play.nemelio.fr", "chemin": "", "nav": "", "scripts": ["accueil.js"], "priorite": "1.0", "classe": "accueil", "precharge": "\n  <link rel=\"preload\" as=\"image\" href=\"/assets/img/scene/ile-860.webp\" imagesrcset=\"/assets/img/scene/ile-560.webp 560w, /assets/img/scene/ile-860.webp 860w, /assets/img/scene/ile-1280.webp 1280w\" imagesizes=\"(max-width: 900px) 88vw, 700px\" fetchpriority=\"high\">"}-->
+    <section class="scene" aria-labelledby="titre-accueil">
+      <canvas class="etoiles" aria-hidden="true"></canvas>
+      <div class="calque ilot ilot-a" data-profondeur="0.25" aria-hidden="true"><img src="/assets/img/scene/ilot-a-260.webp" srcset="/assets/img/scene/ilot-a-260.webp 260w, /assets/img/scene/ilot-a-420.webp 420w" sizes="190px" alt="" width="260" height="374"></div>
+      <div class="calque ilot ilot-c" data-profondeur="0.15" aria-hidden="true"><img src="/assets/img/scene/ilot-c-160.webp" alt="" width="160" height="240"></div>
+      <div class="calque ilot ilot-b" data-profondeur="0.45" aria-hidden="true"><img src="/assets/img/scene/ilot-b-220.webp" srcset="/assets/img/scene/ilot-b-220.webp 220w, /assets/img/scene/ilot-b-340.webp 340w" sizes="140px" alt="" width="220" height="320"></div>
+      <div class="lucioles" aria-hidden="true"></div>
+      <div class="conteneur">
+        <div class="calque ile-principale" data-profondeur="0.6">
+          <img src="/assets/img/scene/ile-860.webp" srcset="/assets/img/scene/ile-560.webp 560w, /assets/img/scene/ile-860.webp 860w, /assets/img/scene/ile-1280.webp 1280w" sizes="(max-width: 900px) 64vw, 700px" alt="Une île flottante en blocs, avec l'épave de l'Élio échouée, sa voile déchirée et des éclats d'élio turquoise" width="860" height="982" fetchpriority="high">
+        </div>
+        <div class="texte">
+          <p class="devise">{{devise}}</p>
+          <h1 id="titre-accueil">Un Skyblock aux donjons uniques</h1>
+          <p class="chapeau">L'Élio, le navire volant, s'est écrasé sur Brise-Voile. Rebâtis ton île avec ce que tu as sauvé, descends dans les Profondeurs et ramène des compagnons que personne d'autre n'a.</p>
+          <div class="adresse" id="jouer-adresse">
+            <code>{{adresse_jeu}}</code>
+            <button type="button" data-copier="{{adresse_jeu}}" aria-label="Copier l'adresse {{adresse_jeu}}">Copier</button>
+          </div>
+          <div class="meta">
+            <span class="pastille"><span class="point"></span>{{statut_textes.beta-fermee}}</span>
+            <span class="pastille">Minecraft {{version_jeu}}</span>
+            <span class="pastille">{{age_minimum}} ans et plus</span>
+            <span class="pastille" data-etat-serveur hidden><span class="point"></span><span data-texte></span></span>
+          </div>
+          <div class="actions">
+            <a class="bouton" href="#jouer">Comment jouer</a>
+            <a class="bouton laiton" href="/voter/">Voter</a>
+            <a class="bouton bois" href="/boutique/">Boutique</a>
+            <a class="bouton bois" href="#" data-si-discord hidden rel="noopener">Discord</a>
+          </div>
+        </div>
+      </div>
+      <a class="defiler" href="#atouts">Découvrir</a>
+    </section>
+
+    <section class="bande" id="atouts" aria-labelledby="titre-atouts">
+      <div class="conteneur">
+        <p class="surtitre apparait">Ce qui t'attend</p>
+        <h2 id="titre-atouts" class="apparait">Pas un Skyblock de plus</h2>
+        <p class="chapeau apparait">Tout ce que tu vois en jeu a été fait pour Nemelio : les menus, les monstres, les compagnons, les maîtres de métier. Rien n'est un plugin acheté et repeint.</p>
+        <div class="grille" style="margin-top:40px">
+          <article class="cadre atout apparait">
+            <img class="icone" src="/assets/img/icones/donjon.svg" alt="" width="56" height="56">
+            <h3>Les Profondeurs</h3>
+            <p>Des donjons en labyrinthe, assemblés autrement chaque jour, avec leurs monstres et leurs boss maison.</p>
+          </article>
+          <article class="cadre atout apparait" data-delai="1">
+            <img class="icone" src="/assets/img/icones/compagnon.svg" alt="" width="56" height="56">
+            <h3>Compagnons à collectionner</h3>
+            <p>Capture-les au filet, fais-les grandir, fusionne-les. Certains sont très rares.</p>
+          </article>
+          <article class="cadre atout apparait" data-delai="2">
+            <img class="icone" src="/assets/img/icones/metiers.svg" alt="" width="56" height="56">
+            <h3>7 métiers, 7 maîtres</h3>
+            <p>Artisan, pêcheur, chasseur, mineur, agriculteur, bûcheron, explorateur. Chaque maître t'apprend son art.</p>
+          </article>
+          <article class="cadre atout apparait">
+            <img class="icone" src="/assets/img/icones/camps.svg" alt="" width="56" height="56">
+            <h3>Deux camps</h3>
+            <p>L'Équipage ou les Ronciers : choisis ton camp, gagne des titres de prestige au-dessus de ton pseudo.</p>
+          </article>
+          <article class="cadre atout apparait" data-delai="1">
+            <img class="icone" src="/assets/img/icones/generateur.svg" alt="" width="56" height="56">
+            <h3>Générateur à 6 niveaux</h3>
+            <p>La pierre qui jaillit devient minerai, puis trésor. Ce que tu casses va droit dans ton sac.</p>
+          </article>
+          <article class="cadre atout apparait" data-delai="2">
+            <img class="icone" src="/assets/img/icones/ile.svg" alt="" width="56" height="56">
+            <h3>Ton île, ton départ</h3>
+            <p>Classique, de sable, enneigée ou l'île en L d'origine : tu choisis où tu échoues.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bande" style="padding-top:0" aria-labelledby="titre-profondeurs">
+      <div class="conteneur vitrine">
+        <figure class="apparait">
+          <img src="/assets/img/jeu/profondeurs-1200.webp" srcset="/assets/img/jeu/profondeurs-640.webp 640w, /assets/img/jeu/profondeurs-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 600px" alt="Une galerie des Cavernes, éclairée par des blocs de lumière, avec des minerais et une malle au fond" width="1200" height="713" loading="lazy" decoding="async">
+          <figcaption>Les Cavernes, premier monde des Profondeurs (aperçu de construction).</figcaption>
+        </figure>
+        <div>
+          <p class="surtitre apparait">Les Profondeurs</p>
+          <h2 id="titre-profondeurs" class="apparait">Sous les îles, un labyrinthe qui change chaque jour</h2>
+          <p class="apparait">Chaque matin, le donjon du jour se réassemble à partir de salles construites à la main : jamais deux fois le même chemin.</p>
+          <ul class="apparait">
+            <li>Cinq niveaux à descendre, de plus en plus dangereux</li>
+            <li>Un bestiaire maison et des boss à leur fond</li>
+            <li>Des mondes en rotation, à commencer par les Cavernes</li>
+          </ul>
+          <a class="bouton bois apparait" href="/serveur/#profondeurs">En savoir plus</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bande" style="padding-top:0" aria-labelledby="titre-camp">
+      <div class="conteneur vitrine inverse">
+        <figure class="apparait">
+          <img src="/assets/img/jeu/pnj-760.webp" srcset="/assets/img/jeu/pnj-560.webp 560w, /assets/img/jeu/pnj-760.webp 760w" sizes="(max-width: 860px) 92vw, 560px" alt="Une île de départ avec des naufragés animés en 3D et une chouette compagnon" width="760" height="428" loading="lazy" decoding="async">
+          <figcaption>Les naufragés du camp et la chouette d'encre (aperçu).</figcaption>
+        </figure>
+        <div>
+          <p class="surtitre apparait">Le camp</p>
+          <h2 id="titre-camp" class="apparait">Des naufragés qui comptent sur toi</h2>
+          <p class="apparait">Bastien le forgeron, Maïwenn la cartographe et les autres rescapés bougent, parlent et plaisantent. Ils t'envoient sur les chantiers qui feront revivre Brise-Voile.</p>
+          <ul class="apparait">
+            <li>Personnages animés en 3D, sans mod à installer</li>
+            <li>Menus peints aux couleurs de l'épave</li>
+            <li>Un pack de ressources maison, chargé automatiquement</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="bande bande-toile" id="jouer" aria-labelledby="titre-jouer">
+      <div class="conteneur">
+        <p class="surtitre apparait" style="color:var(--elio-ombre)">Monter à bord</p>
+        <h2 id="titre-jouer" class="apparait">Rejoindre en trois gestes</h2>
+        <div class="encart attention apparait" data-bandeau-beta><strong>Bêta fermée.</strong> Le serveur est en test avec une liste blanche : seuls les testeurs invités peuvent entrer pour l'instant. L'ouverture sera annoncée ici<span data-si-discord hidden> et sur le Discord</span>.</div>
+        <div class="etapes" style="margin-top:32px">
+          <div class="etape apparait"><h3>Lance Minecraft Java</h3><p>Version {{version_jeu}}, puis ouvre le menu <b>Multijoueur</b>.</p></div>
+          <div class="etape apparait" data-delai="1"><h3>Ajoute le serveur</h3><p>Clique sur <b>Ajouter un serveur</b> et colle l'adresse <b>{{adresse_jeu}}</b>.</p><button class="bouton petit" type="button" data-copier="{{adresse_jeu}}">Copier l'adresse</button></div>
+          <div class="etape apparait" data-delai="2"><h3>Accepte le pack</h3><p>Le pack de ressources maison se télécharge tout seul : clique sur <b>Continuer</b>. Ton île t'attend.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bande appel" aria-labelledby="titre-appel">
+      <div class="conteneur">
+        <img src="/assets/img/icones/vote.svg" alt="" width="64" height="64" style="margin:0 auto 18px;image-rendering:pixelated" class="apparait">
+        <h2 id="titre-appel" class="apparait">Aide l'Élio à reprendre l'air</h2>
+        <p class="chapeau apparait" style="margin-inline:auto">Chaque vote fait connaître le serveur et te rapporte des clés de caisses en jeu. À 50 votes de la communauté, tout le monde gagne.</p>
+        <div class="actions apparait">
+          <a class="bouton laiton" href="/voter/">Voter pour Nemelio</a>
+          <a class="bouton bois" href="/serveur/">Découvrir le serveur</a>
+        </div>
+      </div>
+    </section>
