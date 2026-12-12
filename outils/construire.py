@@ -56,7 +56,7 @@ def lien_discord(page):
     url = SITE.get("liens", {}).get("discord")
     if not url: return page
     page = page.replace('<li><span class="discret">Discord : bientôt</span></li>',
-                        f'<li><a href="{e(url)}" rel="noopener">Discord</a></li>')
+                        f'<li><a href="{e(url)}" target="_blank" rel="noopener">Discord</a></li>')
     page = re.sub(r'<a ([^>]*?)href="#" data-si-discord hidden', lambda m: f'<a {m.group(1)}href="{e(url)}" data-si-discord', page)
     return page.replace("data-si-discord hidden", "data-si-discord")
 
@@ -317,7 +317,7 @@ def nav(actif):
         cur = ' aria-current="page"' if cle == actif else ""
         liens.append(f'<a href="{url}"{cur} style="--i:{i}">{nom}</a>')
     if SITE["liens"].get("discord"):
-        liens.append(f'<a href="{e(SITE["liens"]["discord"])}" rel="noopener" style="--i:{len(NAV)}">Discord</a>')
+        liens.append(f'<a href="{e(SITE["liens"]["discord"])}" target="_blank" rel="noopener" style="--i:{len(NAV)}">Discord</a>')
     return "\n          ".join(liens)
 
 
