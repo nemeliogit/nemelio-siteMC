@@ -10,7 +10,7 @@
       <div class="conteneur ciel-texte">
         <p class="devise" data-revele>{{devise}}</p>
         <h1 id="titre-accueil" data-mots>Un Skyblock aux <em>donjons uniques</em></h1>
-        <p class="chapeau" data-revele style="--i:4">L'Élio, le navire volant, s'est écrasé sur Brise-Voile. Rebâtis ton île avec ce que tu as sauvé, descends dans les Profondeurs et ramène des compagnons que personne d'autre n'a.</p>
+        <p class="chapeau" data-revele style="--i:4">L'Élio, le navire volant, s'est écrasé sur Brise-Voile. Rebâtis ton bout de ciel, descends dans les Profondeurs et ramène des compagnons que personne d'autre n'a.</p>
         <div class="fiche-serveur" data-revele style="--i:5">
           <img class="icone-serveur" src="/assets/img/embleme.svg" alt="" width="64" height="64">
           <span class="nom">{{nom_long}}</span>
@@ -34,7 +34,7 @@
       <div class="conteneur">
         <p class="surtitre" data-revele><span class="num">01</span>L'histoire</p>
         <h2 id="titre-histoire" class="sr">L'histoire</h2>
-        <p class="texte-manifeste" data-allume>Une île, un arbre, un coffre. Le <span class="fort">Skyblock</span> comme on l'aime. Sauf qu'ici, sous tes pieds, un <span class="elio">labyrinthe</span> change de forme chaque matin, des <span class="elio">compagnons</span> attendent qu'on les apprivoise, et un mousse nommé <span class="fort">Nok</span> cherche encore sa deuxième chaussure.</p>
+        <p class="texte-manifeste" data-allume>Une île, un arbre, un coffre : le <span class="fort">Skyblock</span> comme on l'aime. Sauf qu'ici, sous tes pieds, un <span class="elio">labyrinthe</span> change de forme chaque matin, des <span class="elio">compagnons</span> attendent qu'on les apprivoise, et un mousse nommé <span class="fort">Nok</span> cherche encore sa deuxième chaussure.</p>
         <dl class="chiffres">%%CHIFFRES%%</dl>
       </div>
     </section>
@@ -71,7 +71,7 @@
         <div class="tete-chapitre">
           <p class="surtitre" data-revele><span class="num">03</span>Sous les nuages</p>
           <h2 id="titre-profondeurs" data-mots>Les Profondeurs</h2>
-          <p class="chapeau" data-revele>Sous les îles, un labyrinthe de salles bâties à la main, réassemblé chaque matin à 5&nbsp;h. Cinq niveaux à descendre, un gardien à mi-chemin et un boss tout au fond.</p>
+          <p class="chapeau" data-revele>Sous Brise-Voile, les galeries où les Ronciers ont survécu à la Grande Tempête forment un labyrinthe réassemblé chaque matin à 5&nbsp;h : cinq niveaux, un gardien à mi-chemin et un boss tout au fond. Son antre ne reçoit qu'une équipe à la fois, jusqu'à 5&nbsp;joueurs avec <b>/party</b>.</p>
         </div>
         <div class="donjon-jour" data-revele>
           <div class="aujourdhui" data-aujourdhui>
@@ -91,7 +91,6 @@
             %%BESTIAIRE%%
           </div>
         </div>
-        %%AILES_A_VENIR%%
       </div>
     </section>
 
@@ -118,7 +117,7 @@
         <div class="tete-chapitre">
           <p class="surtitre" data-revele><span class="num">05</span>Le camp</p>
           <h2 id="titre-camp" data-mots>Des naufragés qui ont un avis sur tout</h2>
-          <p class="chapeau" data-revele>Ils bougent, ils parlent, ils t'envoient sur les chantiers qui feront revivre Brise-Voile. Choisis-en un pour l'écouter.</p>
+          <p class="chapeau" data-revele>Les Ronciers sont les tiens, le peuple du ciel de Brise-Voile, mais c'est l'Équipage de l'Élio qui t'a recueilli quand tu es tombé. Les deux ont raison, aucun n'est méchant : à toi de choisir avec qui rebâtir.</p>
         </div>
       </div>
       <div class="scene3d scene-camp" data-scene="camp" data-revele>
@@ -128,49 +127,8 @@
       </div>
       <div class="conteneur">
         <div class="choix naufrages" role="group" aria-label="Naufragés du camp" data-revele>%%NAUFRAGES%%</div>
-        <figure class="en-jeu" data-revele>
-          <img src="/assets/img/jeu/bastien-forge-1280.webp" srcset="/assets/img/jeu/bastien-forge-640.webp 640w, /assets/img/jeu/bastien-forge-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 560px" alt="En jeu : Bastien Calfat martèle à sa forge, sous un auvent de planches, près d'un feu de camp" width="1280" height="807" loading="lazy" decoding="async">
-          <figcaption><b>En jeu.</b> Bastien Calfat à sa forge : animé en 3D, sans mod à installer.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="chapitre camps" id="metiers" data-amb="camp" aria-labelledby="titre-metiers">
-      <div class="conteneur">
-        <div class="tete-chapitre">
-          <p class="surtitre" data-revele><span class="num">06</span>Ta place</p>
-          <h2 id="titre-metiers" data-mots>Deux camps, sept métiers</h2>
-          <p class="chapeau" data-revele>L'Équipage est resté fidèle au navire, les Ronciers ont choisi l'île. Chaque métier a son maître au camp, et chaque camp ses titres de prestige au-dessus du pseudo.</p>
-        </div>
-        <div class="duel">%%CAMPS%%</div>
-      </div>
-    </section>
-
-    <section class="chapitre generateur" id="generateur" data-amb="nuit" aria-labelledby="titre-generateur">
-      <div class="conteneur generateur-grille">
-        <div class="tete-chapitre">
-          <p class="surtitre" data-revele><span class="num">07</span>Le cœur de l'île</p>
-          <h2 id="titre-generateur" data-mots>La pierre qui jaillit devient trésor</h2>
-          <p class="chapeau" data-revele>Le générateur grimpe de six niveaux. Plus il monte, plus la pierre se change en minerai, et ce que tu casses file droit dans ton sac.</p>
-        </div>
-        <div class="paliers" data-revele>%%GENERATEUR%%</div>
-      </div>
-    </section>
-
-    <section class="chapitre menus" id="menus" data-amb="nuit" aria-labelledby="titre-menus">
-      <div class="conteneur menus-grille">
-        <div class="tete-chapitre">
-          <p class="surtitre" data-revele><span class="num">08</span>Fait main</p>
-          <h2 id="titre-menus" data-mots>Des menus peints aux couleurs de l'épave</h2>
-          <p class="chapeau" data-revele>Planches du pont, cordage, laiton : chaque écran est dessiné pour le serveur et arrive avec le pack de ressources, chargé tout seul à la connexion. Aucun mod à installer.</p>
-        </div>
-        <div class="eventail" data-eventail data-revele="zoom">
-          <img src="/assets/img/jeu/menus/journal-de-bord.webp" alt="Le menu Journal de bord" width="405" height="495" loading="lazy" decoding="async" style="--n:0">
-          <img src="/assets/img/jeu/menus/boutique.webp" alt="Le menu Boutique" width="405" height="495" loading="lazy" decoding="async" style="--n:1">
-          <img src="/assets/img/jeu/menus/mon-ile.webp" alt="Le menu Mon île, en quatre colonnes" width="405" height="495" loading="lazy" decoding="async" style="--n:2">
-          <img src="/assets/img/jeu/menus/ameliorations-ile.webp" alt="Le menu Améliorations de l'île" width="405" height="495" loading="lazy" decoding="async" style="--n:3">
-          <img src="/assets/img/jeu/menus/reglages-ile.webp" alt="Le menu Réglages de l'île" width="405" height="492" loading="lazy" decoding="async" style="--n:4">
-        </div>
+        <h3 class="sr" id="titre-metiers">Deux camps, sept métiers</h3>
+        <div class="duel" id="metiers">%%CAMPS%%</div>
       </div>
     </section>
 
@@ -178,7 +136,7 @@
       <div class="bord haut herbe" aria-hidden="true"></div>
       <div class="conteneur">
         <div class="tete-chapitre centre">
-          <p class="surtitre" data-revele><span class="num">09</span>Monter à bord</p>
+          <p class="surtitre" data-revele><span class="num">06</span>Monter à bord</p>
           <h2 id="titre-jouer" data-mots>Rejoindre en trois gestes</h2>
         </div>
         <div class="encart" data-bandeau-beta data-revele><strong>Bêta fermée.</strong> Le serveur est en test avec une liste blanche : seuls les testeurs invités peuvent entrer pour l'instant. L'ouverture sera annoncée ici<span data-si-discord hidden> et sur le Discord</span>.</div>
@@ -187,6 +145,16 @@
           <li data-revele style="--i:1"><span class="chiffre-etape" aria-hidden="true">2</span><h3>Ajoute le serveur</h3><p>Clique sur <b>Ajouter un serveur</b> et colle l'adresse.</p><button class="bouton petit copie" type="button" data-copier="{{adresse_jeu}}">Copier {{adresse_jeu}}</button></li>
           <li data-revele style="--i:2"><span class="chiffre-etape" aria-hidden="true">3</span><h3>Accepte le pack</h3><p>Le pack de ressources maison se télécharge tout seul : clique sur <b>Continuer</b>. Ton île t'attend.</p></li>
         </ol>
+        <div class="jouer-pack">
+          <p data-revele>Le pack apporte aussi les menus peints aux couleurs de l'épave : planches du pont, cordage, laiton. Aucun mod à installer.</p>
+          <div class="eventail" data-eventail data-revele="zoom">
+            <img src="/assets/img/jeu/menus/journal-de-bord.webp" alt="Le menu Journal de bord" width="405" height="495" loading="lazy" decoding="async" style="--n:0">
+            <img src="/assets/img/jeu/menus/boutique.webp" alt="Le menu Boutique" width="405" height="495" loading="lazy" decoding="async" style="--n:1">
+            <img src="/assets/img/jeu/menus/mon-ile.webp" alt="Le menu Mon île, en quatre colonnes" width="405" height="495" loading="lazy" decoding="async" style="--n:2">
+            <img src="/assets/img/jeu/menus/ameliorations-ile.webp" alt="Le menu Améliorations de l'île" width="405" height="495" loading="lazy" decoding="async" style="--n:3">
+            <img src="/assets/img/jeu/menus/reglages-ile.webp" alt="Le menu Réglages de l'île" width="405" height="492" loading="lazy" decoding="async" style="--n:4">
+          </div>
+        </div>
       </div>
       <div class="bord bas herbe" aria-hidden="true"></div>
     </section>
@@ -196,7 +164,7 @@
       <img class="ilot-deco droite flotte lent" src="/assets/img/affiches/ilot-b.webp" alt="" width="260" height="330" loading="lazy" decoding="async">
       <div class="conteneur">
         <div class="tete-chapitre centre">
-          <p class="surtitre" data-revele>Un coup de main ?</p>
+          <p class="surtitre" data-revele><span class="num">07</span>Voter</p>
           <h2 id="titre-appel" data-mots>Aide l'Élio à reprendre l'air</h2>
           <p class="chapeau" data-revele>Chaque vote fait connaître le serveur et te rapporte des clés de caisses en jeu. Tous les {{caisses.vote_party.objectif}} votes de la communauté, chaque joueur connecté gagne aussi.</p>
         </div>

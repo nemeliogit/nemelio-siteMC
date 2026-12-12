@@ -1,54 +1,168 @@
 {
  "_aide": "Textes propres au site qui complètent ce que disent les config.yml du jeu. Après une modification : python outils/monde_depuis_configs.py <dépôt nemelio-skyblock>, puis python outils/construire.py.",
  "compagnons": {
-  "taupe_cristal": {"accroche": "Elle creuse, elle trouve, elle partage le butin.", "ou": "Les Cavernes"},
-  "salamandre_braise": {"accroche": "Elle sort des filons brûlants et ne craint pas la lave.", "ou": "La Forge"}
+  "taupe_cristal": {
+   "accroche": "Elle creuse, elle trouve, elle partage le butin.",
+   "ou": "Les Cavernes"
+  },
+  "salamandre_braise": {
+   "accroche": "Elle sort des filons brûlants et ne craint pas la lave.",
+   "ou": "La Forge"
+  },
+  "chouette_encre": {
+   "accroche": "Elle se pose sur ton épaule et veille sur les pages perdues.",
+   "ou": "La Bibliothèque engloutie"
+  }
  },
- "compagnons_a_venir": {
-  "chouette_encre": {"nom": "Chouette d'encre", "couleur": "#4C5F86", "aile": "bibliotheque", "modele": "chouette_encre", "ou": "La Bibliothèque", "accroche": "Elle se pose sur ton épaule et veille sur les pages perdues.", "talent": {"nom": "Hululement", "description": "Son talent arrive avec la Bibliothèque."}}
- },
+ "compagnons_a_venir": {},
  "ailes": {
-  "cavernes": {"accroche": "Des galeries d'améthyste, des mineurs qui n'ont jamais remonté.", "couleur": "#B48EE0"},
-  "forge": {"accroche": "Le Nether sans dimension : la lave, les soufflets et le marteau.", "couleur": "#E0603A"},
-  "bibliotheque": {"accroche": "Des rayonnages sans fin et des grimoires qui mordent.", "couleur": "#4C5F86"},
-  "ronciers": {"accroche": "Des marais noyés sous les ronces.", "couleur": "#557A3C"}
+  "cavernes": {
+   "accroche": "Des galeries d'améthyste, des mineurs qui n'ont jamais remonté.",
+   "couleur": "#B48EE0"
+  },
+  "forge": {
+   "accroche": "Le Nether sans dimension : la lave, les soufflets et le marteau.",
+   "couleur": "#E0603A"
+  },
+  "bibliotheque": {
+   "accroche": "Les archives de Brise-Voile, avalées par la roche. Des rayonnages sans fin et des grimoires qui mordent.",
+   "couleur": "#4C5F86"
+  },
+  "ronciers": {
+   "accroche": "Une quatrième aile se creuse sous Brise-Voile…",
+   "couleur": "#557A3C"
+  }
  },
  "mobs": {
-  "ronfle_caillou": {"truc": "Il se fait passer pour un minerai. On l'entend ronfler."},
-  "rampe_lumiere": {"truc": "Elle grimpe aux murs et éteint tes torches."},
-  "mineur_fantome": {"truc": "Touche à son filon, et il charge, pioche levée."},
-  "tatonneur": {"truc": "Aveugle, il entend tout. Accroupis-toi."},
-  "geode_bourrue": {"truc": "Un dos d'améthyste qui renvoie les flèches."},
-  "echo_fouisseur": {"truc": "Il sort du mur, mord, et replonge."},
-  "contremaitre": {"truc": "Il garde l'escalier du niveau 3."},
-  "mere_echos": {"truc": "Un ver de pierre et de cristal qui déteste le bruit."},
-  "cendreux": {"truc": "Près de la lave, il s'embrase."},
-  "brasier_creux": {"truc": "Une boule de neige l'éteint trois secondes."},
-  "marteleur": {"truc": "Il frappe le sol. Saute au bon moment."},
-  "coulee": {"truc": "Elle laisse des flaques brûlantes derrière elle."},
-  "soufflard": {"truc": "De face, il encaisse. Prends-le par le côté."},
-  "contremaitre_fours": {"truc": "Il garde les fours du niveau 3."},
-  "maitre_forge": {"truc": "Son marteau chauffe à blanc quand il s'énerve."}
+  "ronfle_caillou": {
+   "truc": "Il se fait passer pour un minerai. On l'entend ronfler."
+  },
+  "rampe_lumiere": {
+   "truc": "Elle grimpe aux murs et éteint tes torches."
+  },
+  "mineur_fantome": {
+   "truc": "Touche à son filon, et il charge, pioche levée."
+  },
+  "tatonneur": {
+   "truc": "Aveugle, il entend tout. Accroupis-toi."
+  },
+  "geode_bourrue": {
+   "truc": "Un dos d'améthyste qui renvoie les flèches."
+  },
+  "echo_fouisseur": {
+   "truc": "Il sort du mur, mord, et replonge."
+  },
+  "contremaitre": {
+   "truc": "Il garde l'escalier du niveau 3."
+  },
+  "mere_echos": {
+   "truc": "Un ver de pierre et de cristal qui déteste le bruit."
+  },
+  "cendreux": {
+   "truc": "Près de la lave, il s'embrase."
+  },
+  "brasier_creux": {
+   "truc": "Une boule de neige l'éteint trois secondes."
+  },
+  "marteleur": {
+   "truc": "Il frappe le sol. Saute au bon moment."
+  },
+  "coulee": {
+   "truc": "Elle laisse des flaques brûlantes derrière elle."
+  },
+  "soufflard": {
+   "truc": "De face, il encaisse. Prends-le par le côté."
+  },
+  "contremaitre_fours": {
+   "truc": "Il garde les fours du niveau 3."
+  },
+  "maitre_forge": {
+   "truc": "Son marteau chauffe à blanc quand il s'énerve."
+  },
+  "ver_des_livres": {
+   "truc": "Il te vole un objet et file vers le mur. Rattrape-le, il le rend."
+  },
+  "grimoire_mordeur": {
+   "truc": "Ils arrivent par trois. Le papier a peur du feu : sors une torche."
+  },
+  "liseur_maudit": {
+   "truc": "Il lit à voix haute avant de frapper. Coupe-lui la parole."
+  },
+  "encrier": {
+   "truc": "Frappé, il éclate en gouttes qui se recollent. Finis-les vite."
+  },
+  "goutte_encre": {
+   "truc": "Un morceau d'Encrier. Seule, elle ne fait pas le poids."
+  },
+  "relieur": {
+   "truc": "Fermé, il encaisse tout. Frappe quand il s'ouvre."
+  },
+  "prepose_silence": {
+   "truc": "Elle garde l'escalier du niveau 3. Chut : on ne court pas dans les rayons."
+  },
+  "archiviste": {
+   "truc": "Trois tomes tournent autour de lui. Abats-les d'abord."
+  },
+  "tome_archiviste": {
+   "truc": "Un des trois tomes de l'Archiviste. Tant qu'il vole, son maître encaisse."
+  }
  },
  "naufrages": {
-  "nok": {"role": "Mousse de l'Élio"},
-  "capitaine": {"role": "Capitaine de l'Élio"},
-  "bastien": {"role": "Maître charpentier"},
-  "maiwenn": {"role": "Cartographe"},
-  "oriel": {"role": "Gardien des cristaux"},
-  "gaspard": {"role": "Marchand"}
+  "nok": {
+   "role": "Mousse de l'Élio"
+  },
+  "grelot": {
+   "role": "Farfadet du ciel, farceur"
+  },
+  "capitaine": {
+   "role": "Capitaine de l'Élio"
+  },
+  "bastien": {
+   "role": "Maître charpentier"
+  },
+  "maiwenn": {
+   "role": "Cartographe"
+  },
+  "oriel": {
+   "role": "Gardien des cristaux"
+  },
+  "gaspard": {
+   "role": "Marchand"
+  }
  },
  "camps": {
-  "equipage": {"devise": "Fidèles au navire", "couleur": "#C48D3F"},
-  "ronciers": {"devise": "Ils ont choisi l'île", "couleur": "#557A3C"}
+  "equipage": {
+   "devise": "Les naufragés de l'Élio",
+   "couleur": "#C48D3F",
+   "chef": "Cheffe : la capitaine Ysolde Marrec"
+  },
+  "ronciers": {
+   "devise": "Les gens de Brise-Voile",
+   "couleur": "#557A3C",
+   "chef": "Chef : le bourgmestre Anselme Pique-Ronce"
+  }
  },
  "metiers": {
-  "artisan": {"geste": "Fabrique, cuit, enchante"},
-  "pecheur": {"geste": "Lance sa ligne au bord du vide"},
-  "mineur": {"geste": "Fait parler le générateur"},
-  "agriculteur": {"geste": "Sème, récolte, replante"},
-  "bucheron": {"geste": "Abat et replante"},
-  "chasseur": {"geste": "Traque les monstres"},
-  "explorateur": {"geste": "Va voir plus loin"}
+  "artisan": {
+   "geste": "Fabrique, cuit, enchante"
+  },
+  "pecheur": {
+   "geste": "Lance sa ligne au bord du vide"
+  },
+  "mineur": {
+   "geste": "Fait parler le générateur"
+  },
+  "agriculteur": {
+   "geste": "Sème, récolte, replante"
+  },
+  "bucheron": {
+   "geste": "Abat et replante"
+  },
+  "chasseur": {
+   "geste": "Traque les monstres"
+  },
+  "explorateur": {
+   "geste": "Va voir plus loin"
+  }
  }
 }
