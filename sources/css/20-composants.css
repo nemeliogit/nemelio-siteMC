@@ -17,10 +17,11 @@
 .marque:hover { color: #fff; }
 .etat-beta { display: inline-flex; align-items: center; gap: 8px; font: 600 .78rem/1 var(--f-texte); color: var(--texte-doux); letter-spacing: .02em; padding: 7px 10px; border: 1px solid var(--filet); white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: 26px; }
-.nav a:not(.bouton) { position: relative; color: var(--toile); text-decoration: none; font: 600 .97rem/1 var(--f-texte); padding: 10px 0; }
+.nav a:not(.bouton) { position: relative; color: var(--toile); text-decoration: none; font: 600 .97rem/1 var(--f-texte); padding: 10px 0; white-space: nowrap; }
 .nav a:not(.bouton)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease-sortie); }
 .nav a:not(.bouton):hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 .nav a[aria-current="page"] { color: var(--elio-clair); }
+@media (max-width: 1180px) { .etat-beta { display: none; } } /* place pour le lien Discord du menu (l'état reste sur la fiche du serveur) */
 .burger { display: none; width: 48px; height: 48px; border: 1px solid var(--filet); background: rgba(0,0,0,.2); position: relative; z-index: 2; }
 .burger span, .burger::before, .burger::after { content: ""; position: absolute; left: 13px; right: 13px; height: 3px; background: var(--toile); transition: transform .45s var(--ease-sortie), opacity .2s; }
 .burger::before { top: 16px; } .burger span { top: 22.5px; } .burger::after { top: 29px; }
