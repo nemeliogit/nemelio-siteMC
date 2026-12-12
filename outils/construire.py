@@ -58,7 +58,13 @@ def lien_discord(page):
     page = page.replace('<li><span class="discret">Discord : bientôt</span></li>',
                         f'<li><a href="{e(url)}" target="_blank" rel="noopener">Discord</a></li>')
     page = re.sub(r'<a ([^>]*?)href="#" data-si-discord hidden', lambda m: f'<a {m.group(1)}href="{e(url)}" data-si-discord', page)
-    return page.replace("data-si-discord hidden", "data-si-discord")
+    page = page.replace("data-si-discord hidden", "data-si-discord")
+    insta = SITE.get("liens", {}).get("instagram")
+    if insta:  # pied de page, juste après le Discord ; vide dans site.json = rien d'affiché
+        page = page.replace(f'<li><a href="{e(url)}" target="_blank" rel="noopener">Discord</a></li>',
+                            f'<li><a href="{e(url)}" target="_blank" rel="noopener">Discord</a></li>'
+                            f'<li><a href="{e(insta)}" target="_blank" rel="noopener">Instagram</a></li>', 1)
+    return page
 
 
 def remplir(texte):
