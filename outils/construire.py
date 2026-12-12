@@ -49,6 +49,18 @@ def valeur(cle):
         v = v.get(morceau, "") if isinstance(v, dict) else ""
     return v if isinstance(v, (str, int, float)) else ""
 
+def lien_discord(page):
+    """Le lien Discord de donnees/site.json écrit dans le HTML lui-même (lisible sans JavaScript et par les moteurs) :
+    pied de page (« Discord : bientôt » devient le lien) et éléments [data-si-discord] (bouton de l'accueil, mention du bandeau bêta).
+    Sans lien, rien ne change : commun.js garde « bientôt » et cache ces éléments."""
+    url = SITE.get("liens", {}).get("discord")
+    if not url: return page
+    page = page.replace('<li><span class="discret">Discord : bientôt</span></li>',
+                        f'<li><a href="{e(url)}" rel="noopener">Discord</a></li>')
+    page = re.sub(r'<a ([^>]*?)href="#" data-si-discord hidden', lambda m: f'<a {m.group(1)}href="{e(url)}" data-si-discord', page)
+    return page.replace("data-si-discord hidden", "data-si-discord")
+
+
 def remplir(texte):
     return re.sub(r"\{\{\s*([\w.-]+)\s*\}\}", lambda m: e(valeur(m.group(1))), texte)
 
@@ -416,6 +428,7 @@ def construire():
             if lire_json("donnees", "boutique.json")["mode"] == "apercu":
                 page = re.sub(r"\s*<dialog data-fenetre-achat.*?</dialog>", "", page, flags=re.S)
         page = remplir(page.replace("%%ANNEE%%", str(datetime.date.today().year)))
+        page = lien_discord(page)
         page = page.replace("%%DONNEES%%", donnees_structurees(meta, url, titre, page))
         open(sortie, "w", encoding="utf-8").write(page)
         if not meta.get("noindex"):
