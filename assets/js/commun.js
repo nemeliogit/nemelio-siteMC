@@ -203,7 +203,7 @@
     var ul = document.querySelector("[data-liens-communaute]");
     if (ul) {
       var l = [];
-      if (s.liens.discord) l.push('<li><a href="' + N.echapper(s.liens.discord) + '" rel="noopener">Discord</a></li>');
+      if (s.liens.discord) l.push('<li><a href="' + N.echapper(s.liens.discord) + '" target="_blank" rel="noopener">Discord</a></li>');
       else l.push('<li><span class="discret">Discord : bientôt</span></li>');
       if (s.liens.wiki) l.push('<li><a href="' + N.echapper(s.liens.wiki) + '" rel="noopener">Wiki</a></li>');
       l.push('<li><a href="mailto:contact@nemelio.fr">contact@nemelio.fr</a></li>');
