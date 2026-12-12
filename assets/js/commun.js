@@ -85,7 +85,7 @@
     }
     el.textContent = "0"; requestAnimationFrame(pas);
   }
-  var aReveler = document.querySelectorAll("[data-revele], [data-mots], .raretes");
+  var aReveler = document.querySelectorAll("[data-revele], [data-mots]");
   if ("IntersectionObserver" in window && MVT) {
     var obs = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (e) {

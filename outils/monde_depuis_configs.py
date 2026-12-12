@@ -15,7 +15,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CIBLE = os.path.join(R, "donnees", "monde.json")
 TEXTES = os.path.join(R, "donnees", "monde-textes.json")
 JOURS = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"]
-PNJ_VITRINE = ["nok", "capitaine", "bastien", "maiwenn", "oriel", "gaspard"]
+PNJ_VITRINE = ["nok", "grelot", "capitaine", "bastien", "maiwenn", "oriel", "gaspard"]
 MINERAIS = {"COAL": "Charbon", "COPPER": "Cuivre", "IRON": "Fer", "GOLD": "Or", "REDSTONE": "Redstone", "LAPIS": "Lapis",
             "DIAMOND": "Diamant", "EMERALD": "Émeraude", "ANCIENT_DEBRIS": "Débris antiques", "QUARTZ": "Quartz"}
 
@@ -45,7 +45,7 @@ def extraire(racine):
             for n, lst in sorted(b["niveaux"].items()):
                 ids = [x.split()[0] for x in lst]
                 niveaux.append({"niveau": int(n), "mobs": ids})
-        ailes.append({"id": cle, "nom": a["nom"], "jours": [JOURS.index(j) for j in a.get("jours", [])],
+        ailes.append({"id": cle, "nom": (b or {}).get("nom", a["nom"]), "jours": [JOURS.index(j) for j in a.get("jours", [])],
                       "niveaux": niveaux, "gardien": b and b.get("gardien"), "boss": b and b.get("boss"),
                       "gardien_niveaux": best.get("apparitions", {}).get("gardien-niveaux", []), **t["ailes"].get(cle, {})})
     mobs = {k: {"nom": m["nom"], "pv": m.get("pv"), "boss": bool(m.get("boss")), **t["mobs"].get(k, {})} for k, m in best["mobs"].items()}
@@ -53,7 +53,7 @@ def extraire(racine):
     for cle in PNJ_VITRINE:
         p = pnj["pnj"][cle] if "pnj" in pnj else pnj[cle]
         naufrages.append({"id": cle, "nom": p["nom"], "couleur": p.get("couleur", "#C48D3F"), "bulles": p.get("bulles", []),
-                          "modele": "pnj_" + cle, **t["naufrages"].get(cle, {})})
+                          "modele": p.get("modele") or "pnj_" + cle, **t["naufrages"].get(cle, {})})
     camps = []
     for cle, c in met["menu"]["camps"].items() if "menu" in met else met["camps"].items():
         camps.append({"id": cle, "nom": c["nom"], "lignes": c.get("lignes", []), "metiers": c.get("metiers", []), **t["camps"].get(cle, {})})
