@@ -11,10 +11,13 @@ Site statique servi par GitHub Pages (gratuit, aucune facture possible, DEC-34).
 | Un site de vote (ajouter, activer, adresse) | `donnees/vote.json` | rien : la page le lit directement |
 | Les lots des caisses ou les récompenses de vote | le `config.yml` de nemelio-vote (dépôt nemelio-skyblock) | `python outils/caisses_depuis_config.py <chemin du config.yml>` |
 | Le texte d'une page | `sources/pages/<page>.html` | `python outils/construire.py` |
-| Les mobs, compagnons, naufragés, métiers, camps, générateur affichés sur l'accueil | les `config.yml` des plugins (dépôt nemelio-skyblock) et `donnees/monde-textes.json` | `python outils/monde_depuis_configs.py <chemin de nemelio-skyblock>` puis `python outils/construire.py` |
+| Les mobs, mondes des Profondeurs, compagnons, naufragés, métiers et camps affichés sur l'accueil | les `config.yml` des plugins (dépôt nemelio-skyblock) et `donnees/monde-textes.json` | `python outils/monde_depuis_configs.py <chemin de nemelio-skyblock>` puis `python outils/construire.py` |
+| Les modèles 3D (mobs, compagnons, naufragés) | le pack et `modeles/bettermodel/*.bbmodel` du dépôt nemelio-skyblock | `python outils/3d/mobs.py <chemin de nemelio-skyblock>` et `python outils/3d/modeles.py <dossier des .bbmodel>` |
 | Les couleurs, les polices | `sources/css/00-jetons.css` | `python outils/construire.py` |
 | Les scènes 3D, les affiches | voir `docs/GABARIT.md` | |
 | L'en-tête ou le pied de toutes les pages | `sources/gabarit.html` | `python outils/construire.py` |
+
+**Quelle branche de nemelio-skyblock ?** Tant que `main` de nemelio-skyblock est en retard sur le serveur de test, ne lis pas `main` : demande à Lucas quelle branche reflète le jeu, ou lis le `ETAT.md` des branches récentes (`git log -1` de chaque branche `claude/…`). Si un document de conception et un `config.yml` se contredisent, le `config.yml` a raison. Volée de corrections n° 1 (12/12/2026) : branche `claude/project-thread-kgsht4`, commit `79040cb`.
 
 `construire.py` réécrit les pages (`index.html`, `voter/index.html`…), `sitemap.xml` et `robots.txt`. Il ne demande que Python 3. Ne modifie pas les `index.html` à la main : ils seraient écrasés.
 
