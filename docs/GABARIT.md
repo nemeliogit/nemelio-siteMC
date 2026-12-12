@@ -13,7 +13,7 @@ python3 -m http.server 8642           # puis http://localhost:8642/
 - `sources/gabarit.html` habille chaque page (en-tête, pied, méta, polices préchargées).
 - La feuille `assets/css/site.css` est l'assemblage de `sources/css/*.css`, dans l'ordre des noms : ne la modifie pas à la main.
 - `{{cle}}` est remplacé par une valeur de `donnees/site.json` ; `{{caisses.x}}` et `{{monde.x}}` lisent `caisses.json` et `monde.json`.
-- `%%BLOC%%` est remplacé par un bloc rendu depuis les données (accueil : `CHIFFRES`, `SEMAINE`, `BESTIAIRE`, `COMPAGNONS`, `NAUFRAGES`, `CAMPS`, `GENERATEUR` ; serveur : `EQUIPAGE` ; voter : `PISTE_VOTES`, `CAISSES_VOTE` ; boutique : `ONGLETS`, `CATALOGUE`, `MODE_BOUTIQUE` ; pages de texte : `SOMMAIRE`). Les fonctions sont dans `outils/construire.py`, liste `BLOCS`.
+- `%%BLOC%%` est remplacé par un bloc rendu depuis les données (accueil : `CHIFFRES`, `SEMAINE`, `BESTIAIRE`, `COMPAGNONS`, `NAUFRAGES`, `CAMPS` ; serveur : `EQUIPAGE`, `RARETES` ; voter : `PISTE_VOTES`, `CAISSES_VOTE` ; boutique : `ONGLETS`, `CATALOGUE`, `MODE_BOUTIQUE` ; pages de texte : `SOMMAIRE`). Les fonctions sont dans `outils/construire.py`, liste `BLOCS`.
 
 ## 2. Habiller une autre activité
 

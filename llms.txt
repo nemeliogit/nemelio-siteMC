@@ -6,16 +6,16 @@
 
 - Adresse du serveur : play.nemelio.fr (Minecraft Java 26.3, aucun mod ; le pack de ressources se charge à la connexion).
 - Statut : Bêta fermée · ouverture prochaine.
-- Histoire : le navire volant l'Élio s'est écrasé sur Brise-Voile ; les joueurs rebâtissent leur île avec ce qu'ils ont sauvé.
-- Les Profondeurs : un donjon en labyrinthe de 5 niveaux, réassemblé chaque matin, avec un gardien et un boss. Mondes en rotation selon le jour : Les Cavernes et La Forge.
-- 15 monstres dessinés pour le serveur, 7 métiers avec chacun son maître, des compagnons à attraper et faire grandir, deux camps (l'Équipage et les Ronciers), un générateur à 6 niveaux, 4 îles de départ au choix.
+- Histoire : le navire volant l'Élio s'est écrasé sur Brise-Voile, l'île du peuple du ciel. Ses habitants, les Ronciers, remontent des galeries où ils ont survécu à la Grande Tempête ; les naufragés de l'Élio, l'Équipage, veulent rebâtir le navire. Le joueur, enfant du peuple du ciel, choisit son camp.
+- Les Profondeurs : un donjon en labyrinthe de 5 niveaux, réassemblé chaque matin, avec un gardien et un boss. Mondes en rotation selon le jour : Les Cavernes, La Bibliothèque engloutie et La Forge. L'antre du boss reçoit une équipe à la fois (/party, 5 joueurs au plus).
+- 24 monstres dessinés pour le serveur, 7 métiers avec chacun son maître, des compagnons à attraper et faire grandir, deux camps (l'Équipage et les Ronciers), un générateur à 6 niveaux, 4 îles de départ au choix.
 - Gratuit. La future boutique ne vendra que de l'allure et du confort : jamais de caisse payante au hasard, jamais d'avantage sur les autres joueurs.
 - Contact : contact@nemelio.fr
 
 ## Pages
 
 - [Accueil](https://mc.nemelio.fr/) : Serveur Minecraft Skyblock francophone : rebâtis ton île sur les restes de l'Élio, descends dans les Profondeurs, apprivoise des compagnons et choisis ton camp. Adresse : play.nemelio.fr
-- [Le serveur](https://mc.nemelio.fr/serveur/) : L'histoire des naufragés de l'Élio, échoués sur Brise-Voile, et tout ce que contient Nemelio Skyblock : îles, Profondeurs, compagnons, métiers, générateur, commerce. Questions fréquentes comprises.
+- [Le serveur](https://mc.nemelio.fr/serveur/) : L'histoire des naufragés de l'Élio, échoués sur Brise-Voile, et tout ce que contient Nemelio Skyblock : îles, générateur, Profondeurs, compagnons, métiers et camps, commerce. Questions fréquentes comprises.
 - [Voter pour le serveur](https://mc.nemelio.fr/voter/) : Vote pour Nemelio Skyblock sur les sites de classement : chaque vote te rapporte des clés de caisses et des pièces en jeu, même si tu n'es pas connecté.
 - [Boutique](https://mc.nemelio.fr/boutique/) : La boutique de Nemelio Skyblock : titres, allure, tenues de compagnon et décor d'île. Que du cosmétique et du confort, jamais de caisse au hasard.
 - [Règlement](https://mc.nemelio.fr/reglement/) : Le règlement de Nemelio Skyblock : respect, pas de triche, pas d'exploitation de bugs. Les sanctions et comment faire appel.

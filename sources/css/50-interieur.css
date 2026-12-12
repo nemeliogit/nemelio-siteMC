@@ -254,3 +254,12 @@
 
 /* ---------- Sans WebGL 2, ou si une scène échoue : on retire la scène, le texte et les photos suffisent ---------- */
 .sans-3d .scene3d:not(.ciel-scene), .scene3d.en-panne:not(.ciel-scene), .sans-3d .caresser { display: none !important; }
+
+/* Acte IV : les deux chefs, côte à côte */
+.chefs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0 26px; }
+.chefs div { padding: 14px 16px; border-left: 3px solid var(--laiton-clair); background: rgba(0,0,0,.18); }
+.chefs div:first-child { border-left-color: #8DB86A; }
+.chefs dt { font: 700 1.05rem/1.2 var(--f-titre); color: var(--laiton-clair); margin-bottom: 4px; }
+.chefs div:first-child dt { color: #8DB86A; }
+.chefs dd { margin: 0; color: var(--texte-doux); font-size: .95rem; }
+@media (max-width: 560px) { .chefs { grid-template-columns: minmax(0, 1fr); } }

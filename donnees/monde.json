@@ -79,17 +79,24 @@
   },
   {
    "id": "chouette_encre",
-   "a_venir": true,
    "nom": "Chouette d'encre",
-   "couleur": "#4C5F86",
+   "couleur": "#3CC8BE",
    "aile": "bibliotheque",
-   "modele": "chouette_encre",
-   "ou": "La Bibliothèque",
-   "accroche": "Elle se pose sur ton épaule et veille sur les pages perdues.",
    "talent": {
-    "nom": "Hululement",
-    "description": "Son talent arrive avec la Bibliothèque."
-   }
+    "nom": "Savoir",
+    "description": "Double parfois l'expérience ramassée, partout. Dans les Profondeurs, elle repère les passages secrets.",
+    "chances": [
+     8,
+     12,
+     16,
+     20,
+     26,
+     32
+    ]
+   },
+   "modele": "chouette_encre",
+   "accroche": "Elle se pose sur ton épaule et veille sur les pages perdues.",
+   "ou": "La Bibliothèque engloutie"
   }
  ],
  "ailes": [
@@ -98,8 +105,7 @@
    "nom": "Les Cavernes",
    "jours": [
     0,
-    2,
-    4,
+    3,
     6
    ],
    "niveaux": [
@@ -157,23 +163,66 @@
   },
   {
    "id": "bibliotheque",
-   "nom": "La Bibliothèque",
-   "jours": [],
-   "niveaux": [],
-   "gardien": null,
-   "boss": null,
+   "nom": "La Bibliothèque engloutie",
+   "jours": [
+    1,
+    4
+   ],
+   "niveaux": [
+    {
+     "niveau": 1,
+     "mobs": [
+      "ver_des_livres",
+      "grimoire_mordeur"
+     ]
+    },
+    {
+     "niveau": 2,
+     "mobs": [
+      "ver_des_livres",
+      "grimoire_mordeur",
+      "liseur_maudit"
+     ]
+    },
+    {
+     "niveau": 3,
+     "mobs": [
+      "ver_des_livres",
+      "grimoire_mordeur",
+      "liseur_maudit"
+     ]
+    },
+    {
+     "niveau": 4,
+     "mobs": [
+      "grimoire_mordeur",
+      "liseur_maudit",
+      "encrier",
+      "relieur"
+     ]
+    },
+    {
+     "niveau": 5,
+     "mobs": [
+      "liseur_maudit",
+      "encrier",
+      "relieur"
+     ]
+    }
+   ],
+   "gardien": "prepose_silence",
+   "boss": "archiviste",
    "gardien_niveaux": [
     3
    ],
-   "accroche": "Des rayonnages sans fin et des grimoires qui mordent.",
+   "accroche": "Les archives de Brise-Voile, avalées par la roche. Des rayonnages sans fin et des grimoires qui mordent.",
    "couleur": "#4C5F86"
   },
   {
    "id": "forge",
    "nom": "La Forge",
    "jours": [
-    1,
-    3,
+    2,
     5
    ],
    "niveaux": [
@@ -237,7 +286,7 @@
    "gardien_niveaux": [
     3
    ],
-   "accroche": "Des marais noyés sous les ronces.",
+   "accroche": "Une quatrième aile se creuse sous Brise-Voile…",
    "couleur": "#557A3C"
   }
  ],
@@ -331,6 +380,60 @@
    "pv": 420,
    "boss": true,
    "truc": "Son marteau chauffe à blanc quand il s'énerve."
+  },
+  "ver_des_livres": {
+   "nom": "Ver-des-Livres",
+   "pv": 10,
+   "boss": false,
+   "truc": "Il te vole un objet et file vers le mur. Rattrape-le, il le rend."
+  },
+  "grimoire_mordeur": {
+   "nom": "Grimoire mordeur",
+   "pv": 10,
+   "boss": false,
+   "truc": "Ils arrivent par trois. Le papier a peur du feu : sors une torche."
+  },
+  "liseur_maudit": {
+   "nom": "Liseur maudit",
+   "pv": 20,
+   "boss": false,
+   "truc": "Il lit à voix haute avant de frapper. Coupe-lui la parole."
+  },
+  "encrier": {
+   "nom": "Encrier",
+   "pv": 30,
+   "boss": false,
+   "truc": "Frappé, il éclate en gouttes qui se recollent. Finis-les vite."
+  },
+  "goutte_encre": {
+   "nom": "Goutte d'encre",
+   "pv": 8,
+   "boss": false,
+   "truc": "Un morceau d'Encrier. Seule, elle ne fait pas le poids."
+  },
+  "relieur": {
+   "nom": "Le Relieur",
+   "pv": 70,
+   "boss": false,
+   "truc": "Fermé, il encaisse tout. Frappe quand il s'ouvre."
+  },
+  "prepose_silence": {
+   "nom": "La Préposée au Silence",
+   "pv": 130,
+   "boss": false,
+   "truc": "Elle garde l'escalier du niveau 3. Chut : on ne court pas dans les rayons."
+  },
+  "archiviste": {
+   "nom": "L'Archiviste",
+   "pv": 420,
+   "boss": true,
+   "truc": "Trois tomes tournent autour de lui. Abats-les d'abord."
+  },
+  "tome_archiviste": {
+   "nom": "Tome gardien",
+   "pv": 12,
+   "boss": false,
+   "truc": "Un des trois tomes de l'Archiviste. Tant qu'il vole, son maître encaisse."
   }
  },
  "naufrages": [
@@ -347,6 +450,19 @@
    ],
    "modele": "pnj_nok",
    "role": "Mousse de l'Élio"
+  },
+  {
+   "id": "grelot",
+   "nom": "Grelot",
+   "couleur": "#3CC8BE",
+   "bulles": [
+    "Hé hé ! Encore un qui tombe du ciel.",
+    "Tu tombais comme une enclume. Une jolie enclume.",
+    "Mon aigrette ? Elle a rattrapé plus de monde que la capitaine.",
+    "Grrr… le sable, ça gratte."
+   ],
+   "modele": "farfadet",
+   "role": "Farfadet du ciel, farceur"
   },
   {
    "id": "capitaine",
@@ -422,8 +538,9 @@
     "pecheur",
     "mineur"
    ],
-   "devise": "Fidèles au navire",
-   "couleur": "#C48D3F"
+   "devise": "Les naufragés de l'Élio",
+   "couleur": "#C48D3F",
+   "chef": "Cheffe : la capitaine Ysolde Marrec"
   },
   {
    "id": "ronciers",
@@ -438,8 +555,9 @@
     "chasseur",
     "explorateur"
    ],
-   "devise": "Ils ont choisi l'île",
-   "couleur": "#557A3C"
+   "devise": "Les gens de Brise-Voile",
+   "couleur": "#557A3C",
+   "chef": "Chef : le bourgmestre Anselme Pique-Ronce"
   }
  ],
  "metiers": [

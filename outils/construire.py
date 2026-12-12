@@ -8,8 +8,7 @@ Usage : python outils/construire.py
   nav, scripts, modules, image, classe, precharge, noindex, priorite) et passe dans sources/gabarit.html.
 - {{cle}} est remplacé par la valeur de donnees/site.json (ex. {{adresse_jeu}}) ; {{caisses.x.y}} et
   {{monde.x}} lisent donnees/caisses.json et donnees/monde.json.
-- %%CHIFFRES%%, %%SEMAINE%%, %%BESTIAIRE%%, %%COMPAGNONS%%, %%NAUFRAGES%%, %%CAMPS%%, %%GENERATEUR%%,
-  %%AILES_A_VENIR%% : blocs de l'accueil rendus depuis donnees/monde.json (lui-même tiré des configs
+- %%CHIFFRES%%, %%SEMAINE%%, %%BESTIAIRE%%, %%COMPAGNONS%%, %%NAUFRAGES%%, %%CAMPS%% : blocs de l'accueil rendus depuis donnees/monde.json (lui-même tiré des configs
   du serveur par outils/monde_depuis_configs.py). Le contenu est donc dans la page, lisible sans script.
 - Écrit aussi sitemap.xml, robots.txt et llms.txt (résumé pour les assistants IA), et pose dans chaque page
   indexée ses données structurées schema.org (JSON-LD : site, serveur, FAQ, fil d'Ariane).
@@ -64,7 +63,7 @@ def chiffres():
     items = [(len(MONDE["mobs"]), "monstres dessinés pour le serveur"),
              (len(MONDE["metiers"]), "métiers, chacun son maître"),
              (4, "îles de départ au choix"),
-             (len(MONDE["raretes"]), "raretés de compagnon")]
+             (len(ailes_actives()), "mondes sous les îles")]
     return "".join(f'<div data-revele style="--i:{i}"><dt>{e(t)}</dt><dd data-compte="{n}">{n}</dd></div>' for i, (n, t) in enumerate(items))
 
 def ailes_actives(): return [a for a in MONDE["ailes"] if a["jours"]]
@@ -95,6 +94,10 @@ def bestiaire():
     for i, a in enumerate(actives):
         out.append(f'<button class="puce" type="button" aria-pressed="{"true" if i == 0 else "false"}" data-aile-choix="{e(a["id"])}" style="--teinte:{e(a["couleur"])}">{e(a["nom"])}</button>')
     out.append("</div>")
+    # une aile sans jour de rotation se creuse encore : une seule ligne discrète, ni nom, ni image (correction 1, §2.1)
+    for a in MONDE["ailes"]:
+        if not a["jours"] and a.get("accroche"):
+            out.append(f'<p class="petit discret aile-creuse">{e(a["accroche"])}</p>'); break
     premier = None
     for i, a in enumerate(actives):
         vus = set(); lignes = []
@@ -122,20 +125,6 @@ def bestiaire():
                f'<p class="truc" data-f-truc>{e(m.get("truc", ""))}</p></div>')
     return "".join(out)
 
-PHOTOS_AILES = {"bibliotheque": ("/assets/img/jeu/bibliotheque", "En construction : une salle de la Bibliothèque, ses rayonnages et un Grimoire mordeur au fond")}
-def ailes_a_venir():
-    cartes = []
-    for a in MONDE["ailes"]:
-        if a["jours"]: continue
-        photo = ""
-        if a["id"] in PHOTOS_AILES:
-            src, alt = PHOTOS_AILES[a["id"]]
-            photo = f'<img src="{src}-640.webp" srcset="{src}-640.webp 640w, {src}-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 560px" alt="{e(alt)}" width="640" height="336" loading="lazy" decoding="async">'
-        cartes.append(f'<article class="carte aile-venir{" avec-photo" if photo else ""}" style="--teinte:{e(a["couleur"])}" data-revele>{photo}<div><span class="pastille"><span class="point laiton"></span>En construction</span>'
-                      f'<h3>{e(a["nom"])}</h3><p>{e(a.get("accroche", ""))}</p></div></article>')
-    if not cartes: return ""
-    return f'<div class="ailes-venir"><h3 class="petit-titre" data-revele>Bientôt sous les îles</h3><div class="grille deux">{"".join(cartes)}</div></div>'
-
 def compagnons():
     cs = MONDE["compagnons"]
     out = ['<div class="choix" role="group" aria-label="Compagnon" data-revele>']
@@ -143,24 +132,22 @@ def compagnons():
         out.append(f'<button class="puce{" a-venir" if c.get("a_venir") else ""}" type="button" aria-pressed="{"true" if i == 0 else "false"}" data-compagnon="{e(c["id"])}" data-modele="{e(c["modele"])}" style="--teinte:{e(c["couleur"])}">'
                    f'{e(c["nom"])}{"<small>arrive avec la Bibliothèque</small>" if c.get("a_venir") else ""}</button>')
     out.append("</div>")
+    rs = MONDE["raretes"]
+    # une ligne et six points de couleur, sans chiffres (correction 1, §2.3) ; les seuils sont dans la FAQ du serveur
+    points = "".join(f'<li style="--r:{e(r["couleur"])}" title="{e(r["nom"])}"><span class="sr">{e(r["nom"])}</span></li>' for r in rs)
     for i, c in enumerate(cs):
         t = c.get("talent", {})
         chances = t.get("chances")
         if chances:
-            mx = max(chances)
-            rangs = "".join(
-                f'<li style="--r:{e(r["couleur"])};--h:{ch / mx:.3f}"><span class="barre" aria-hidden="true"></span><b>{ch}&nbsp;%</b><span class="nom-rang">{e(r["nom"])}</span>'
-                f'<small>{nombre(r["captures"])} capture{"s" if r["captures"] > 1 else ""}</small></li>'
-                for r, ch in zip(MONDE["raretes"], chances))
-            echelle = (f'<p class="legende-raretes">Chance du talent selon la rareté. Un compagnon vaut les captures qu\'il a absorbées en fusionnant.</p>'
-                       f'<ol class="raretes">{rangs}</ol>')
+            echelle = (f'<p class="legende-raretes">Fusionne tes captures : de {e(rs[0]["nom"])} à {e(rs[-1]["nom"])}, son talent se renforce '
+                       f'(de {min(chances)} à {max(chances)}&nbsp;% de chances).</p><ol class="points-raretes" aria-label="Les {len(rs)} raretés">{points}</ol>')
         else:
             echelle = ""
         out.append(f'<div class="fiche-compagnon" data-fiche="{e(c["id"])}" style="--teinte:{e(c["couleur"])}"{"" if i == 0 else " hidden"}>'
                    f'<p class="ou">{"Arrive avec" if c.get("a_venir") else "Vit dans"} <b>{e(c.get("ou", ""))}</b></p>'
                    f'<p class="accroche-compagnon">{e(c.get("accroche", ""))}</p>'
                    f'<h3>Talent : {e(t.get("nom", ""))}</h3><p class="talent">{e(t.get("description", ""))}</p>{echelle}</div>')
-    out.append(f'<p class="petit discret regles-capture">{MONDE["captures_par_jour"]} captures par jour · {MONDE["places_ecurie"]} places à l\'écurie, puis il faut fusionner</p>')
+    out.append(f'<p class="petit discret regles-capture">Au filet, {MONDE["captures_par_jour"]} captures par jour · ils t\'attendent à l\'écurie</p>')
     return "".join(out)
 
 def naufrages():
@@ -177,27 +164,18 @@ def camps():
         lis = "".join(f'<li><b>{e(metiers[m]["nom"])}</b><span>{e(metiers[m].get("geste", ""))}</span><small>Maître : {e(metiers[m]["maitre"])}</small></li>'
                       for m in c["metiers"] if m in metiers)
         out.append(f'<article class="camp-bloc" style="--teinte:{e(c["couleur"])}" data-revele="{"gauche" if i == 0 else "droite"}">'
-                   f'<p class="devise-camp">{e(c.get("devise", ""))}</p><h3>{e(c["nom"])}</h3><p class="lignes">{e(" ".join(c.get("lignes", [])))}</p><ul class="metiers">{lis}</ul></article>')
+                   f'<p class="devise-camp">{e(c.get("devise", ""))}</p><h3>{e(c["nom"])}</h3>{f'<p class="chef-camp">{e(c["chef"])}</p>' if c.get("chef") else ""}<p class="lignes">{e(" ".join(c.get("lignes", [])))}</p><ul class="metiers">{lis}</ul></article>')
     return "".join(out)
 
-COULEURS_MINERAIS = {"Charbon": "#3B3B3B", "Cuivre": "#C9744A", "Fer": "#D8C2A8", "Or": "#F2CB4E", "Redstone": "#C8302E",
-                     "Lapis": "#2E58C8", "Diamant": "#5CE0D8", "Émeraude": "#3BC46A"}
-def generateur():
-    out = []
-    for i, n in enumerate(MONDE["generateur"]):
-        part = n["minerais"] / max(1, len(n["liste"]))
-        segs = "".join(f'<span style="--c:{COULEURS_MINERAIS.get(m, "#999")};--w:{part:.2f}%" title="{e(m)}"></span>' for m in n["liste"])
-        out.append(f'<div class="palier" style="--i:{i}"><span class="n">Niv. {n["niveau"]}</span><div class="jauge-palier" role="img" aria-label="{n["minerais"]} % de minerais : {e(", ".join(n["liste"]))}">{segs}</div>'
-                   f'<span class="pc">{n["minerais"]}&nbsp;%</span></div>')
-    tous = MONDE["generateur"][-1]["liste"]
-    legende = "".join(f'<li style="--c:{COULEURS_MINERAIS.get(m, "#999")}">{e(m)}</li>' for m in tous)
-    return "".join(out) + f'<ul class="legende-minerais" aria-hidden="true"><li class="pierre">Pierre</li>{legende}</ul>'
-
+def raretes():
+    """Seuils de rareté des compagnons, en une phrase (FAQ de la page Le serveur)."""
+    rs = MONDE["raretes"]
+    return _et([f'{e(r["nom"])} ({nombre(r["captures"])})' for r in rs])
 
 def equipage():
     """Registre de bord de l'Élio (page Le serveur), depuis les naufragés de monde.json."""
     lignes = "".join(f'<tr style="--i:{i}"><td class="no">{i + 1:02d}</td><th scope="row">{e(n["nom"])}</th><td>{e(n.get("role", ""))}</td></tr>'
-                     for i, n in enumerate(MONDE["naufrages"]))
+                     for i, n in enumerate(n for n in MONDE["naufrages"] if not n["modele"].startswith("farfadet")))
     return ('<table class="registre-table"><caption class="sr">Équipage de l\'Élio</caption><thead><tr><th scope="col">N°</th>'
             f'<th scope="col">Nom</th><th scope="col">À bord</th></tr></thead><tbody>{lignes}</tbody></table>')
 
@@ -267,9 +245,9 @@ def caisses_vote():
                    f'<ul class="lots" aria-label="Lots et chances de {e(c["nom"])}">{lots}</ul></article>')
     return "".join(out)
 
-BLOCS = {"CHIFFRES": chiffres, "SEMAINE": semaine, "BESTIAIRE": bestiaire, "AILES_A_VENIR": ailes_a_venir,
-         "COMPAGNONS": compagnons, "NAUFRAGES": naufrages, "CAMPS": camps, "GENERATEUR": generateur,
-         "EQUIPAGE": equipage, "PISTE_VOTES": piste_votes, "CAISSES_VOTE": caisses_vote}
+BLOCS = {"CHIFFRES": chiffres, "SEMAINE": semaine, "BESTIAIRE": bestiaire,
+         "COMPAGNONS": compagnons, "NAUFRAGES": naufrages, "CAMPS": camps,
+         "EQUIPAGE": equipage, "RARETES": raretes, "PISTE_VOTES": piste_votes, "CAISSES_VOTE": caisses_vote}
 
 
 # ------------------------------------------------------------------ boutique
@@ -389,8 +367,8 @@ def llms_txt(pages_lues):
               "## L'essentiel", "",
               f'- Adresse du serveur : {SITE["adresse_jeu"]} (Minecraft {SITE["edition"]} {SITE["version_jeu"].split()[-1]}, aucun mod ; le pack de ressources se charge à la connexion).',
               f'- Statut : {SITE["statut_textes"].get(SITE["statut"], "")}.',
-              f'- Histoire : le navire volant l\'Élio s\'est écrasé sur Brise-Voile ; les joueurs rebâtissent leur île avec ce qu\'ils ont sauvé.',
-              f'- Les Profondeurs : un donjon en labyrinthe de 5 niveaux, réassemblé chaque matin, avec un gardien et un boss. Mondes en rotation selon le jour : {" et ".join(jours)}.',
+              f'- Histoire : le navire volant l\'Élio s\'est écrasé sur Brise-Voile, l\'île du peuple du ciel. Ses habitants, les Ronciers, remontent des galeries où ils ont survécu à la Grande Tempête ; les naufragés de l\'Élio, l\'Équipage, veulent rebâtir le navire. Le joueur, enfant du peuple du ciel, choisit son camp.',
+              f'- Les Profondeurs : un donjon en labyrinthe de 5 niveaux, réassemblé chaque matin, avec un gardien et un boss. Mondes en rotation selon le jour : {_et(jours)}. L\'antre du boss reçoit une équipe à la fois (/party, 5 joueurs au plus).',
               f'- {len(MONDE["mobs"])} monstres dessinés pour le serveur, {len(MONDE["metiers"])} métiers avec chacun son maître, des compagnons à attraper et faire grandir, deux camps (l\'Équipage et les Ronciers), un générateur à 6 niveaux, 4 îles de départ au choix.',
               "- Gratuit. La future boutique ne vendra que de l'allure et du confort : jamais de caisse payante au hasard, jamais d'avantage sur les autres joueurs.",
               f'- Contact : {SITE["contact"]}', "",

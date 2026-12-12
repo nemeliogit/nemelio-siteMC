@@ -125,6 +125,8 @@ export async function monterCamp(canvas, noms, { mobile = false } = {}) {
   const ecart = 3.4, x0 = -ecart * (noms.length - 1) / 2;
   const gens = await Promise.all(noms.map((n, i) => modele(n, { animation: "idle", position: [x0 + i * ecart, sol, .9 + (i % 2) * .7] }).catch(() => null)));
   gens.forEach((g) => g && vue.ajouter(g));
+  // hauteur de chaque tête (Grelot le farfadet est bien plus petit qu'un naufragé)
+  const hauts = gens.map((g) => (g ? Math.max(1, g.bornes().max[1] * g.echelle) : 2));
   const etat = { i: 0, cx: x0 };
   vue.avantRendu = (t) => {
     const cible = x0 + etat.i * ecart;
@@ -137,6 +139,6 @@ export async function monterCamp(canvas, noms, { mobile = false } = {}) {
     vue, gens,
     choisir(i) { etat.i = i; vue.redessiner(); },
     /** Point au-dessus de la tête du naufragé i, en pixels du canevas. */
-    tete(i) { const g = gens[i]; return g ? vue.projeter([g.position[0], g.position[1] + 2.25, g.position[2]]) : null; },
+    tete(i) { const g = gens[i]; return g ? vue.projeter([g.position[0], g.position[1] + hauts[i] + .25, g.position[2]]) : null; },
   };
 }
