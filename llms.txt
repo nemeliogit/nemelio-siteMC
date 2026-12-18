@@ -14,8 +14,8 @@
 
 ## Pages
 
-- [Accueil](https://mc.nemelio.fr/) : Serveur Minecraft Skyblock francophone : rebâtis ton île sur les restes de l'Élio, descends dans les Profondeurs, apprivoise des compagnons et choisis ton camp. Adresse : play.nemelio.fr
-- [Le serveur](https://mc.nemelio.fr/serveur/) : L'histoire des naufragés de l'Élio, échoués sur Brise-Voile, et tout ce que contient Nemelio Skyblock : îles, générateur, Profondeurs, compagnons, métiers et camps, commerce. Questions fréquentes comprises.
+- [Accueil](https://mc.nemelio.fr/) : Serveur Minecraft Skyblock francophone : rebâtis ton île sur l'épave de l'Élio, explore les Profondeurs, apprivoise des compagnons. play.nemelio.fr
+- [Le serveur](https://mc.nemelio.fr/serveur/) : L'histoire des naufragés de l'Élio à Brise-Voile, et tout le jeu : îles, générateur, Profondeurs, compagnons, métiers, camps et commerce. FAQ comprise.
 - [Voter pour le serveur](https://mc.nemelio.fr/voter/) : Vote pour Nemelio Skyblock sur les sites de classement : chaque vote te rapporte des clés de caisses et des pièces en jeu, même si tu n'es pas connecté.
 - [Boutique](https://mc.nemelio.fr/boutique/) : La boutique de Nemelio Skyblock : titres, allure, tenues de compagnon et décor d'île. Que du cosmétique et du confort, jamais de caisse au hasard.
 - [Règlement](https://mc.nemelio.fr/reglement/) : Le règlement de Nemelio Skyblock : respect, pas de triche, pas d'exploitation de bugs. Les sanctions et comment faire appel.
