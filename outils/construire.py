@@ -414,6 +414,9 @@ def construire():
         os.makedirs(os.path.dirname(sortie), exist_ok=True)
         url = SITE["domaine"].rstrip("/") + "/" + ("" if chemin.endswith(".html") else chemin)
         titre = meta["titre"] if meta.get("titre_seul") else f'{meta["titre"]} · {SITE["nom_long"]}'
+        # Bing signale une description hors de 25 à 160 caractères comme une erreur ; Google la coupe vers 155
+        if not meta.get("noindex") and not 25 <= len(remplir(meta["description"])) <= 155:
+            print(f'ATTENTION {nom} : description de {len(remplir(meta["description"]))} caractères (viser 25 à 155)')
         scripts = "".join(f'\n  <script src="/assets/js/{s}" defer></script>' for s in meta.get("scripts", []))
         scripts += "".join(f'\n  <script type="module" src="/assets/js/{s}"></script>' for s in meta.get("modules", []))
         page = GABARIT
