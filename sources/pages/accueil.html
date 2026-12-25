@@ -1,4 +1,4 @@
-<!--{"titre": "Nemelio Skyblock · Un Skyblock aux donjons uniques", "titre_seul": true, "description": "Serveur Minecraft Skyblock francophone : rebâtis ton île sur l'épave de l'Élio, explore les Profondeurs, apprivoise des compagnons. play.nemelio.fr", "chemin": "", "nav": "", "modules": ["accueil.js"], "priorite": "1.0", "classe": "accueil", "precharge": "\n  <link rel=\"preload\" as=\"image\" href=\"/assets/img/affiches/accueil-1600.webp\" imagesrcset=\"/assets/img/affiches/accueil-1000.webp 1000w, /assets/img/affiches/accueil-1600.webp 1600w, /assets/img/affiches/accueil-2400.webp 2400w\" imagesizes=\"100vw\" media=\"(min-width: 761px)\" fetchpriority=\"high\">\n  <link rel=\"preload\" as=\"image\" href=\"/assets/img/affiches/accueil-tel-720.webp\" imagesrcset=\"/assets/img/affiches/accueil-tel-540.webp 540w, /assets/img/affiches/accueil-tel-720.webp 720w, /assets/img/affiches/accueil-tel-1080.webp 1080w\" imagesizes=\"100vw\" media=\"(max-width: 760px)\" fetchpriority=\"high\">"}-->
+<!--{"titre": "Nemelio · Serveur Skyblock français aux donjons uniques", "titre_seul": true, "description": "Serveur Minecraft Skyblock francophone : rebâtis ton île sur l'épave de l'Élio, explore les Profondeurs, apprivoise des compagnons.", "chemin": "", "nav": "", "modules": ["accueil.js"], "priorite": "1.0", "classe": "accueil", "precharge": "\n  <link rel=\"preload\" as=\"image\" href=\"/assets/img/affiches/accueil-1600.webp\" imagesrcset=\"/assets/img/affiches/accueil-1000.webp 1000w, /assets/img/affiches/accueil-1600.webp 1600w, /assets/img/affiches/accueil-2400.webp 2400w\" imagesizes=\"100vw\" media=\"(min-width: 761px)\" fetchpriority=\"high\">\n  <link rel=\"preload\" as=\"image\" href=\"/assets/img/affiches/accueil-tel-720.webp\" imagesrcset=\"/assets/img/affiches/accueil-tel-540.webp 540w, /assets/img/affiches/accueil-tel-720.webp 720w, /assets/img/affiches/accueil-tel-1080.webp 1080w\" imagesizes=\"100vw\" media=\"(max-width: 760px)\" fetchpriority=\"high\">"}-->
     <section class="ciel" id="haut" data-amb="ciel" aria-labelledby="titre-accueil">
       <div class="scene3d ciel-scene" data-scene="accueil">
         <picture class="affiche">
@@ -17,14 +17,14 @@
           <span class="reseau attente" title="Bêta fermée : liste blanche"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span>
           <span class="motd"><b>{{devise}}</b> · <i data-statut>{{statut_textes.beta-fermee}}</i> · {{version_jeu}}</span>
           <div class="adresse">
-            <code>{{adresse_jeu}}</code>
-            <button class="bouton petit copie" type="button" data-copier="{{adresse_jeu}}">Copier<span class="sr"> l'adresse {{adresse_jeu}}</span></button>
+            <!--si:adresse--><code>{{adresse_jeu}}</code><button class="bouton petit copie" type="button" data-copier="{{adresse_jeu}}">Copier<span class="sr"> l'adresse {{adresse_jeu}}</span></button><!--sinon--><span class="sur-invitation">Sur invitation</span><a class="bouton petit" href="/rejoindre/">Devenir testeur</a><!--fin-->
           </div>
         </div>
         <div class="actions" data-revele style="--i:6">
-          <a class="bouton" href="#jouer">Comment jouer <span class="fleche" aria-hidden="true">→</span></a>
+          <!--si:beta--><a class="bouton" href="/rejoindre/">Deviens bêta-testeur <span class="fleche" aria-hidden="true">→</span></a>
+          <!--sinon--><a class="bouton" href="#jouer">Comment jouer <span class="fleche" aria-hidden="true">→</span></a>
           <a class="bouton laiton" href="/voter/">Voter</a>
-          <a class="bouton bois" href="#" data-si-discord hidden target="_blank" rel="noopener">Discord</a>
+          <!--fin-->          <a class="bouton bois" href="#" data-si-discord hidden target="_blank" rel="noopener">Discord</a>
         </div>
       </div>
       <a class="descendre" href="#histoire" aria-label="Descendre vers la suite"><span aria-hidden="true"></span></a>
@@ -139,13 +139,18 @@
           <p class="surtitre" data-revele><span class="num">06</span>Monter à bord</p>
           <h2 id="titre-jouer" data-mots>Rejoindre en trois gestes</h2>
         </div>
-        <div class="encart" data-bandeau-beta data-revele><strong>Bêta fermée.</strong> Le serveur est en test avec une liste blanche : seuls les testeurs invités peuvent entrer pour l'instant. L'ouverture sera annoncée ici<span data-si-discord hidden> et sur le Discord</span>.</div>
+        <!--si:beta-->        <div class="encart" data-bandeau-beta data-revele><strong>Bêta fermée.</strong> Le serveur est en test avec une liste blanche : seuls les testeurs invités peuvent entrer. Il reste des places, et c'est gratuit.</div>
         <ol class="etapes">
+          <li data-revele><span class="chiffre-etape" aria-hidden="true">1</span><h3>Rejoins le Discord</h3><p>Tout se passe là-bas : annonces, idées, bugs trouvés.</p><a class="bouton petit" href="#" data-si-discord hidden target="_blank" rel="noopener">Ouvrir le Discord</a></li>
+          <li data-revele style="--i:1"><span class="chiffre-etape" aria-hidden="true">2</span><h3>Dis-nous qui tu es</h3><p>Ouvre un fil dans le salon <b>candidature-bêta</b>. La réponse arrive dans ton fil.</p></li>
+          <li data-revele style="--i:2"><span class="chiffre-etape" aria-hidden="true">3</span><h3>Monte à bord</h3><p>Accepté ? On te donne l'adresse. Lance Minecraft {{version_jeu}}, accepte le pack de ressources : ton île t'attend.</p></li>
+        </ol>
+        <!--sinon-->        <ol class="etapes">
           <li data-revele><span class="chiffre-etape" aria-hidden="true">1</span><h3>Lance Minecraft Java</h3><p>Version {{version_jeu}}, puis ouvre le menu <b>Multijoueur</b>.</p></li>
           <li data-revele style="--i:1"><span class="chiffre-etape" aria-hidden="true">2</span><h3>Ajoute le serveur</h3><p>Clique sur <b>Ajouter un serveur</b> et colle l'adresse.</p><button class="bouton petit copie" type="button" data-copier="{{adresse_jeu}}">Copier {{adresse_jeu}}</button></li>
           <li data-revele style="--i:2"><span class="chiffre-etape" aria-hidden="true">3</span><h3>Accepte le pack</h3><p>Le pack de ressources maison se télécharge tout seul : clique sur <b>Continuer</b>. Ton île t'attend.</p></li>
         </ol>
-        <div class="jouer-pack">
+        <!--fin-->        <div class="jouer-pack">
           <p data-revele>Le pack apporte aussi les menus peints aux couleurs de l'épave : planches du pont, cordage, laiton. Aucun mod à installer.</p>
           <div class="eventail" data-eventail data-revele="zoom">
             <img src="/assets/img/jeu/menus/journal-de-bord.webp" alt="Le menu Journal de bord" width="405" height="495" loading="lazy" decoding="async" style="--n:0">
@@ -164,13 +169,18 @@
       <img class="ilot-deco droite flotte lent" src="/assets/img/affiches/ilot-b.webp" alt="" width="260" height="330" loading="lazy" decoding="async">
       <div class="conteneur">
         <div class="tete-chapitre centre">
-          <p class="surtitre" data-revele><span class="num">07</span>Voter</p>
+          <!--si:beta--><p class="surtitre" data-revele><span class="num">07</span>L'équipage recrute</p>
+          <h2 id="titre-appel" data-mots>Aide l'Élio à reprendre l'air</h2>
+          <p class="chapeau" data-revele>Testeurs pour jouer, casser et nous dire ce qui cloche ; builders pour bâtir les salles des Profondeurs. Le journal de bord raconte ce qui change chaque semaine.</p>
+          <!--sinon--><p class="surtitre" data-revele><span class="num">07</span>Voter</p>
           <h2 id="titre-appel" data-mots>Aide l'Élio à reprendre l'air</h2>
           <p class="chapeau" data-revele>Chaque vote fait connaître le serveur et te rapporte des clés de caisses en jeu. Tous les {{caisses.vote_party.objectif}} votes de la communauté, chaque joueur connecté gagne aussi.</p>
-        </div>
+          <!--fin-->        </div>
         <div class="actions centre" data-revele style="--i:2">
-          <a class="bouton laiton" href="/voter/">Voter pour Nemelio <span class="fleche" aria-hidden="true">→</span></a>
-          <a class="bouton bois" href="/serveur/">Tout sur le serveur</a>
+          <!--si:beta--><a class="bouton" href="/rejoindre/">Rejoindre l'équipage <span class="fleche" aria-hidden="true">→</span></a>
+          <a class="bouton laiton" href="/journal/">Lire le journal</a>
+          <!--sinon--><a class="bouton laiton" href="/voter/">Voter pour Nemelio <span class="fleche" aria-hidden="true">→</span></a>
+          <!--fin-->          <a class="bouton bois" href="/serveur/">Tout sur le serveur</a>
         </div>
       </div>
     </section>

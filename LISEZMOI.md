@@ -7,6 +7,8 @@ Site statique servi par GitHub Pages (gratuit, aucune facture possible, DEC-34).
 | Je veux changer… | J'ouvre | Puis |
 |---|---|---|
 | L'adresse de jeu, la version, le statut (bêta, ouvert), le lien Discord | `donnees/site.json` | `python outils/construire.py` |
+| **Ouvrir le serveur** : passer de la bêta à l'ouverture | `donnees/site.json` : `statut` = `ouvert`, puis `adresse_active` = `true` quand l'adresse de jeu répond | `python outils/construire.py` (boutons Jouer, Voter et Copier reviennent partout) |
+| Une entrée du journal de bord | `sources/pages/journal.html` (une par semaine, la plus récente en haut) | `python outils/construire.py` |
 | Un prix, un article de la boutique, le mode (aperçu, test, réel), le jeton public Tebex | `donnees/boutique.json` | `python outils/construire.py` |
 | Un site de vote (ajouter, activer, adresse) | `donnees/vote.json` | rien : la page le lit directement |
 | Les lots des caisses ou les récompenses de vote | le `config.yml` de nemelio-vote (dépôt nemelio-skyblock) | `python outils/caisses_depuis_config.py <chemin du config.yml>` |
@@ -17,11 +19,17 @@ Site statique servi par GitHub Pages (gratuit, aucune facture possible, DEC-34).
 | Les scènes 3D, les affiches | voir `docs/GABARIT.md` | |
 | L'en-tête ou le pied de toutes les pages | `sources/gabarit.html` | `python outils/construire.py` |
 
+**Version du jeu reflétée au 25/12/2026** : branche `claude/project-thread-e3ola2` de nemelio-skyblock (quatre mondes, 48 monstres montrés, huit caisses).
+
 **Quelle branche de nemelio-skyblock ?** Tant que `main` de nemelio-skyblock est en retard sur le serveur de test, ne lis pas `main` : demande au propriétaire quelle branche reflète le jeu, ou lis le `ETAT.md` des branches récentes (`git log -1` de chaque branche `claude/…`). Si un document de conception et un `config.yml` se contredisent, le `config.yml` a raison. Volée de corrections n° 1 (12/12/2026) : branche `claude/project-thread-kgsht4`, commit `79040cb`.
 
 `construire.py` réécrit les pages (`index.html`, `voter/index.html`…), `sitemap.xml` et `robots.txt`. Il ne demande que Python 3. Ne modifie pas les `index.html` à la main : ils seraient écrasés.
 
 Dans les sources, `{{adresse_jeu}}` (ou toute autre clé de `site.json`) est remplacé par sa valeur.
+
+**Ce qui n'est pas en ligne.** Le dépôt est public, mais `_config.yml` écarte du site `docs/`, `outils/`, `sources/`, `LISEZMOI.md` et `README.md`. En mode `apercu`, ni les articles, ni les prix, ni la page « Paiement validé » ne sont construits.
+
+**Anonymat.** Aucun nom de personne, adresse courriel privée ni chemin de disque personnel dans ce dépôt, ni dans les commits (auteur : adresse `noreply` de GitHub).
 
 ## Dossiers
 

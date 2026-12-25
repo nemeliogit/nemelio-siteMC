@@ -1,0 +1,9 @@
+# GitHub Pages : ce qui reste dans le dépôt sans être servi par le site.
+# Les pages sont déjà construites (outils/construire.py) : Jekyll ne fait que les copier.
+exclude:
+  - docs
+  - outils
+  - sources
+  - LISEZMOI.md
+  - README.md
+  - donnees/monde-textes.json

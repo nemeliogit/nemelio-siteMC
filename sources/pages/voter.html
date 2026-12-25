@@ -1,4 +1,4 @@
-<!--{"titre": "Voter pour le serveur", "description": "Vote pour Nemelio Skyblock sur les sites de classement : chaque vote te rapporte des clés de caisses et des pièces en jeu, même si tu n'es pas connecté.", "chemin": "voter/", "nav": "voter", "scripts": ["voter.js"], "priorite": "0.9", "ambiance": "ciel"}-->
+<!--{"titre": "Voter pour le serveur", "description": "Vote pour Nemelio Skyblock sur les sites de classement : chaque vote te rapporte des clés de caisses et des pièces en jeu, même si tu n'es pas connecté.", "chemin": "voter/", "nav": "voter", "image": "assets/img/partage/village.jpg", "scripts": ["voter.js"], "priorite": "0.9", "ambiance": "ciel"}-->
     <section class="page-tete" data-amb="ciel" aria-labelledby="t-voter">
       <div class="conteneur">
         <p class="surtitre"><span class="num">Voter</span>Fais monter l'Élio</p>
@@ -28,7 +28,7 @@
           <li class="geste" data-revele style="--i:1">
             <span class="geste-n" aria-hidden="true">2</span>
             <h3>Vote sur chaque site</h3>
-            <ul class="liste-votes" data-sites-vote aria-live="polite">
+            <ul class="liste-votes" data-sites-vote data-delai-jeu="{{caisses.delai_heures}}" aria-live="polite">
               <li class="discret">Chargement des sites…</li>
             </ul>
           </li>
@@ -37,7 +37,7 @@
             <h3>Récolte en jeu</h3>
             <p class="discret">Connecte-toi et tape la commande. Tes clés et tes pièces t'attendent, même si tu as voté hors ligne.</p>
             <p class="commande"><code>/vote</code></p>
-            <p class="discret">Les clés s'ouvrent aux caisses du spawn.</p>
+            <p class="discret">Les clés ouvrent les caisses du camp et du village.</p>
           </li>
         </ol>
       </div>
@@ -64,9 +64,9 @@
     <section class="chapitre caisses-chapitre" id="caisses" data-amb="camp" aria-labelledby="t-caisses">
       <div class="conteneur">
         <div class="tete-chapitre">
-          <p class="surtitre"><span class="num">Caisses</span>Au spawn</p>
-          <h2 id="t-caisses" data-mots>Trois caisses, chances comprises</h2>
-          <p class="chapeau" data-revele>Voici exactement ce qu'il y a dedans, avec les chances réglées sur le serveur. Ces caisses <b>ne s'achètent pas</b> : on ne les ouvre qu'en votant et en jouant.</p>
+          <p class="surtitre"><span class="num">Caisses</span>Au camp et au village</p>
+          <h2 id="t-caisses" data-mots>%%NB_CAISSES%% caisses, chances comprises</h2>
+          <p class="chapeau" data-revele>Voici exactement ce qu'il y a dedans, avec les chances réglées sur le serveur. Ces caisses <b>ne s'achètent pas</b> : leurs clés se gagnent en votant et en jouant.</p>
         </div>
         <div class="caisses-grille">%%CAISSES_VOTE%%</div>
       </div>

@@ -6,13 +6,13 @@ Le site est en ligne sur **https://mc.nemelio.fr** depuis le 11/12/2026 à 22 h 
 
 | Heure | Étape | Qui |
 |---|---|---|
-| 23 h 58 | Bing Webmaster Tools : site et plan du site importés depuis Search Console | le propriétaire (connexion) et Claude |
-| 23 h 55 | Google Search Console : propriété préfixe `https://mc.nemelio.fr/` validée par fichier HTML (PR 5), plan du site accepté, indexation demandée pour `/` et `/serveur/` | le propriétaire (connexion) et Claude |
+| 23 h 58 | Bing Webmaster Tools : site et plan du site importés depuis Search Console | Le propriétaire (connexion) et Claude |
+| 23 h 55 | Google Search Console : propriété préfixe `https://mc.nemelio.fr/` validée par fichier HTML (PR 5), plan du site accepté, indexation demandée pour `/` et `/serveur/` | Le propriétaire (connexion) et Claude |
 | 23 h 45 | IndexNow : 8 pages envoyées, réponse 200 | Claude |
 | 23 h 43 | PR 4 : données structurées schema.org, `llms.txt`, clé IndexNow | Claude |
-| 23 h 42 | « Enforce HTTPS » coché dans GitHub Pages | le propriétaire |
-| vers 23 h 30 | Domaine `nemelio.fr` vérifié dans le compte GitHub (TXT `_github-pages-challenge-nemeliogit`) | le propriétaire |
-| 23 h 09 | Cloudflare : `CNAME mc → nemeliogit.github.io`, nuage gris | le propriétaire |
+| 23 h 42 | « Enforce HTTPS » coché dans GitHub Pages | Le propriétaire |
+| vers 23 h 30 | Domaine `nemelio.fr` vérifié dans le compte GitHub (TXT `_github-pages-challenge-nemeliogit`) | Le propriétaire |
+| 23 h 09 | Cloudflare : `CNAME mc → nemeliogit.github.io`, nuage gris | Le propriétaire |
 | 22 h 56 | PR 3 fusionnée (V2 + `CNAME`), PR 1 et 2 incluses | Claude |
 
 Rien d'autre n'a été touché : ni `nemelio.fr` (l'autre site), ni les enregistrements des mails (MX, SPF, DKIM, DMARC), ni le serveur de jeu.
@@ -33,7 +33,7 @@ Rien d'autre n'a été touché : ni `nemelio.fr` (l'autre site), ni les enregist
 
 ## Reste à faire
 
-1. le propriétaire : lien `https://mc.nemelio.fr` dans « About » du dépôt ; essai de la 3D sur téléphone.
+1. Le propriétaire : lien `https://mc.nemelio.fr` dans « About » du dépôt ; essai de la 3D sur téléphone.
 2. Avec le Discord : son lien dans `donnees/site.json` (`liens.discord`), puis reconstruire et publier sur accord ; le lien du site dans la description du Discord.
 3. À l'ouverture du serveur : `play.nemelio.fr`, statut « ouvert » dans `site.json`, inscriptions sur les sites de vote (`docs/vote/JOUR-J.md`).
 4. Vers le 15/01/2027 : relire Search Console et Bing (Bing devrait avoir exploré le site ; sinon, lien vers le site depuis le Discord et Instagram, qui pèsent pour Bing).

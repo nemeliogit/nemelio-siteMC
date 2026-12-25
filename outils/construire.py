@@ -10,6 +10,9 @@ Usage : python outils/construire.py
   {{monde.x}} lisent donnees/caisses.json et donnees/monde.json.
 - %%CHIFFRES%%, %%SEMAINE%%, %%BESTIAIRE%%, %%COMPAGNONS%%, %%NAUFRAGES%%, %%CAMPS%% : blocs de l'accueil rendus depuis donnees/monde.json (lui-même tiré des configs
   du serveur par outils/monde_depuis_configs.py). Le contenu est donc dans la page, lisible sans script.
+- <!--si:beta-->…<!--sinon-->…<!--fin--> : garde le premier texte tant que `statut` vaut « beta-fermee » dans site.json,
+  le second ensuite. <!--si:adresse--> suit `adresse_active` (l'adresse de jeu ne se propose que si elle répond),
+  <!--si:apercu--> suit le mode de la boutique (rien à vendre : ni articles ni prix). Pas d'imbrication.
 - Écrit aussi sitemap.xml, robots.txt et llms.txt (résumé pour les assistants IA), et pose dans chaque page
   indexée ses données structurées schema.org (JSON-LD : site, serveur, FAQ, fil d'Ariane).
 """
@@ -22,6 +25,10 @@ def lire_json(*p): return json.loads(lire(*p))
 SITE = lire_json("donnees", "site.json")
 MONDE = lire_json("donnees", "monde.json")
 CAISSES = lire_json("donnees", "caisses.json")
+# mobs du config.yml qui ne se montrent pas (mob du jeu de base, formes d'un même monstre) : "hors_vitrine" dans monde-textes.json
+MONDE["mobs"] = {k: m for k, m in MONDE["mobs"].items() if not m.get("hors_vitrine")}
+CONDITIONS = {"beta": SITE["statut"] == "beta-fermee", "adresse": bool(SITE.get("adresse_active")),
+              "apercu": lire_json("donnees", "boutique.json")["mode"] == "apercu"}
 GABARIT = lire("sources", "gabarit.html")
 e = lambda t: html.escape(str(t), quote=True)
 
@@ -66,6 +73,13 @@ def lien_discord(page):
                             f'<li><a href="{e(insta)}" target="_blank" rel="noopener">Instagram</a></li>', 1)
     return page
 
+
+def choisir(texte):
+    """Garde la bonne moitié des blocs <!--si:condition-->oui<!--sinon-->non<!--fin--> (condition : voir CONDITIONS)."""
+    def garder(m):
+        oui, _, non = m.group(2).partition("<!--sinon-->")
+        return oui if CONDITIONS[m.group(1)] else non
+    return re.sub(r"<!--si:(\w+)-->(.*?)<!--fin-->", garder, texte, flags=re.S)
 
 def remplir(texte):
     return re.sub(r"\{\{\s*([\w.-]+)\s*\}\}", lambda m: e(valeur(m.group(1))), texte)
@@ -165,7 +179,7 @@ def compagnons():
                    f'<p class="ou">{"Arrive avec" if c.get("a_venir") else "Vit dans"} <b>{e(c.get("ou", ""))}</b></p>'
                    f'<p class="accroche-compagnon">{e(c.get("accroche", ""))}</p>'
                    f'<h3>Talent : {e(t.get("nom", ""))}</h3><p class="talent">{e(t.get("description", ""))}</p>{echelle}</div>')
-    out.append(f'<p class="petit discret regles-capture">Au filet, {MONDE["captures_par_jour"]} captures par jour · ils t\'attendent à l\'écurie</p>')
+    out.append(f'<p class="petit discret regles-capture">Au filet, {MONDE["captures_par_jour"]} captures par jour · ils t\'attendent à la ménagerie, <b>/menagerie</b></p>')
     return "".join(out)
 
 def naufrages():
@@ -251,21 +265,35 @@ def pixel_svg(lignes, taille=56):
             x += n
     return f'<svg viewBox="0 0 16 16" width="{taille}" height="{taille}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">{"".join(rects)}</svg>'
 
+def _caisse(c, ouvert):
+    """Une caisse et ses lots, repliable : huit listes dépliées feraient une page interminable."""
+    plus = max(l["chance"] for l in c["lots"]) or 1
+    lots = "".join(f'<li class="lot{" rare" if l.get("annonce") else ""}"><span class="nom-lot">{e(l["nom"])}</span>'
+                   f'<span class="chance"><i style="--part:{l["chance"] / plus:.3f}"></i>{e(str(l["chance"]).replace(".", ","))}&nbsp;%</span></li>' for l in c["lots"])
+    icone = pixel_svg(ICONES_CAISSES[c["id"]], 40) if c["id"] in ICONES_CAISSES else '<img src="/assets/img/icones/caisse.svg" alt="" width="40" height="40">'
+    return (f'<details class="caisse" style="--teinte:{e(c["couleur"])}"{" open" if ouvert else ""}><summary><span class="caisse-ico">{icone}</span>'
+            f'<span class="caisse-nom"><b>{e(c["nom"])}</b><small>{e(c.get("lieu", ""))} · {len(c["lots"])} lots</small></span></summary>'
+            f'<ul class="lots" aria-label="Lots et chances : {e(c["nom"])}">{lots}</ul></details>')
+
 def caisses_vote():
+    """Rangées par clé : une clé de vote ouvre deux caisses au choix (« cle-de » du config.yml), chaque camp a la sienne."""
     out = []
-    for i, c in enumerate(CAISSES["caisses"]):
-        plus = max(l["chance"] for l in c["lots"]) or 1
-        lots = "".join(f'<li class="lot{" rare" if l.get("annonce") else ""}"><span class="nom-lot">{e(l["nom"])}</span>'
-                       f'<span class="chance"><i style="--part:{l["chance"] / plus:.3f}"></i>{e(str(l["chance"]).replace(".", ","))}&nbsp;%</span></li>' for l in c["lots"])
-        out.append(f'<article class="caisse-carte" style="--teinte:{e(c["couleur"])};--i:{i}" data-revele>'
-                   f'<div class="caisse-tete"><span class="caisse-ico">{pixel_svg(ICONES_CAISSES[c["id"]]) if c["id"] in ICONES_CAISSES else '<img src="/assets/img/icones/caisse.svg" alt="" width="56" height="56">'}</span><div><h3>{e(c["nom"])}</h3><p class="obtenir">{e(c["obtenir"])}</p></div></div>'
-                   f'<p class="cle-desc"><b>{e(c["cle"])}.</b> {e(c.get("description_cle", ""))}</p>'
-                   f'<ul class="lots" aria-label="Lots et chances de {e(c["nom"])}">{lots}</ul></article>')
+    for i, c in enumerate(c for c in CAISSES["caisses"] if not c.get("cle_de")):
+        groupe = [c] + [j for j in CAISSES["caisses"] if j.get("cle_de") == c["id"]]
+        choix = '<p class="petit discret">Une clé, une caisse : à toi de choisir laquelle.</p>' if len(groupe) > 1 else ""
+        out.append(f'<article class="caisse-carte" style="--teinte:{e(c["couleur"])};--i:{i % 3}" data-revele>'
+                   f'<h3>{e(c["cle"])}</h3><p class="obtenir">{e(c["obtenir"])}</p>'
+                   f'<p class="cle-desc">{e(c.get("description_cle", ""))}</p>{choix}'
+                   + "".join(_caisse(g, k == 0) for k, g in enumerate(groupe)) + "</article>")
     return "".join(out)
+
+def nb_caisses(): n = len(CAISSES["caisses"]); return {3: "Trois", 5: "Cinq", 6: "Six", 7: "Sept", 8: "Huit", 9: "Neuf"}.get(n, str(n))
+def nb_mondes(): return {3: "Trois", 4: "Quatre", 5: "Cinq", 6: "Six"}.get(len(ailes_actives()), str(len(ailes_actives())))
+def mondes(): return e(_et([a["nom"][0].lower() + a["nom"][1:] for a in ailes_actives()]))
 
 BLOCS = {"CHIFFRES": chiffres, "SEMAINE": semaine, "BESTIAIRE": bestiaire,
          "COMPAGNONS": compagnons, "NAUFRAGES": naufrages, "CAMPS": camps,
-         "EQUIPAGE": equipage, "RARETES": raretes, "PISTE_VOTES": piste_votes, "CAISSES_VOTE": caisses_vote}
+         "EQUIPAGE": equipage, "RARETES": raretes, "PISTE_VOTES": piste_votes, "CAISSES_VOTE": caisses_vote, "NB_CAISSES": nb_caisses, "NB_MONDES": nb_mondes, "MONDES": mondes}
 
 
 # ------------------------------------------------------------------ boutique
@@ -291,7 +319,7 @@ def catalogue():
             icones = "".join(f'<img src="/assets/img/icones/{e(a["icone"])}.svg" alt="" width="48" height="48" style="--j:{j}">' for j in range(n))
             cartes.append(f'<article class="carte article" data-revele style="--i:{k % 4}"><div class="article-ico n{n}">{icones}</div><h3>{e(a["nom"])}</h3><p>{e(a["texte"])}</p><div class="pied-article">{pied}</div></article>')
         blocs.append(f'<section class="categorie" id="cat-{e(c["id"])}" aria-labelledby="t-{e(c["id"])}"><div class="categorie-tete"><h2 id="t-{e(c["id"])}">{e(c["nom"])}</h2><p class="discret">{e(c["description"])}</p></div><div class="grille articles">{"".join(cartes)}</div></section>')
-    textes = {"apercu": "<strong>Aperçu.</strong> La boutique ouvrira avec le serveur. Le catalogue est là pour te donner une idée : rien ne peut encore s'acheter.",
+    textes = {"apercu": "<strong>Aperçu.</strong> La boutique ouvrira avec le serveur. Rien ne peut encore s'acheter, et rien n'a de prix pour l'instant.",
               "test": f"<strong>Mode test.</strong> Les paiements passent par le bac à sable de {e(d['prestataire']['nom'])} : aucune carte n'est débitée et rien n'est livré en jeu."}
     mode = f'<p class="encart attention etat-boutique" data-mode-boutique data-revele>{textes[d["mode"]]}</p>' if d["mode"] in textes else '<p class="encart" data-mode-boutique hidden></p>'
     return onglets, "".join(blocs), mode
@@ -316,7 +344,10 @@ def sommaire(corps):
     return corps.replace("%%SOMMAIRE%%", f'<p class="sommaire-titre">Sur cette page</p><ol>{liens}</ol>')
 
 # ------------------------------------------------------------------ navigation
-NAV = [("serveur", "Le serveur", "/serveur/"), ("voter", "Voter", "/voter/"), ("boutique", "Boutique", "/boutique/"), ("reglement", "Règlement", "/reglement/")]
+NAV = [("serveur", "Le serveur", "/serveur/"), ("journal", "Journal", "/journal/"), ("voter", "Voter", "/voter/"),
+       ("boutique", "Boutique", "/boutique/"), ("reglement", "Règlement", "/reglement/")]
+# en bêta fermée, personne ne peut encore voter : la page reste (pied de page, accueil), pas dans le menu
+if CONDITIONS["beta"]: NAV = [n for n in NAV if n[0] != "voter"]
 def nav(actif):
     liens = []
     for i, (cle, nom, url) in enumerate(NAV):
@@ -357,7 +388,7 @@ def donnees_structurees(meta, url, titre, page):
         serveur = {"@type": "GameServer", "@id": dom + "/#serveur", "name": SITE["nom_long"], "alternateName": SITE["devise"],
                    "url": dom + "/",
                    "description": f'{SITE["accroche"]}. Serveur Minecraft {SITE["edition"]} francophone ({SITE["version_jeu"]}), '
-                                  f'pour les {SITE["age_minimum"]} ans et plus. Adresse : {SITE["adresse_jeu"]}. '
+                                  f'pour les {SITE["age_minimum"]} ans et plus. {adresse_en_clair()}. '
                                   f'{SITE["statut_textes"].get(SITE["statut"], "")}.',
                    "game": {"@type": "VideoGame", "name": f'Minecraft: {SITE["edition"]} Edition', "gamePlatform": "PC"}}
         if SITE["statut"] in STATUT_SCHEMA: serveur["serverStatus"] = STATUT_SCHEMA[SITE["statut"]]
@@ -366,7 +397,7 @@ def donnees_structurees(meta, url, titre, page):
     else:
         graphe.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": dom + "/"},
-            {"@type": "ListItem", "position": 2, "name": meta["titre"], "item": url}]})
+            {"@type": "ListItem", "position": 2, "name": meta.get("nom", meta["titre"]), "item": url}]})
     questions = faq_de(page)
     if questions:
         page_web["@type"] = ["WebPage", "FAQPage"]
@@ -374,6 +405,10 @@ def donnees_structurees(meta, url, titre, page):
     graphe.append(page_web)
     brut = json.dumps({"@context": "https://schema.org", "@graph": graphe}, ensure_ascii=False, separators=(",", ":"))
     return '\n  <script type="application/ld+json">' + brut.replace("</", "<\\/") + "</script>"
+
+def adresse_en_clair():
+    if CONDITIONS["adresse"]: return f'Adresse : {SITE["adresse_jeu"]}'
+    return "Sur invitation : l'adresse est donnée aux testeurs sur le Discord"
 
 def llms_txt(pages_lues):
     """llms.txt : le serveur résumé pour les assistants IA (proposition llmstxt.org), tiré des mêmes données que le site."""
@@ -383,11 +418,12 @@ def llms_txt(pages_lues):
               f'> Serveur Minecraft Skyblock francophone, « {SITE["devise"]} ». Minecraft {SITE["edition"]} {SITE["version_jeu"].split()[-1]}, '
               f'gratuit, pour les {SITE["age_minimum"]} ans et plus. {SITE["statut_textes"].get(SITE["statut"], "")}.', "",
               "## L'essentiel", "",
-              f'- Adresse du serveur : {SITE["adresse_jeu"]} (Minecraft {SITE["edition"]} {SITE["version_jeu"].split()[-1]}, aucun mod ; le pack de ressources se charge à la connexion).',
+              f'- {adresse_en_clair()} (Minecraft {SITE["edition"]} {SITE["version_jeu"].split()[-1]}, aucun mod ; le pack de ressources se charge à la connexion).',
               f'- Statut : {SITE["statut_textes"].get(SITE["statut"], "")}.',
               f'- Histoire : le navire volant l\'Élio s\'est écrasé sur Brise-Voile, l\'île du peuple du ciel. Ses habitants, les Ronciers, remontent des galeries où ils ont survécu à la Grande Tempête ; les naufragés de l\'Élio, l\'Équipage, veulent rebâtir le navire. Le joueur, enfant du peuple du ciel, choisit son camp.',
               f'- Les Profondeurs : un donjon en labyrinthe de 5 niveaux, réassemblé chaque matin, avec un gardien et un boss. Mondes en rotation selon le jour : {_et(jours)}. L\'antre du boss reçoit une équipe à la fois (/party, 5 joueurs au plus).',
               f'- {len(MONDE["mobs"])} monstres dessinés pour le serveur, {len(MONDE["metiers"])} métiers avec chacun son maître, des compagnons à attraper et faire grandir, deux camps (l\'Équipage et les Ronciers), un générateur à 6 niveaux, 4 îles de départ au choix.',
+              "- L'Éveil du château : chaque samedi à 20 h (heure de Paris), tout le serveur affronte ensemble un boss, le Seigneur du Seuil ou la Vouivre des Vitraux.",
               "- Gratuit. La future boutique ne vendra que de l'allure et du confort : jamais de caisse payante au hasard, jamais d'avantage sur les autres joueurs.",
               f'- Contact : {SITE["contact"]}', "",
               "## Pages", ""]
@@ -408,7 +444,9 @@ def construire():
         if not nom.endswith(".html"): continue
         brut = open(os.path.join(dossier, nom), encoding="utf-8").read()
         m = re.match(r"\s*<!--(\{.*?\})-->\s*", brut, re.S)
-        meta = json.loads(m.group(1)); corps = sommaire(brut[m.end():])
+        meta = json.loads(m.group(1)); corps = sommaire(choisir(re.sub(r"\s*<!-- .*? -->", "", brut[m.end():], flags=re.S)))
+        if meta.get("si") and not CONDITIONS[meta["si"]]: continue          # page réservée à un état du site
+        if meta.get("sauf") and CONDITIONS[meta["sauf"]]: continue
         chemin = meta["chemin"]  # "" pour l'accueil, "voter/" etc., "404.html" pour la page d'erreur
         sortie = os.path.join(RACINE, chemin if chemin.endswith(".html") else os.path.join(chemin, "index.html"))
         os.makedirs(os.path.dirname(sortie), exist_ok=True)
@@ -417,9 +455,9 @@ def construire():
         # Bing signale une description hors de 25 à 160 caractères comme une erreur ; Google la coupe vers 155
         if not meta.get("noindex") and not 25 <= len(remplir(meta["description"])) <= 155:
             print(f'ATTENTION {nom} : description de {len(remplir(meta["description"]))} caractères (viser 25 à 155)')
-        scripts = "".join(f'\n  <script src="/assets/js/{s}" defer></script>' for s in meta.get("scripts", []))
+        scripts = "".join(f'\n  <script src="/assets/js/{s}" defer></script>' for s in meta.get("scripts", []) if not (s == "boutique.js" and CONDITIONS["apercu"]))
         scripts += "".join(f'\n  <script type="module" src="/assets/js/{s}"></script>' for s in meta.get("modules", []))
-        page = GABARIT
+        page = choisir(GABARIT)
         for cle, val in {
             "TITRE": e(titre), "DESCRIPTION": e(meta["description"]),
             "URL": url, "IMAGE": SITE["domaine"].rstrip("/") + "/" + meta.get("image", SITE.get("image_partage", "assets/img/partage.png")).lstrip("/"),
@@ -430,19 +468,17 @@ def construire():
             page = page.replace("%%" + cle + "%%", val)
         for cle, f in BLOCS.items():
             if "%%" + cle + "%%" in page: page = page.replace("%%" + cle + "%%", f())
-        if "%%CATALOGUE%%" in page:
+        if "%%MODE_BOUTIQUE%%" in page:
             ong, cat, mode = catalogue()
-            page = page.replace("%%ONGLETS%%", ong).replace("%%CATALOGUE%%", cat).replace("%%MODE_BOUTIQUE%%", mode)
-            # en aperçu, rien ne s'achète : la fenêtre d'achat (et son lien vers des conditions de vente pas encore publiées) n'est pas servie
-            if lire_json("donnees", "boutique.json")["mode"] == "apercu":
-                page = re.sub(r"\s*<dialog data-fenetre-achat.*?</dialog>", "", page, flags=re.S)
+            page = page.replace("%%MODE_BOUTIQUE%%", mode)
+            page = page.replace("%%ONGLETS%%", ong).replace("%%CATALOGUE%%", cat)
         page = remplir(page.replace("%%ANNEE%%", str(datetime.date.today().year)))
         page = lien_discord(page)
         page = page.replace("%%DONNEES%%", donnees_structurees(meta, url, titre, page))
         open(sortie, "w", encoding="utf-8").write(page)
         if not meta.get("noindex"):
             pages.append((url, meta.get("priorite", "0.6")))
-            lues.append((-float(meta.get("priorite", "0.6")), url, meta["titre"] if meta["chemin"] else "Accueil", texte_brut(remplir(meta["description"]))))
+            lues.append((-float(meta.get("priorite", "0.6")), url, meta.get("nom", meta["titre"]) if meta["chemin"] else "Accueil", texte_brut(remplir(meta["description"]))))
         print("écrit", os.path.relpath(sortie, RACINE))
 
     jour = datetime.date.today().isoformat()
@@ -452,7 +488,7 @@ def construire():
             f.write(f"  <url><loc>{url}</loc><lastmod>{jour}</lastmod><priority>{prio}</priority></url>\n")
         f.write("</urlset>\n")
     with open(os.path.join(RACINE, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(f"User-agent: *\nAllow: /\nDisallow: /docs/\nDisallow: /outils/\nDisallow: /sources/\nSitemap: {SITE['domaine'].rstrip('/')}/sitemap.xml\n")
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE['domaine'].rstrip('/')}/sitemap.xml\n")
     print("sitemap.xml et robots.txt écrits")
     llms_txt([l[1:] for l in sorted(lues)])
     # IndexNow (Bing, Yandex, Seznam…) : la clé est publique par principe, elle prouve seulement que le site nous appartient

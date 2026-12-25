@@ -6,6 +6,8 @@
   "devise": "Les naufragés de l'Élio",
   "domaine": "https://mc.nemelio.fr",
   "adresse_jeu": "play.nemelio.fr",
+  "adresse_active": false,
+  "_aide_adresse": "true seulement quand l'adresse de jeu répond vraiment et que tout le monde peut entrer : le site la propose alors à la copie. D'ici là, il invite à devenir testeur.",
   "version_jeu": "Java 26.3",
   "edition": "Java",
   "age_minimum": 13,

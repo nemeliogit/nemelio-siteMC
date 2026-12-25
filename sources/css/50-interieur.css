@@ -159,14 +159,21 @@
 /* ---------- Voter : les caisses ---------- */
 .caisses-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .caisse-carte { --i: 0; position: relative; padding: 28px 26px 22px; background: linear-gradient(180deg, color-mix(in srgb, var(--teinte) 10%, rgba(14, 12, 10, .7)), rgba(14, 12, 10, .72) 40%); border: 1px solid color-mix(in srgb, var(--teinte) 35%, transparent); border-top: 3px solid var(--teinte); }
-.caisse-carte:nth-child(2) { margin-top: 36px; } .caisse-carte:nth-child(3) { margin-top: 72px; }
-.caisse-tete { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-.caisse-ico { flex: none; display: grid; place-items: center; width: 72px; height: 72px; background: rgba(0, 0, 0, .3); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teinte) 40%, transparent); }
+.caisse-carte h3 { margin: 0 0 4px; font: 700 1.35rem/1.1 var(--f-titre); color: color-mix(in srgb, var(--teinte) 62%, #FFF3DC); }
+.caisse-carte .obtenir { margin: 0 0 12px; font-size: .92rem; color: var(--texte-doux); }
+.caisse-carte > .petit { margin: 0 0 12px; }
+.caisse { margin-top: 10px; background: rgba(0, 0, 0, .22); }
+.caisse summary { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 12px 8px 8px; cursor: pointer; list-style: none; }
+.caisse summary::-webkit-details-marker { display: none; }
+.caisse summary::after { content: "+"; margin-left: auto; font: 700 1.5rem/1 var(--f-titre); color: var(--teinte); }
+.caisse[open] summary::after { content: "−"; }
+.caisse-ico { flex: none; display: grid; place-items: center; width: 52px; height: 52px; background: rgba(0, 0, 0, .3); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teinte) 40%, transparent); }
 .caisse-ico svg, .caisse-ico img { image-rendering: pixelated; }
-.caisse-carte:hover .caisse-ico svg { animation: secoue .5s var(--ease-ressort); }
+.caisse summary:hover .caisse-ico > * { animation: secoue .5s var(--ease-ressort); }
 @keyframes secoue { 25% { transform: rotate(-8deg) translateY(-3px); } 60% { transform: rotate(6deg); } }
-.caisse-carte h3 { margin: 0 0 4px; font: 700 1.35rem/1.1 var(--f-titre); color: var(--teinte); }
-.caisse-carte .obtenir { margin: 0; font-size: .88rem; color: var(--texte-doux); }
+.caisse-nom b { display: block; color: var(--toile); }
+.caisse-nom small { color: var(--texte-doux); }
+.caisse .lots { padding: 0 12px 8px; }
 .cle-desc { margin: 0 0 16px; padding: 10px 12px; font-size: .92rem; font-style: italic; color: var(--texte-doux); background: rgba(0, 0, 0, .22); }
 .cle-desc b { font-style: normal; color: var(--toile); }
 .lots { list-style: none; margin: 0; padding: 0; }
@@ -181,7 +188,7 @@
 .lot.rare .chance i::after { background: var(--elio); }
 .mvt .caisse-carte .chance i::after { transform: scaleX(0); transition: transform 1s var(--ease-sortie) .5s; }
 .mvt .caisse-carte.vu .chance i::after { transform: scaleX(var(--part)); }
-@media (max-width: 1000px) { .caisses-grille { grid-template-columns: minmax(0, 1fr); max-width: 560px; } .caisse-carte:nth-child(n) { margin-top: 0; } }
+@media (max-width: 1000px) { .caisses-grille { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
 
 /* ---------- Boutique ---------- */
 .etat-boutique { max-width: 62ch; margin-top: 26px; }
@@ -272,3 +279,20 @@
 .chefs div:first-child dt { color: #8DB86A; }
 .chefs dd { margin: 0; color: var(--texte-doux); font-size: .95rem; }
 @media (max-width: 560px) { .chefs { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Journal de bord et recrutement ---------- */
+.specs.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .specs.trois { grid-template-columns: minmax(0, 1fr); } }
+.journal { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(48px, 7vw, 88px); }
+.journal > li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.journal h2 { margin: 0 0 .5em; font-size: clamp(1.9rem, 3.8vw, 2.9rem); }
+.journal .date { margin: 0 0 12px; font-weight: 700; color: var(--elio); }
+.journal ul { margin: 0; padding-left: 1.2em; }
+.journal ul li { margin-bottom: .7em; }
+.journal .polaroid { width: 100%; max-width: 460px; justify-self: center; }
+@media (max-width: 860px) { .journal > li { grid-template-columns: minmax(0, 1fr); } .journal .polaroid { order: 0; justify-self: start; margin-top: 0; width: 92%; } }
+.postes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.poste { padding: clamp(24px, 3vw, 38px); background: rgba(14, 18, 32, .55); border: 1px solid var(--filet); border-top: 3px solid var(--teinte); display: flex; flex-direction: column; align-items: flex-start; }
+.poste h2 { margin: 0 0 .5em; font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--teinte); }
+.poste .actions { margin-top: auto; padding-top: 18px; }
+@media (max-width: 860px) { .postes { grid-template-columns: minmax(0, 1fr); } }

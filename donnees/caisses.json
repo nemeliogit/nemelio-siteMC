@@ -34,6 +34,7 @@
     {
       "id": "tonneau",
       "nom": "Tonneau du naufragé",
+      "lieu": "au camp",
       "couleur": "#D2B27A",
       "cle": "Clé du tonneau",
       "description_cle": "Un clou tordu. Ça ouvre un tonneau, paraît-il.",
@@ -41,12 +42,12 @@
       "lots": [
         {
           "nom": "Biscuits de mer (un peu mous)",
-          "chance": 28,
+          "chance": 23,
           "annonce": false
         },
         {
           "nom": "Une poignée d'algues séchées",
-          "chance": 20,
+          "chance": 17,
           "annonce": false
         },
         {
@@ -75,6 +76,16 @@
           "annonce": false
         },
         {
+          "nom": "Plume des alizés (15 min de vol)",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Plume du grand large (30 min de vol)",
+          "chance": 2,
+          "annonce": false
+        },
+        {
           "nom": "Une clé de malle !",
           "chance": 3,
           "annonce": true
@@ -89,6 +100,7 @@
     {
       "id": "malle",
       "nom": "Malle d'épave",
+      "lieu": "au camp",
       "couleur": "#8A8F94",
       "cle": "Clé de la malle",
       "description_cle": "En fer, rouillée juste ce qu'il faut.",
@@ -96,17 +108,17 @@
       "lots": [
         {
           "nom": "Des planches presque sèches",
-          "chance": 21,
+          "chance": 15,
           "annonce": false
         },
         {
           "nom": "Une bourse de marin",
-          "chance": 19,
+          "chance": 16,
           "annonce": false
         },
         {
           "nom": "Ferraille de la coque",
-          "chance": 16,
+          "chance": 13,
           "annonce": false
         },
         {
@@ -135,6 +147,16 @@
           "annonce": false
         },
         {
+          "nom": "Plume des alizés (15 min de vol)",
+          "chance": 8,
+          "annonce": false
+        },
+        {
+          "nom": "Plume du grand large (30 min de vol)",
+          "chance": 4,
+          "annonce": false
+        },
+        {
           "nom": "La clé du capitaine !",
           "chance": 2,
           "annonce": true
@@ -144,6 +166,7 @@
     {
       "id": "capitaine",
       "nom": "Coffre du capitaine",
+      "lieu": "au camp",
       "couleur": "#F2CB7E",
       "cle": "Clé du capitaine",
       "description_cle": "En laiton. Elle brille comme un remords.",
@@ -151,12 +174,12 @@
       "lots": [
         {
           "nom": "La solde du capitaine",
-          "chance": 20,
+          "chance": 14,
           "annonce": false
         },
         {
           "nom": "Diamants de contrebande",
-          "chance": 20,
+          "chance": 16,
           "annonce": false
         },
         {
@@ -166,7 +189,7 @@
         },
         {
           "nom": "Un trident (le propriétaire n'en a plus besoin)",
-          "chance": 12,
+          "chance": 9,
           "annonce": false
         },
         {
@@ -190,7 +213,365 @@
           "annonce": false
         },
         {
+          "nom": "Plume des alizés (15 min de vol)",
+          "chance": 8,
+          "annonce": false
+        },
+        {
+          "nom": "Plume du grand large (30 min de vol)",
+          "chance": 5,
+          "annonce": false
+        },
+        {
           "nom": "LE MAGOT DU CAPITAINE",
+          "chance": 2,
+          "annonce": true
+        }
+      ]
+    },
+    {
+      "id": "panier",
+      "nom": "Panier de la glaneuse",
+      "lieu": "au village",
+      "couleur": "#C9A04E",
+      "cle": "Clé du tonneau",
+      "description_cle": "Un clou tordu. Ça ouvre un tonneau, paraît-il.",
+      "obtenir": "",
+      "lots": [
+        {
+          "nom": "Une poignée de graines de blé",
+          "chance": 18,
+          "annonce": false
+        },
+        {
+          "nom": "De la poudre d'os (Gertrude ne dira pas d'où)",
+          "chance": 14,
+          "annonce": false
+        },
+        {
+          "nom": "Des baies sucrées",
+          "chance": 12,
+          "annonce": false
+        },
+        {
+          "nom": "Deux pots de miel",
+          "chance": 8,
+          "annonce": false
+        },
+        {
+          "nom": "Des pousses de chêne",
+          "chance": 8,
+          "annonce": false
+        },
+        {
+          "nom": "Une bourse de glaneuse",
+          "chance": 18,
+          "annonce": false
+        },
+        {
+          "nom": "Des graines de betterave",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Un filet à compagnons (1 capture)",
+          "chance": 5,
+          "annonce": false
+        },
+        {
+          "nom": "Plume des alizés (15 min de vol)",
+          "chance": 5,
+          "annonce": false
+        },
+        {
+          "nom": "Plume du grand large (30 min de vol)",
+          "chance": 2,
+          "annonce": false
+        },
+        {
+          "nom": "Une clé de malle !",
+          "chance": 3,
+          "annonce": true
+        },
+        {
+          "nom": "Le bas de laine de la glaneuse",
+          "chance": 1,
+          "annonce": true
+        }
+      ],
+      "cle_de": "tonneau"
+    },
+    {
+      "id": "huche",
+      "nom": "Huche du moulin",
+      "lieu": "au village",
+      "couleur": "#B08356",
+      "cle": "Clé de la malle",
+      "description_cle": "En fer, rouillée juste ce qu'il faut.",
+      "obtenir": "",
+      "lots": [
+        {
+          "nom": "Des bottes de foin",
+          "chance": 14,
+          "annonce": false
+        },
+        {
+          "nom": "Des bûches du moulin",
+          "chance": 14,
+          "annonce": false
+        },
+        {
+          "nom": "La caisse du meunier",
+          "chance": 16,
+          "annonce": false
+        },
+        {
+          "nom": "Une houe de fer",
+          "chance": 8,
+          "annonce": false
+        },
+        {
+          "nom": "Une hache de fer",
+          "chance": 7,
+          "annonce": false
+        },
+        {
+          "nom": "Des lanternes de grange",
+          "chance": 8,
+          "annonce": false
+        },
+        {
+          "nom": "Des graines de citrouille",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Des graines de melon",
+          "chance": 5,
+          "annonce": false
+        },
+        {
+          "nom": "Deux clés de tonneau",
+          "chance": 9,
+          "annonce": false
+        },
+        {
+          "nom": "Un filet à compagnons (3 captures)",
+          "chance": 5,
+          "annonce": false
+        },
+        {
+          "nom": "Plume des alizés (15 min de vol)",
+          "chance": 4,
+          "annonce": false
+        },
+        {
+          "nom": "Plume du grand large (30 min de vol)",
+          "chance": 2,
+          "annonce": false
+        },
+        {
+          "nom": "La clé du capitaine !",
+          "chance": 2,
+          "annonce": true
+        }
+      ],
+      "cle_de": "malle"
+    },
+    {
+      "id": "reliquaire",
+      "nom": "Reliquaire des Ronces",
+      "lieu": "au village",
+      "couleur": "#8DB86A",
+      "cle": "Clé du capitaine",
+      "description_cle": "En laiton. Elle brille comme un remords.",
+      "obtenir": "",
+      "lots": [
+        {
+          "nom": "La dîme des Ronciers",
+          "chance": 14,
+          "annonce": false
+        },
+        {
+          "nom": "Des diamants pris dans les racines",
+          "chance": 18,
+          "annonce": false
+        },
+        {
+          "nom": "Deux clés de malle",
+          "chance": 16,
+          "annonce": false
+        },
+        {
+          "nom": "Un totem porte-bonheur",
+          "chance": 10,
+          "annonce": false
+        },
+        {
+          "nom": "La cassette d'émeraudes",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Un œuf de vache (la ferme commence ici)",
+          "chance": 8,
+          "annonce": false
+        },
+        {
+          "nom": "Des pommes d'or du verger",
+          "chance": 9,
+          "annonce": false
+        },
+        {
+          "nom": "Un filet à compagnons (5 captures)",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Plume des alizés (15 min de vol)",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Plume du grand large (30 min de vol)",
+          "chance": 5,
+          "annonce": false
+        },
+        {
+          "nom": "LE TRÉSOR DU BOURGMESTRE",
+          "chance": 2,
+          "annonce": true
+        }
+      ],
+      "cle_de": "capitaine"
+    },
+    {
+      "id": "equipage",
+      "nom": "Caisse de l'Équipage",
+      "lieu": "au camp",
+      "couleur": "#C48D3F",
+      "cle": "Insigne de l'Équipage",
+      "description_cle": "La capitaine en donne une à qui tient parole.",
+      "obtenir": "Une par quête de l'Équipage, et tous les 10 niveaux de métier",
+      "lots": [
+        {
+          "nom": "La part de l'équipage",
+          "chance": 20,
+          "annonce": false
+        },
+        {
+          "nom": "Des fioles d'expérience",
+          "chance": 16,
+          "annonce": false
+        },
+        {
+          "nom": "Une pioche en diamant",
+          "chance": 8,
+          "annonce": false
+        },
+        {
+          "nom": "Une hache en diamant",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Une étiquette de bord",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Ferraille de la coque",
+          "chance": 12,
+          "annonce": false
+        },
+        {
+          "nom": "Boutons de laiton",
+          "chance": 10,
+          "annonce": false
+        },
+        {
+          "nom": "Plume du grand large (30 min de vol)",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Deux clés de malle",
+          "chance": 10,
+          "annonce": false
+        },
+        {
+          "nom": "La clé du capitaine !",
+          "chance": 4,
+          "annonce": true
+        },
+        {
+          "nom": "LE BUTIN DE L'ÉLIO",
+          "chance": 2,
+          "annonce": true
+        }
+      ]
+    },
+    {
+      "id": "garde",
+      "nom": "Coffre de la Garde roncière",
+      "lieu": "au village",
+      "couleur": "#8E2B3F",
+      "cle": "Sceau des Ronciers",
+      "description_cle": "Cire de baie sur fer noir. Le sergent Houx le reconnaît de loin.",
+      "obtenir": "Une par quête des Ronciers ou des Profondeurs",
+      "lots": [
+        {
+          "nom": "Un filet à compagnons (5 captures)",
+          "chance": 14,
+          "annonce": false
+        },
+        {
+          "nom": "Le prix d'une descente (250 pièces)",
+          "chance": 14,
+          "annonce": false
+        },
+        {
+          "nom": "Des baies lumineuses des galeries",
+          "chance": 12,
+          "annonce": false
+        },
+        {
+          "nom": "Une arbalète de la garde",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Un bouclier de la garde",
+          "chance": 8,
+          "annonce": false
+        },
+        {
+          "nom": "Des émeraudes du bourgmestre",
+          "chance": 12,
+          "annonce": false
+        },
+        {
+          "nom": "Deux diamants",
+          "chance": 10,
+          "annonce": false
+        },
+        {
+          "nom": "Plume du grand large (30 min de vol)",
+          "chance": 6,
+          "annonce": false
+        },
+        {
+          "nom": "Trois clés de tonneau",
+          "chance": 12,
+          "annonce": false
+        },
+        {
+          "nom": "La clé du capitaine !",
+          "chance": 4,
+          "annonce": true
+        },
+        {
+          "nom": "LA CASSETTE DE LA GARDE",
           "chance": 2,
           "annonce": true
         }

@@ -46,6 +46,6 @@ Relecture du site V2 (PR 3, branche `claude/project-thread-m4qedf`) demandée pa
 
 1. Fusionner la PR 3 dans `main` (elle contient et remplace les PR 1 et 2, à fermer ensuite).
 2. Ajouter le fichier `CNAME` avec `mc.nemelio.fr` sur `main`.
-3. le propriétaire, dans Cloudflare (zone `nemelio.fr`) : un enregistrement `CNAME`, nom `mc`, cible `nemeliogit.github.io`, **nuage gris (DNS seulement)**. Ne toucher à rien d'autre : ni la racine `nemelio.fr`, ni MX, SPF, DKIM, DMARC.
-4. le propriétaire, dans GitHub (`nemelio-siteMC`, Settings, Pages) : source `main`, domaine `mc.nemelio.fr`, puis cocher « Enforce HTTPS » quand GitHub l'autorise (quelques minutes à une heure).
+3. Le propriétaire, dans Cloudflare (zone `nemelio.fr`) : un enregistrement `CNAME`, nom `mc`, cible `nemeliogit.github.io`, **nuage gris (DNS seulement)**. Ne toucher à rien d'autre : ni la racine `nemelio.fr`, ni MX, SPF, DKIM, DMARC.
+4. Le propriétaire, dans GitHub (`nemelio-siteMC`, Settings, Pages) : source `main`, domaine `mc.nemelio.fr`, puis cocher « Enforce HTTPS » quand GitHub l'autorise (quelques minutes à une heure).
 5. Contrôle en ligne : les 10 pages, l'image de partage, le certificat.
