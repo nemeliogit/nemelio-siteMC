@@ -380,7 +380,9 @@ def donnees_structurees(meta, url, titre, page):
     ailleurs = [v for v in SITE.get("liens", {}).values() if isinstance(v, str) and v.startswith("https://")]
     if ailleurs: org["sameAs"] = ailleurs
     graphe = [org,
-              {"@type": "WebSite", "@id": dom + "/#site", "name": SITE["nom_long"], "alternateName": SITE["nom"],
+              {"@type": "WebSite", "@id": dom + "/#site", "name": SITE["nom_long"],
+               # noms de repli pour Google, par ordre de préférence ; le domaine en dernier, comme il le recommande
+               "alternateName": [SITE["nom"], f'{SITE["nom"]} MC', dom.split("//")[-1]],
                "url": dom + "/", "inLanguage": "fr-FR", "publisher": {"@id": org["@id"]}}]
     page_web = {"@type": "WebPage", "@id": url, "url": url, "name": titre, "description": meta["description"],
                 "inLanguage": "fr-FR", "isPartOf": {"@id": dom + "/#site"}, "primaryImageOfPage": {"@type": "ImageObject", "url": dom + "/" + meta.get("image", SITE["image_partage"]).lstrip("/")}}
@@ -418,6 +420,7 @@ def llms_txt(pages_lues):
               f'> Serveur Minecraft Skyblock francophone, « {SITE["devise"]} ». Minecraft {SITE["edition"]} {SITE["version_jeu"].split()[-1]}, '
               f'gratuit, pour les {SITE["age_minimum"]} ans et plus. {SITE["statut_textes"].get(SITE["statut"], "")}.', "",
               "## L'essentiel", "",
+              f'- Site officiel : {dom}/ (le seul site du serveur).',
               f'- {adresse_en_clair()} (Minecraft {SITE["edition"]} {SITE["version_jeu"].split()[-1]}, aucun mod ; le pack de ressources se charge à la connexion).',
               f'- Statut : {SITE["statut_textes"].get(SITE["statut"], "")}.',
               f'- Histoire : le navire volant l\'Élio s\'est écrasé sur Brise-Voile, l\'île du peuple du ciel. Ses habitants, les Ronciers, remontent des galeries où ils ont survécu à la Grande Tempête ; les naufragés de l\'Élio, l\'Équipage, veulent rebâtir le navire. Le joueur, enfant du peuple du ciel, choisit son camp.',
