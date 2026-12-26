@@ -4,6 +4,7 @@
 
 ## L'essentiel
 
+- Site officiel : https://mc.nemelio.fr/ (le seul site du serveur).
 - Sur invitation : l'adresse est donnée aux testeurs sur le Discord (Minecraft Java 26.3, aucun mod ; le pack de ressources se charge à la connexion).
 - Statut : Bêta fermée · ouverture prochaine.
 - Histoire : le navire volant l'Élio s'est écrasé sur Brise-Voile, l'île du peuple du ciel. Ses habitants, les Ronciers, remontent des galeries où ils ont survécu à la Grande Tempête ; les naufragés de l'Élio, l'Équipage, veulent rebâtir le navire. Le joueur, enfant du peuple du ciel, choisit son camp.
@@ -15,7 +16,7 @@
 
 ## Pages
 
-- [Accueil](https://mc.nemelio.fr/) : Serveur Minecraft Skyblock francophone : rebâtis ton île sur l'épave de l'Élio, explore les Profondeurs, apprivoise des compagnons.
+- [Accueil](https://mc.nemelio.fr/) : Nemelio, serveur Minecraft Skyblock français : rebâtis ton île sur l'épave de l'Élio, explore les Profondeurs, apprivoise des compagnons.
 - [Rejoindre la bêta](https://mc.nemelio.fr/rejoindre/) : Rejoins la bêta fermée de Nemelio, serveur Skyblock français : comment candidater sur le Discord, et ce qu'on cherche côté builders.
 - [Le serveur](https://mc.nemelio.fr/serveur/) : L'histoire des naufragés de l'Élio à Brise-Voile, et tout le jeu : îles, générateur, Profondeurs, compagnons, métiers, camps et commerce. FAQ comprise.
 - [Voter pour le serveur](https://mc.nemelio.fr/voter/) : Vote pour Nemelio Skyblock sur les sites de classement : chaque vote te rapporte des clés de caisses et des pièces en jeu, même si tu n'es pas connecté.
