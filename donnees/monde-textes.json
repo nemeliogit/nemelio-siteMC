@@ -1,5 +1,5 @@
 {
- "_aide": "Textes propres au site qui complètent ce que disent les config.yml du jeu. Après une modification : python outils/monde_depuis_configs.py <dépôt nemelio-skyblock>, puis python outils/construire.py.",
+ "_aide": "Textes propres au site qui complètent ce que disent les config.yml du jeu. Après une modification : python outils/monde_depuis_configs.py <dépôt nemelio-skyblock>, puis python outils/construire.py. Un mob marqué \"hors_vitrine\": true n'est ni montré ni compté (pas de modèle à nous, ou copie d'un autre).",
  "compagnons": {
   "taupe_cristal": {
    "accroche": "Elle creuse, elle trouve, elle partage le butin.",
@@ -12,6 +12,10 @@
   "chouette_encre": {
    "accroche": "Elle se pose sur ton épaule et veille sur les pages perdues.",
    "ou": "La Bibliothèque engloutie"
+  },
+  "herisson_ronces": {
+   "accroche": "Il a l'air grognon. Il l'est, mais avec tes ennemis.",
+   "ou": "Les Ronciers noyés"
   }
  },
  "compagnons_a_venir": {},
@@ -26,11 +30,11 @@
   },
   "bibliotheque": {
    "accroche": "Les archives de Brise-Voile, avalées par la roche. Des rayonnages sans fin et des grimoires qui mordent.",
-   "couleur": "#4C5F86"
+   "couleur": "#7F9BD1"
   },
   "ronciers": {
-   "accroche": "Une quatrième aile se creuse sous Brise-Voile…",
-   "couleur": "#557A3C"
+   "accroche": "Des racines, de l'eau et tout ce qui pique, nage ou se plaint.",
+   "couleur": "#7FA65A"
   }
  },
  "mobs": {
@@ -105,6 +109,84 @@
   },
   "tome_archiviste": {
    "truc": "Un des trois tomes de l'Archiviste. Tant qu'il vole, son maître encaisse."
+  },
+  "pendouille": {
+   "truc": "Une stalactite à pattes. Tu entends craquer ? Écarte-toi."
+  },
+  "boutefeu": {
+   "truc": "Il lance de la dynamite. Frappe-la : elle repart chez lui."
+  },
+  "berline_folle": {
+   "truc": "Un wagonnet à dents qui fonce tout droit. Envoie-le dans un mur."
+  },
+  "veilleuse": {
+   "truc": "Sa lampe protège tous les autres. Une boule de neige l'éteint."
+  },
+  "trotte_enclume": {
+   "truc": "Une enclume à pattes qui charge. Lève ton bouclier."
+  },
+  "chainard": {
+   "truc": "Son crochet te harponne à douze blocs. Fais un pas de côté."
+  },
+  "verse_fonte": {
+   "truc": "Elle coule un blindage sur ses copains. Frappe-la pendant qu'elle verse."
+  },
+  "scorie": {
+   "truc": "Froide, elle encaisse. Chaude, elle éclate. Cache-toi derrière un pilier."
+  },
+  "abecedaire": {
+   "truc": "Ses cubes épellent un mot, et le mot se réalise."
+  },
+  "porte_cire": {
+   "truc": "Ses flammes protègent ceux qui l'entourent. Éteins-le en premier."
+  },
+  "buste_veilleur": {
+   "truc": "Regardé, c'est du marbre. Dès que tu te retournes, il avance."
+  },
+  "copiste": {
+   "truc": "Trois coups de la même arme, et il l'imite. Change souvent."
+  },
+  "crabe_bernacle": {
+   "truc": "Trois coups rapides et il rentre dans sa coquille. Espace-les."
+  },
+  "epouvantail_noye": {
+   "truc": "Il a perdu son champ, pas sa peur des mouettes."
+  },
+  "anguille_grotte": {
+   "truc": "Elle t'électrise, et c'est bien pire si tu es mouillé."
+  },
+  "ronce_vivante": {
+   "truc": "Enracinée, mais son fouet t'attire. Sors la hache."
+  },
+  "gueule_de_vase": {
+   "truc": "Une jolie lumière dans l'eau. Ce n'est pas une lumière."
+  },
+  "mouette_noyee": {
+   "truc": "Elle marque le sol, pique, et te vole à manger."
+  },
+  "meduse_lanterne": {
+   "truc": "Toujours par deux, avec un arc électrique entre elles."
+  },
+  "scaphandrier_oublie": {
+   "truc": "De face, il encaisse tout. Vise la bouteille dans son dos."
+  },
+  "ravaudeuse": {
+   "truc": "Elle recoud les blessés. Traverse son fil pour le couper."
+  },
+  "vieux_noeud": {
+   "truc": "« Plus on tire, plus je serre. » Fais-le rouler dans un mur."
+  },
+  "reine_ronces": {
+   "truc": "Des murs de ronces, puis la marée monte. Coupe ses trois bourgeons."
+  },
+  "bourgeon_ronce": {
+   "truc": "Un des bourgeons de la Reine. Tant qu'il pousse, il la soigne."
+  },
+  "squelette_wither": {
+   "hors_vitrine": true
+  },
+  "brouillon_copiste": {
+   "hors_vitrine": true
   }
  },
  "naufrages": {

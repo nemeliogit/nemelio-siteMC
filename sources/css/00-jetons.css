@@ -4,6 +4,8 @@
    Charte : docs/identite/7.6-CHARTE-GRAPHIQUE.md (dépôt nemelio-skyblock).
    ===================================================================== */
 @font-face { font-family: "Pixelify Sans"; src: url("/assets/fonts/pixelify-sans-latin-wght.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+/* Le 2, le 3 et le 5 de Pixelify Sans se lisent 8 : ceux de Silkscreen prennent leur place, sous le même nom. */
+@font-face { font-family: "Pixelify Sans"; src: url("/assets/fonts/silkscreen-latin-400-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+32-33, U+35; size-adjust: 96%; }
 @font-face { font-family: "Bricolage Grotesque"; src: url("/assets/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 
 :root {

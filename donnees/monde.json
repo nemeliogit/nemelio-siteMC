@@ -97,6 +97,27 @@
    "modele": "chouette_encre",
    "accroche": "Elle se pose sur ton épaule et veille sur les pages perdues.",
    "ou": "La Bibliothèque engloutie"
+  },
+  {
+   "id": "herisson_ronces",
+   "nom": "Hérisson des ronces",
+   "couleur": "#8DB86A",
+   "aile": "ronciers",
+   "talent": {
+    "nom": "Carapace de ronces",
+    "description": "Prend parfois la moitié d'un coup et la renvoie au monstre, partout.",
+    "chances": [
+     10,
+     14,
+     18,
+     23,
+     29,
+     35
+    ]
+   },
+   "modele": "herisson_ronces",
+   "accroche": "Il a l'air grognon. Il l'est, mais avec tes ennemis.",
+   "ou": "Les Ronciers noyés"
   }
  ],
  "ailes": [
@@ -105,8 +126,7 @@
    "nom": "Les Cavernes",
    "jours": [
     0,
-    3,
-    6
+    3
    ],
    "niveaux": [
     {
@@ -121,7 +141,9 @@
      "mobs": [
       "ronfle_caillou",
       "rampe_lumiere",
-      "mineur_fantome"
+      "mineur_fantome",
+      "pendouille",
+      "boutefeu"
      ]
     },
     {
@@ -130,7 +152,11 @@
       "ronfle_caillou",
       "rampe_lumiere",
       "mineur_fantome",
-      "tatonneur"
+      "tatonneur",
+      "pendouille",
+      "boutefeu",
+      "berline_folle",
+      "veilleuse"
      ]
     },
     {
@@ -140,7 +166,11 @@
       "mineur_fantome",
       "tatonneur",
       "geode_bourrue",
-      "echo_fouisseur"
+      "echo_fouisseur",
+      "pendouille",
+      "boutefeu",
+      "berline_folle",
+      "veilleuse"
      ]
     },
     {
@@ -149,7 +179,9 @@
       "mineur_fantome",
       "tatonneur",
       "geode_bourrue",
-      "echo_fouisseur"
+      "echo_fouisseur",
+      "berline_folle",
+      "veilleuse"
      ]
     }
    ],
@@ -181,7 +213,8 @@
      "mobs": [
       "ver_des_livres",
       "grimoire_mordeur",
-      "liseur_maudit"
+      "liseur_maudit",
+      "abecedaire"
      ]
     },
     {
@@ -189,7 +222,10 @@
      "mobs": [
       "ver_des_livres",
       "grimoire_mordeur",
-      "liseur_maudit"
+      "liseur_maudit",
+      "abecedaire",
+      "porte_cire",
+      "buste_veilleur"
      ]
     },
     {
@@ -198,7 +234,11 @@
       "grimoire_mordeur",
       "liseur_maudit",
       "encrier",
-      "relieur"
+      "relieur",
+      "abecedaire",
+      "porte_cire",
+      "buste_veilleur",
+      "copiste"
      ]
     },
     {
@@ -206,7 +246,11 @@
      "mobs": [
       "liseur_maudit",
       "encrier",
-      "relieur"
+      "relieur",
+      "abecedaire",
+      "porte_cire",
+      "buste_veilleur",
+      "copiste"
      ]
     }
    ],
@@ -216,7 +260,7 @@
     3
    ],
    "accroche": "Les archives de Brise-Voile, avalées par la roche. Des rayonnages sans fin et des grimoires qui mordent.",
-   "couleur": "#4C5F86"
+   "couleur": "#7F9BD1"
   },
   {
    "id": "forge",
@@ -238,7 +282,8 @@
      "mobs": [
       "cendreux",
       "brasier_creux",
-      "marteleur"
+      "marteleur",
+      "trotte_enclume"
      ]
     },
     {
@@ -246,7 +291,10 @@
      "mobs": [
       "cendreux",
       "brasier_creux",
-      "marteleur"
+      "marteleur",
+      "trotte_enclume",
+      "chainard",
+      "verse_fonte"
      ]
     },
     {
@@ -255,7 +303,12 @@
       "brasier_creux",
       "marteleur",
       "coulee",
-      "soufflard"
+      "soufflard",
+      "trotte_enclume",
+      "chainard",
+      "verse_fonte",
+      "scorie",
+      "squelette_wither"
      ]
     },
     {
@@ -264,7 +317,11 @@
       "marteleur",
       "brasier_creux",
       "coulee",
-      "soufflard"
+      "soufflard",
+      "chainard",
+      "verse_fonte",
+      "scorie",
+      "squelette_wither"
      ]
     }
    ],
@@ -279,15 +336,70 @@
   {
    "id": "ronciers",
    "nom": "Les Ronciers noyés",
-   "jours": [],
-   "niveaux": [],
-   "gardien": null,
-   "boss": null,
+   "jours": [
+    6
+   ],
+   "niveaux": [
+    {
+     "niveau": 1,
+     "mobs": [
+      "crabe_bernacle",
+      "epouvantail_noye"
+     ]
+    },
+    {
+     "niveau": 2,
+     "mobs": [
+      "crabe_bernacle",
+      "epouvantail_noye",
+      "anguille_grotte",
+      "mouette_noyee",
+      "meduse_lanterne"
+     ]
+    },
+    {
+     "niveau": 3,
+     "mobs": [
+      "crabe_bernacle",
+      "epouvantail_noye",
+      "anguille_grotte",
+      "ronce_vivante",
+      "mouette_noyee",
+      "meduse_lanterne",
+      "scaphandrier_oublie"
+     ]
+    },
+    {
+     "niveau": 4,
+     "mobs": [
+      "epouvantail_noye",
+      "anguille_grotte",
+      "ronce_vivante",
+      "gueule_de_vase",
+      "mouette_noyee",
+      "meduse_lanterne",
+      "scaphandrier_oublie",
+      "ravaudeuse"
+     ]
+    },
+    {
+     "niveau": 5,
+     "mobs": [
+      "epouvantail_noye",
+      "ronce_vivante",
+      "gueule_de_vase",
+      "scaphandrier_oublie",
+      "ravaudeuse"
+     ]
+    }
+   ],
+   "gardien": "vieux_noeud",
+   "boss": "reine_ronces",
    "gardien_niveaux": [
     3
    ],
-   "accroche": "Une quatrième aile se creuse sous Brise-Voile…",
-   "couleur": "#557A3C"
+   "accroche": "Des racines, de l'eau et tout ce qui pique, nage ou se plaint.",
+   "couleur": "#7FA65A"
   }
  ],
  "mobs": {
@@ -327,15 +439,39 @@
    "boss": false,
    "truc": "Il sort du mur, mord, et replonge."
   },
+  "pendouille": {
+   "nom": "Pendouille",
+   "pv": 14,
+   "boss": false,
+   "truc": "Une stalactite à pattes. Tu entends craquer ? Écarte-toi."
+  },
+  "boutefeu": {
+   "nom": "Boutefeu",
+   "pv": 18,
+   "boss": false,
+   "truc": "Il lance de la dynamite. Frappe-la : elle repart chez lui."
+  },
+  "berline_folle": {
+   "nom": "Berline folle",
+   "pv": 34,
+   "boss": false,
+   "truc": "Un wagonnet à dents qui fonce tout droit. Envoie-le dans un mur."
+  },
+  "veilleuse": {
+   "nom": "Veilleuse",
+   "pv": 24,
+   "boss": false,
+   "truc": "Sa lampe protège tous les autres. Une boule de neige l'éteint."
+  },
   "contremaitre": {
    "nom": "Le Contremaître",
-   "pv": 120,
+   "pv": 130,
    "boss": false,
    "truc": "Il garde l'escalier du niveau 3."
   },
   "mere_echos": {
    "nom": "La Mère des Échos",
-   "pv": 400,
+   "pv": 420,
    "boss": true,
    "truc": "Un ver de pierre et de cristal qui déteste le bruit."
   },
@@ -368,6 +504,36 @@
    "pv": 50,
    "boss": false,
    "truc": "De face, il encaisse. Prends-le par le côté."
+  },
+  "squelette_wither": {
+   "nom": "Squelette wither",
+   "pv": 30,
+   "boss": false,
+   "hors_vitrine": true
+  },
+  "trotte_enclume": {
+   "nom": "Trotte-Enclume",
+   "pv": 22,
+   "boss": false,
+   "truc": "Une enclume à pattes qui charge. Lève ton bouclier."
+  },
+  "chainard": {
+   "nom": "Chaînard",
+   "pv": 32,
+   "boss": false,
+   "truc": "Son crochet te harponne à douze blocs. Fais un pas de côté."
+  },
+  "verse_fonte": {
+   "nom": "Verse-Fonte",
+   "pv": 26,
+   "boss": false,
+   "truc": "Elle coule un blindage sur ses copains. Frappe-la pendant qu'elle verse."
+  },
+  "scorie": {
+   "nom": "Scorie",
+   "pv": 56,
+   "boss": false,
+   "truc": "Froide, elle encaisse. Chaude, elle éclate. Cache-toi derrière un pilier."
   },
   "contremaitre_fours": {
    "nom": "Le Contremaître des fours",
@@ -411,6 +577,36 @@
    "boss": false,
    "truc": "Un morceau d'Encrier. Seule, elle ne fait pas le poids."
   },
+  "abecedaire": {
+   "nom": "L'Abécédaire",
+   "pv": 18,
+   "boss": false,
+   "truc": "Ses cubes épellent un mot, et le mot se réalise."
+  },
+  "porte_cire": {
+   "nom": "Le Porte-Cire",
+   "pv": 22,
+   "boss": false,
+   "truc": "Ses flammes protègent ceux qui l'entourent. Éteins-le en premier."
+  },
+  "buste_veilleur": {
+   "nom": "Le Buste veilleur",
+   "pv": 26,
+   "boss": false,
+   "truc": "Regardé, c'est du marbre. Dès que tu te retournes, il avance."
+  },
+  "copiste": {
+   "nom": "Le Copiste",
+   "pv": 45,
+   "boss": false,
+   "truc": "Trois coups de la même arme, et il l'imite. Change souvent."
+  },
+  "brouillon_copiste": {
+   "nom": "Le Copiste",
+   "pv": 6,
+   "boss": false,
+   "hors_vitrine": true
+  },
   "relieur": {
    "nom": "Le Relieur",
    "pv": 70,
@@ -434,6 +630,78 @@
    "pv": 12,
    "boss": false,
    "truc": "Un des trois tomes de l'Archiviste. Tant qu'il vole, son maître encaisse."
+  },
+  "crabe_bernacle": {
+   "nom": "Crabe-bernacle",
+   "pv": 10,
+   "boss": false,
+   "truc": "Trois coups rapides et il rentre dans sa coquille. Espace-les."
+  },
+  "epouvantail_noye": {
+   "nom": "Épouvantail noyé",
+   "pv": 20,
+   "boss": false,
+   "truc": "Il a perdu son champ, pas sa peur des mouettes."
+  },
+  "anguille_grotte": {
+   "nom": "Anguille de grotte",
+   "pv": 14,
+   "boss": false,
+   "truc": "Elle t'électrise, et c'est bien pire si tu es mouillé."
+  },
+  "ronce_vivante": {
+   "nom": "Ronce vivante",
+   "pv": 25,
+   "boss": false,
+   "truc": "Enracinée, mais son fouet t'attire. Sors la hache."
+  },
+  "gueule_de_vase": {
+   "nom": "Gueule-de-Vase",
+   "pv": 45,
+   "boss": false,
+   "truc": "Une jolie lumière dans l'eau. Ce n'est pas une lumière."
+  },
+  "mouette_noyee": {
+   "nom": "Mouette noyée",
+   "pv": 12,
+   "boss": false,
+   "truc": "Elle marque le sol, pique, et te vole à manger."
+  },
+  "meduse_lanterne": {
+   "nom": "Méduse-lanterne",
+   "pv": 16,
+   "boss": false,
+   "truc": "Toujours par deux, avec un arc électrique entre elles."
+  },
+  "scaphandrier_oublie": {
+   "nom": "Scaphandrier oublié",
+   "pv": 34,
+   "boss": false,
+   "truc": "De face, il encaisse tout. Vise la bouteille dans son dos."
+  },
+  "ravaudeuse": {
+   "nom": "La Ravaudeuse",
+   "pv": 30,
+   "boss": false,
+   "truc": "Elle recoud les blessés. Traverse son fil pour le couper."
+  },
+  "vieux_noeud": {
+   "nom": "Le Vieux Nœud",
+   "pv": 130,
+   "boss": false,
+   "truc": "« Plus on tire, plus je serre. » Fais-le rouler dans un mur."
+  },
+  "reine_ronces": {
+   "nom": "La Reine des Ronces",
+   "pv": 420,
+   "boss": true,
+   "truc": "Des murs de ronces, puis la marée monte. Coupe ses trois bourgeons."
+  },
+  "bourgeon_ronce": {
+   "nom": "Bourgeon royal",
+   "pv": 14,
+   "boss": false,
+   "truc": "Un des bourgeons de la Reine. Tant qu'il pousse, il la soigne."
   }
  },
  "naufrages": [
@@ -615,7 +883,7 @@
   },
   {
    "niveau": 2,
-   "minerais": 25,
+   "minerais": 24,
    "liste": [
     "Charbon",
     "Cuivre",
@@ -625,7 +893,7 @@
   },
   {
    "niveau": 3,
-   "minerais": 40,
+   "minerais": 38,
    "liste": [
     "Charbon",
     "Cuivre",
@@ -637,7 +905,7 @@
   },
   {
    "niveau": 4,
-   "minerais": 55,
+   "minerais": 52,
    "liste": [
     "Charbon",
     "Cuivre",
@@ -650,7 +918,7 @@
   },
   {
    "niveau": 5,
-   "minerais": 70,
+   "minerais": 67,
    "liste": [
     "Charbon",
     "Cuivre",
@@ -664,7 +932,7 @@
   },
   {
    "niveau": 6,
-   "minerais": 85,
+   "minerais": 82,
    "liste": [
     "Charbon",
     "Cuivre",

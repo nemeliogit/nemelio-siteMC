@@ -104,6 +104,7 @@
 @keyframes reseau { 0%, 100% { background: #6b6b6b; } 50% { background: var(--succes); } }
 .fiche-serveur .adresse { grid-column: 1 / 4; display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--filet); }
 .fiche-serveur code { font: 700 clamp(1.05rem, 2.4vw, 1.3rem)/1 var(--f-titre); color: var(--elio-clair); margin-right: auto; overflow-wrap: anywhere; }
+.fiche-serveur .sur-invitation { font: 700 1.1rem/1.1 var(--f-titre); color: var(--elio-clair); margin-right: auto; }
 .copie { position: relative; }
 .copie.ok { --face: var(--succes); --relief: #3d6a26; }
 

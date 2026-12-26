@@ -27,12 +27,12 @@ Session Claude du 11/12/2026, de 17 h 53 à environ 19 h 30 (heure de Paris). Br
 
 | Décision | Avec qui | DEC |
 |---|---|---|
-| Boutique d'abord sans vrais paiements | le propriétaire, 11/12 18 h 06 (« 1. Oui suggestion ») puis 18 h 13 (« Je ne vend rien pour l'instant ») | DEC-60 |
+| Boutique d'abord sans vrais paiements | Le propriétaire, 11/12 18 h 06 (« 1. Oui suggestion ») puis 18 h 13 (« Je ne vend rien pour l'instant ») | DEC-60 |
 | Site Minecraft sur `mc.nemelio.fr`, `nemelio.fr` reste à l'autre site | recommandation appliquée faute de réponse | DEC-61 (à confirmer) |
-| Mentions légales d'éditeur non professionnel anonyme, contact `contact@nemelio.fr` | le propriétaire, 18 h 06 (adresse) et 18 h 13 (pas de nom, pas de vente) | DEC-62 |
-| Élios vendus (aperçu), cosmétiques achetés en Élios en jeu | le propriétaire, 18 h 06 (« Rajoute la vente d'élio ») | DEC-63 |
+| Mentions légales d'éditeur non professionnel anonyme, contact `contact@nemelio.fr` | Le propriétaire, 18 h 06 (adresse) et 18 h 13 (pas de nom, pas de vente) | DEC-62 |
+| Élios vendus (aperçu), cosmétiques achetés en Élios en jeu | Le propriétaire, 18 h 06 (« Rajoute la vente d'élio ») | DEC-63 |
 | Caisses au hasard payées en Élios | **ouvert** (carte de décision ; recommandation : non) | — |
-| Pas de mesure d'audience, bandeau « Bêta fermée » | le propriétaire, 18 h 06 (« 8. Oui », « 9. ok ») | DEC-60 |
+| Pas de mesure d'audience, bandeau « Bêta fermée » | Le propriétaire, 18 h 06 (« 8. Oui », « 9. ok ») | DEC-60 |
 
 ## 4. PR et branches
 
@@ -69,11 +69,11 @@ Aucun compte créé. Domaine et DNS : Cloudflare, compte du propriétaire. GitHu
 
 ## 9. Reste à faire
 
-1. le propriétaire : confirmer `mc.nemelio.fr`, puis donner son « oui » pour la fusion (2 min).
-2. le propriétaire : DNS chez Cloudflare (`docs/procedures/DNS-ET-MISE-EN-LIGNE.md`, 15 min) et port public du tunnel playit pour `play.nemelio.fr`.
+1. Le propriétaire : confirmer `mc.nemelio.fr`, puis donner son « oui » pour la fusion (2 min).
+2. Le propriétaire : DNS chez Cloudflare (`docs/procedures/DNS-ET-MISE-EN-LIGNE.md`, 15 min) et port public du tunnel playit pour `play.nemelio.fr`.
 3. Claude : fusion, `CNAME`, vérification en ligne (30 min après le « oui »).
-4. le propriétaire : créer le Discord (12/12) ; Claude : mettre son adresse dans `donnees/site.json`.
-5. le propriétaire : captures (`docs/CAPTURES-A-FAIRE.md`) ; Claude : les intégrer.
+4. Le propriétaire : créer le Discord (12/12) ; Claude : mettre son adresse dans `donnees/site.json`.
+5. Le propriétaire : captures (`docs/CAPTURES-A-FAIRE.md`) ; Claude : les intégrer.
 6. Plus tard : statut, CGV (`sources/brouillons/cgv.html`), compte Tebex, commandes de livraison dans les plugins (session plugins).
 7. Jour J du vote : `docs/vote/JOUR-J.md`.
 

@@ -40,6 +40,6 @@ Session Claude du 11/12/2026, de 18 h 30 à environ 20 h 15 (heure de Paris). De
 
 ## 5. Suite
 
-1. le propriétaire regarde les aperçus et la PR, dit ce qui ne va pas.
+1. Le propriétaire regarde les aperçus et la PR, dit ce qui ne va pas.
 2. Après son « oui » écrit : fusion dans `main`, puis réglage du domaine.
 3. Quand le spawn sera construit : remplacer la scène d'accueil par le vrai Brise-Voile (`outils/3d/scene_accueil.py`) et refaire les affiches.

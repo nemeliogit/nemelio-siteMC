@@ -25,9 +25,11 @@
 
   // ---- Sites de vote
   var sites = [], votes = lire(CLE_VOTES, {});
+  // Le jeu ne récompense qu'un vote par site toutes les N heures (caisses.json) : revoter plus tôt ne rapporterait rien
+  var DELAI_JEU = +$("[data-sites-vote]").getAttribute("data-delai-jeu") || 0;
   function restant(site) {
     var t = votes[site.id]; if (!t) return 0;
-    return Math.max(0, t + site.delai_heures * 3600e3 - Date.now());
+    return Math.max(0, t + Math.max(site.delai_heures, DELAI_JEU) * 3600e3 - Date.now());
   }
   function duree(ms) {
     var m = Math.ceil(ms / 60000), h = Math.floor(m / 60); m = m % 60;
@@ -50,7 +52,7 @@
       var r = restant(s), pre = s.url_vote.indexOf("{pseudo}") !== -1;
       return '<li class="site' + (r ? " fait" : "") + '"><span class="nom">' + N.echapper(s.nom) +
         (pre ? '<small>pseudo pré-rempli</small>' : '<small>pseudo à taper sur le site</small>') + '</span>' +
-        (r ? '<span class="etat" title="Tu pourras revoter sur ce site">Revote dans ' + duree(r) + '</span>'
+        (r ? '<span class="etat" title="Ton prochain vote récompensé sur ce site">Revote dans ' + duree(r) + '</span>'
            : '<a class="bouton petit" href="' + N.echapper(url(s)) + '" target="_blank" rel="noopener" data-vote="' + N.echapper(s.id) + '">Voter<span class="sr"> sur ' + N.echapper(s.nom) + ' (nouvel onglet)</span></a>') + "</li>";
     }).join("");
   }

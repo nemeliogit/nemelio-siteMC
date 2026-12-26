@@ -1,4 +1,4 @@
-<!--{"titre": "Boutique", "description": "La boutique de Nemelio Skyblock : titres, allure, tenues de compagnon et décor d'île. Que du cosmétique et du confort, jamais de caisse au hasard.", "chemin": "boutique/", "nav": "boutique", "scripts": ["boutique.js"], "priorite": "0.8", "ambiance": "lagon"}-->
+<!--{"titre": "Boutique", "description": "La boutique de Nemelio Skyblock : titres, allure, tenues de compagnon et décor d'île. Que du cosmétique et du confort, jamais de caisse au hasard.", "chemin": "boutique/", "nav": "boutique", "image": "assets/img/partage/village.jpg", "scripts": ["boutique.js"], "priorite": "0.8", "ambiance": "lagon"}-->
     <section class="page-tete boutique-tete" data-amb="lagon" aria-labelledby="t-boutique">
       <div class="conteneur">
         <p class="surtitre"><span class="num">Boutique</span>Soutenir le serveur</p>
@@ -21,7 +21,17 @@
       </div>
     </section>
 
-    <section class="chapitre catalogue" data-amb="nuit" aria-label="Articles">
+    <!--si:apercu--><section class="chapitre" data-amb="nuit" aria-labelledby="t-rayons">
+      <div class="conteneur">
+        <h2 id="t-rayons" class="petit-titre" data-revele>Ce qu'on y trouvera</h2>
+        <dl class="specs trois">
+          <div data-revele style="--i:0"><dt><img src="/assets/img/icones/prestige.svg" alt="" width="28" height="28">De l'allure</dt><dd>Titres, couleurs de pseudo, traînées, tenues de compagnon et décor d'île. Que pour le style.</dd></div>
+          <div data-revele style="--i:1"><dt><img src="/assets/img/icones/ile.svg" alt="" width="28" height="28">Du confort</dt><dd>Quelques facilités de vie pour celles et ceux qui soutiennent le serveur, sans jamais prendre l'avantage.</dd></div>
+          <div data-revele style="--i:2"><dt><img src="/assets/img/icones/elio.svg" alt="" width="28" height="28">Un coup de main</dt><dd>De quoi aider à payer la machine, sans contrepartie en jeu.</dd></div>
+        </dl>
+        <div class="actions" data-revele style="margin-top:36px"><a class="bouton" href="/rejoindre/">En attendant, viens jouer</a></div>
+      </div>
+    </section><!--sinon--><section class="chapitre catalogue" data-amb="nuit" aria-label="Articles">
       <div class="conteneur">
         <nav class="onglets" aria-label="Catégories">%%ONGLETS%%</nav>
         <div>%%CATALOGUE%%</div>
@@ -50,4 +60,4 @@
           <button class="bouton bois" value="annuler" formnovalidate>Annuler</button>
         </div>
       </form>
-    </dialog>
+    </dialog><!--fin-->
