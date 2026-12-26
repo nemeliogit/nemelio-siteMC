@@ -7,3 +7,4 @@ exclude:
   - LISEZMOI.md
   - README.md
   - donnees/monde-textes.json
+  - wrangler.jsonc

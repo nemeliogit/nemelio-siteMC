@@ -1,0 +1,14 @@
+{
+  // mc.nemelio.fr chez Cloudflare Workers : des fichiers servis tels quels, aucun script.
+  // Ce qui n'est pas servi est listé dans .assetsignore.
+  "name": "nemelio-mc",
+  "compatibility_date": "2026-10-01",
+  // Adresse d'essai *.workers.dev, le temps du déménagement (jamais dans les moteurs : voir _headers).
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
